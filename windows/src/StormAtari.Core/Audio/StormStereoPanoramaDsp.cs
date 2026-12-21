@@ -6,21 +6,19 @@ using System;
 namespace StormAtari.Core.Audio;
 
 /// <summary>
-/// Dual-stage Stereo Panorama DSP (C# NativeAOT-compatible port of StormAudioStereoPanorama.hpp).
+/// Aggressive clip-free Dual-stage Stereo Panorama DSP (E319, C# NativeAOT-compatible port of StormAudioStereoPanorama.hpp).
 /// Zero heap allocations per frame.
 /// - level == 0: bit-exact passthrough
-/// - level 1..12:
-///   Stage 1: True-stereo M/S widener (1.14x..2.68x) with ~140 Hz mono-bass anchor
-///   Stage 2: Mono-compatible pseudo-stereo decorrelator (HP >220 Hz + rate-scaled delay
-///            ~12 samples @48kHz + 2-stage all-pass + equal/opposite +x/-x side injection)
-///   Limiter: smooth tanh soft-knee limiter above 0.85 (-1.4 dBFS)
+/// - level 1..12: concave perceptual curve (pow(t, 0.68)), Stage 1 M/S widener (1.52x..3.80x)
+///   with ~125 Hz mono-bass anchor, Stage 2 dual-tap Haas decorrelator (HP >150 Hz, 86/211 sample
+///   delays @48kHz, 2-stage all-pass 0.65/-0.54, anti-phase long tap), soft-knee limiter above 0.85.
 /// </summary>
 public sealed class StormStereoPanoramaDsp
 {
-    private const int DelayBufferSize = 64;
+    private const int DelayBufferSize = 512;
     private const int DelayBufferMask = DelayBufferSize - 1;
-    private const float Ap1 = 0.62f;
-    private const float Ap2 = -0.51f;
+    private const float Ap1 = 0.65f;
+    private const float Ap2 = -0.54f;
 
     private float _lpSide;
     private float _lpMid;
@@ -31,6 +29,11 @@ public sealed class StormStereoPanoramaDsp
     private readonly float[] _delayBuf = new float[DelayBufferSize];
     private int _delayPos;
     private float _sampleRateHz = 48000.0f;
+    private float _cachedSrHz = -1.0f;
+    private float _cachedAlphaBass;
+    private float _cachedAlphaMidHp;
+    private int _cachedDelaySamples = 86;
+    private int _cachedDelayLongSamples = 211;
     private bool _initialized;
 
     public int Level { get; set; }
@@ -48,6 +51,18 @@ public sealed class StormStereoPanoramaDsp
         _initialized = false;
     }
 
+    private void EnsureCoefficients(float safeSr)
+    {
+        if (_cachedSrHz <= 0.0f || MathF.Abs(safeSr - _cachedSrHz) > 1.0f)
+        {
+            _cachedSrHz = safeSr;
+            _cachedAlphaBass = 1.0f - MathF.Exp(-6.2831853f * 125.0f / safeSr);
+            _cachedAlphaMidHp = 1.0f - MathF.Exp(-6.2831853f * 150.0f / safeSr);
+            _cachedDelaySamples = Math.Clamp((int)MathF.Round(86.0f * safeSr / 48000.0f), 8, 220);
+            _cachedDelayLongSamples = Math.Clamp((int)MathF.Round(211.0f * safeSr / 48000.0f), 16, 480);
+        }
+    }
+
     public void SetSampleRate(float sampleRateHz)
     {
         float clamped = (sampleRateHz > 8000.0f && sampleRateHz <= 384000.0f) ? sampleRateHz : 48000.0f;
@@ -56,6 +71,7 @@ public sealed class StormStereoPanoramaDsp
             _sampleRateHz = clamped;
             Reset();
         }
+        EnsureCoefficients(_sampleRateHz);
     }
 
     public void SetLevel(int level0To12)
@@ -68,19 +84,14 @@ public sealed class StormStereoPanoramaDsp
         Level = clamped;
     }
 
+    private static float PerceptualCurve(int level0To12)
+        => level0To12 <= 0 ? 0.0f : MathF.Pow(Math.Min(level0To12, 12) / 12.0f, 0.68f);
+
     public static float WidthMultiplier(int level0To12)
-    {
-        if (level0To12 <= 0) return 1.0f;
-        int clamped = Math.Min(level0To12, 12);
-        return 1.0f + clamped * 0.14f;
-    }
+        => level0To12 <= 0 ? 1.0f : 1.0f + 2.80f * PerceptualCurve(level0To12);
 
     public static float PseudoGain(int level0To12)
-    {
-        if (level0To12 <= 0) return 0.0f;
-        int clamped = Math.Min(level0To12, 12);
-        return clamped * 0.045f;
-    }
+        => level0To12 <= 0 ? 0.0f : 0.96f * PerceptualCurve(level0To12);
 
     private static float SoftKneeLimit(float x)
     {
@@ -110,14 +121,17 @@ public sealed class StormStereoPanoramaDsp
 
         int clamped = Math.Min(level0To12, 12);
         SetSampleRate(sampleRateHz);
-        float safeSr = _sampleRateHz;
+        EnsureCoefficients(_sampleRateHz);
 
-        float width = WidthMultiplier(clamped);
-        float pseudoGain = PseudoGain(clamped);
-        float alphaBass = 1.0f - MathF.Exp(-6.2831853f * 140.0f / safeSr);
-        float alphaMidHp = 1.0f - MathF.Exp(-6.2831853f * 220.0f / safeSr);
-        float bassSideScale = 1.0f - 0.30f * (clamped / 12.0f);
-        int delaySamples = Math.Clamp((int)MathF.Round(12.0f * (safeSr / 48000.0f)), 4, DelayBufferSize - 4);
+        float e = PerceptualCurve(clamped);
+        float width = 1.0f + 2.80f * e;
+        float pseudoGain = 0.96f * e;
+        float midScale = 1.0f - 0.08f * e;
+        float bassSideScale = 1.0f - 0.45f * e;
+        float alphaBass = _cachedAlphaBass;
+        float alphaMidHp = _cachedAlphaMidHp;
+        int delayShort = _cachedDelaySamples;
+        int delayLong = _cachedDelayLongSamples;
 
         if (!_initialized)
         {
@@ -137,7 +151,6 @@ public sealed class StormStereoPanoramaDsp
             float mid = 0.5f * (l + r);
             float side = 0.5f * (l - r);
 
-            // Stage 1: True-stereo M/S widener with ~140 Hz mono-bass anchor
             float widenedSide;
             if (monoBassAnchor)
             {
@@ -150,27 +163,30 @@ public sealed class StormStereoPanoramaDsp
                 widenedSide = side * width;
             }
 
-            // Stage 2: Mono-compatible pseudo-stereo decorrelator (HP >220 Hz + delay + 2-stage all-pass)
             _lpMid += alphaMidHp * (mid - _lpMid);
             float midHigh = mid - _lpMid;
 
             int wpos = _delayPos;
-            int rpos = (wpos + DelayBufferSize - delaySamples) & DelayBufferMask;
-            float delayed = _delayBuf[rpos];
+            int rposShort = (wpos + DelayBufferSize - delayShort) & DelayBufferMask;
+            int rposLong = (wpos + DelayBufferSize - delayLong) & DelayBufferMask;
+            float delayedShort = _delayBuf[rposShort];
+            float delayedLong = _delayBuf[rposLong];
             _delayBuf[wpos] = midHigh;
             _delayPos = (wpos + 1) & DelayBufferMask;
 
-            float ap1Out = -Ap1 * delayed + _ap1X + Ap1 * _ap1Y;
-            _ap1X = delayed;
+            float ap1Out = -Ap1 * delayedShort + _ap1X + Ap1 * _ap1Y;
+            _ap1X = delayedShort;
             _ap1Y = ap1Out;
 
             float ap2Out = -Ap2 * ap1Out + _ap2X + Ap2 * _ap2Y;
             _ap2X = ap1Out;
             _ap2Y = ap2Out;
 
-            float totalSide = widenedSide + ap2Out * pseudoGain;
-            float outL = SoftKneeLimit(mid + totalSide);
-            float outR = SoftKneeLimit(mid - totalSide);
+            float decorr = 0.72f * ap2Out - 0.42f * delayedLong;
+            float midOut = mid * midScale;
+            float totalSide = widenedSide + decorr * pseudoGain;
+            float outL = SoftKneeLimit(midOut + totalSide);
+            float outR = SoftKneeLimit(midOut - totalSide);
 
             interleavedLr[idx] = FloatToS16(outL);
             interleavedLr[idx + 1] = FloatToS16(outR);

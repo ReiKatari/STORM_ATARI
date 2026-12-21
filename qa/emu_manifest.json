@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.2",
-  "version_code": 10002,
-  "rules_version_audited": 317,
+  "version": "1.0.3",
+  "version_code": 10003,
+  "rules_version_audited": 322,
   "device": {
     "serial": "R5CY52F0SKW",
     "model": "SM_S938B",
@@ -38,23 +38,23 @@
     "hotpath_zero_alloc_verified": true,
     "internal_storage_storm_root_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.2.apk",
-  "artifact_sha256": "0ab97813ca52c925d8fec571534b86d08c38694843738629b474ac482a5b32c1",
+  "artifact_path": "releases/STORM_ATARI_1.0.3.apk",
+  "artifact_sha256": "59f0faaab5cb3d3dae6703c044910013c27d3437cd02b3bd1b8c64e74c10051d",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.2.apk",
-      "sha256": "0ab97813ca52c925d8fec571534b86d08c38694843738629b474ac482a5b32c1",
-      "size_bytes": 28361505
+      "path": "releases/STORM_ATARI_1.0.3.apk",
+      "sha256": "59f0faaab5cb3d3dae6703c044910013c27d3437cd02b3bd1b8c64e74c10051d",
+      "size_bytes": 28362508
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.2_Setup.exe",
-      "sha256": "269f5e4de877ac452cb7c20b827de20a7fc4c210ab0bbe27b43e519b78c56dd0",
-      "size_bytes": 131995560
+      "path": "releases/STORM_ATARI_1.0.3_Setup.exe",
+      "sha256": "1a28181f74bafcf0ddd0a0246db4759cb2aef200ed1e8d95a8a657884e4ddd91",
+      "size_bytes": 131996584
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.2_Windows.zip",
-      "sha256": "b4e5ea5080c5fed04551b6ad8a137b47d1b664657add491afc57339c15ebf282",
-      "size_bytes": 79922849
+      "path": "releases/STORM_ATARI_1.0.3_Windows.zip",
+      "sha256": "d6b40734c4b664380fa1b74956a3715ad17e8169fcf9d6a113abfcbe51eba0ac",
+      "size_bytes": 79923644
     }
   },
   "platforms_verified": [
@@ -65,6 +65,6 @@
     "atari_xegs"
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-21T12:20:11Z",
-  "previous_version": "1.0.1"
+  "verified_at_utc": "2026-12-21T21:24:41Z",
+  "previous_version": "1.0.2"
 }

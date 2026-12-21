@@ -8,9 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>STORM ATARI</AssemblyName>
     <RootNamespace>StormAtari.Desktop</RootNamespace>
-    <Version>1.0.2</Version>
-    <AssemblyVersion>1.0.2.0</AssemblyVersion>
-    <FileVersion>1.0.2.0</FileVersion>
+    <Version>1.0.3</Version>
+    <AssemblyVersion>1.0.3.0</AssemblyVersion>
+    <FileVersion>1.0.3.0</FileVersion>
     <Company>STORM TEAM</Company>
     <Product>STORM ATARI</Product>
     <Description>STORM ATARI - Game Boy, Game Boy Color, Game Boy Advance and Pokemon Mini Emulator</Description>

@@ -9,7 +9,7 @@
 
 > Кроссплатформенный бесплатный эмулятор Atari 2600, Coleco Gemini, Atari 5200, Atari 7800 и Atari XEGS для Android и Windows x64. Построен на едином хосте STORM CORE с изолированными ядрами Stella, Atari800 и ProSystem, ускорителем STORM COMPILER, Vulkan 1.1 / librashader, встроенными чистыми OS ROM Altirra и аутентичными 3D-скинами.
 
-**Версия:** `1.0.2` | **GitHub:** [ReiKatari/STORM_ATARI](https://github.com/ReiKatari/STORM_ATARI) | **Релизы:** [STORM ATARI 1.0.2](https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.2) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_ATARI) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+**Версия:** `1.0.3` | **GitHub:** [ReiKatari/STORM_ATARI](https://github.com/ReiKatari/STORM_ATARI) | **Релизы:** [STORM ATARI 1.0.3](https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.3) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_ATARI) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ---
 
@@ -49,9 +49,9 @@
 
 | Артефакт | Платформа | Назначение |
 | --- | --- | --- |
-| `STORM_ATARI_1.0.2.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанная универсальная сборка с изолированными ядрами Stella/Atari800/ProSystem, Google Oboe и librashader |
-| `STORM_ATARI_1.0.2_Windows.zip` | Windows 10/11 (x64) | Портативная версия с `STORM ATARI.exe`, `storm_atari_core.dll` и 3 под-ядрами |
-| `STORM_ATARI_1.0.2_Setup.exe` | Windows 10/11 (x64) | Подписанный установщик STORM INSTALLER (Standard / Portable, 11 языков) |
+| `STORM_ATARI_1.0.3.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанная универсальная сборка с изолированными ядрами Stella/Atari800/ProSystem, Google Oboe и librashader |
+| `STORM_ATARI_1.0.3_Windows.zip` | Windows 10/11 (x64) | Портативная версия с `STORM ATARI.exe`, `storm_atari_core.dll` и 3 под-ядрами |
+| `STORM_ATARI_1.0.3_Setup.exe` | Windows 10/11 (x64) | Подписанный установщик STORM INSTALLER (Standard / Portable, 11 языков) |
 
 ---
 
@@ -114,7 +114,7 @@ dotnet publish windows/src/StormAtari.Desktop/StormAtari.Desktop.csproj -c Relea
 ./gradlew :app:assembleRelease --max-workers=2 -Dorg.gradle.priority=low
 ```
 
-Готовые артефакты релиза сохраняются в папку `releases/` (`STORM_ATARI_1.0.2.apk`, `STORM_ATARI_1.0.2_Windows.zip`, `STORM_ATARI_1.0.2_Setup.exe`).
+Готовые артефакты релиза сохраняются в папку `releases/` (`STORM_ATARI_1.0.3.apk`, `STORM_ATARI_1.0.3_Windows.zip`, `STORM_ATARI_1.0.3_Setup.exe`).
 
 ---
 

@@ -2,6 +2,7 @@ package com.stormatari.emulator.ui.library
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -123,6 +124,7 @@ class MainActivity : AppCompatActivity() {
 
     private var coverLoadJob: Job? = null
     private var sgwUpdateCheckJob: Job? = null
+    private var lastKnownStoragePermGranted = false
     private var pendingPatchRom: RomEntry? = null
     private var pendingCoverRom: RomEntry? = null
     private var pendingImportSaveTargetRom: RomEntry? = null
@@ -203,6 +205,7 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.hide()
         AppThemeManager.applyEdgeToEdgeTheme(this)
 
+        lastKnownStoragePermGranted = com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)
         checkAndRequestStoragePermission()
         lifecycleScope.launch(Dispatchers.IO) {
             ShaderRepository.ensureExtracted(this@MainActivity)
@@ -637,7 +640,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val nowGranted = com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)
         com.stormatari.emulator.data.StormUserStorage.ensureAndMigrateAsync(this, force = true)
+        if (nowGranted && !lastKnownStoragePermGranted) {
+            lastKnownStoragePermGranted = true
+            rescanLibrary()
+        } else {
+            lastKnownStoragePermGranted = nowGranted
+        }
         supportActionBar?.hide()
         AppThemeManager.applyImmersiveFullscreen(this)
         StormUpdateSession.retryPendingInstallIfPermitted(this)
@@ -687,42 +697,39 @@ class MainActivity : AppCompatActivity() {
 
 
     private fun checkAndRequestStoragePermission() {
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return
-        if (android.os.Environment.isExternalStorageManager()) return
+        if (com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)) return
         val prefs = getSharedPreferences("storm_storage_prefs", MODE_PRIVATE)
         if (prefs.getBoolean("storage_all_files_prompted", false)) return
         window?.decorView?.post {
             if (isFinishing || isDestroyed) return@post
-            if (android.os.Environment.isExternalStorageManager()) return@post
+            if (com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)) return@post
             if (prefs.getBoolean("storage_all_files_prompted", false)) return@post
             val markPrompted = {
                 prefs.edit().putBoolean("storage_all_files_prompted", true).commit()
             }
-            android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.storage_all_files_dialog_title)
-                .setMessage(R.string.storage_all_files_dialog_message)
-                .setCancelable(true)
-                .setNegativeButton(R.string.storage_all_files_dialog_later) { d, _ ->
-                    markPrompted()
-                    d.dismiss()
-                }
-                .setPositiveButton(R.string.storage_all_files_dialog_grant) { d, _ ->
-                    markPrompted()
-                    d.dismiss()
+            showStoragePermissionPromptDialog(markPrompted)
+        }
+    }
+
+    private fun showStoragePermissionPromptDialog(markPrompted: () -> Boolean) {
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.storage_all_files_dialog_title)
+            .setMessage(R.string.storage_all_files_dialog_message)
+            .setCancelable(true)
+            .setNegativeButton(R.string.storage_all_files_dialog_later) { d, _ ->
+                markPrompted()
+                d.dismiss()
+            }
+            .setPositiveButton(R.string.storage_all_files_dialog_grant) { d, _ ->
+                markPrompted()
+                d.dismiss()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     val intent = Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
-                        data = Uri.parse("package:$packageName")
+                        data = android.net.Uri.parse("package:$packageName")
                         addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
                     }
                     try {
                         startActivity(intent)
-                    } catch (_: android.content.ActivityNotFoundException) {
-                        runCatching {
-                            startActivity(
-                                Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                                }
-                            )
-                        }
                     } catch (_: Exception) {
                         runCatching {
                             startActivity(
@@ -732,12 +739,21 @@ class MainActivity : AppCompatActivity() {
                             )
                         }
                     }
+                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    androidx.core.app.ActivityCompat.requestPermissions(
+                        this,
+                        arrayOf(
+                            android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                            android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        ),
+                        4034,
+                    )
                 }
-                .setOnCancelListener {
-                    markPrompted()
-                }
-                .show()
-        }
+            }
+            .setOnCancelListener {
+                markPrompted()
+            }
+            .show()
     }
 
     private fun openRomAchievements(rom: RomEntry) {
