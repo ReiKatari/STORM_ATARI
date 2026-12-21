@@ -56,8 +56,8 @@ static std::vector<uint8_t> make_smoke_atari7800_rom() {
 
 int main() {
     std::printf("STORM ATARI Core Version: %s\n", storm_atari_version());
-    if (std::strcmp(storm_atari_version(), "1.0.1") != 0) {
-        std::printf("[FAIL] Expected version 1.0.1\n");
+    if (std::strcmp(storm_atari_version(), "1.0.2") != 0) {
+        std::printf("[FAIL] Expected version 1.0.2\n");
         return 1;
     }
 

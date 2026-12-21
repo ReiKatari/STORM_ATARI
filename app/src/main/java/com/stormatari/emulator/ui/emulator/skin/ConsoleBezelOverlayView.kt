@@ -116,7 +116,7 @@ enum class SystemBezelStyle(
 }
 
 object BezelRepository {
-    fun bezelsDir(context: Context): File = File(context.filesDir, "bezels").apply { mkdirs() }
+    fun bezelsDir(context: Context): File = com.stormatari.emulator.data.StormUserStorage.resolveSubdir(context, "bezels")
 
     private val studioCache = object : LruCache<String, ImageBitmap>(14 * 1024 * 1024) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = (value.width * value.height * 4).coerceAtLeast(1)

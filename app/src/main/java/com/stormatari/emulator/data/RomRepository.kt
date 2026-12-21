@@ -48,10 +48,10 @@ object RomRepository {
     )
 
     fun getDefaultFallbackRomsDir(context: Context): File =
-        File(context.getExternalFilesDir(null) ?: context.filesDir, "roms").apply { mkdirs() }
+        StormUserStorage.resolveSubdir(context, "roms")
 
     fun hasLocalFallbackRoms(context: Context): Boolean {
-        val dir = File(context.getExternalFilesDir(null) ?: context.filesDir, "roms")
+        val dir = getDefaultFallbackRomsDir(context)
         if (!dir.isDirectory) return false
         return dir.listFiles()?.any { f ->
             f.isFile && f.extension.lowercase() in (ROM_EXTENSIONS + ARCHIVE_EXTENSIONS)
@@ -494,10 +494,10 @@ object RomRepository {
     }
 
     fun getSaveDir(context: Context): File =
-        File(context.getExternalFilesDir(null) ?: context.filesDir, "saves").apply { mkdirs() }
+        StormUserStorage.resolveSubdir(context, "saves")
 
     fun getStateDir(context: Context): File =
-        File(context.getExternalFilesDir(null) ?: context.filesDir, "states").apply { mkdirs() }
+        StormUserStorage.resolveSubdir(context, "states")
 
     fun getSramFile(context: Context, rom: RomEntry): File =
         File(getSaveDir(context), "${getRomStorageKey(rom)}.sav")

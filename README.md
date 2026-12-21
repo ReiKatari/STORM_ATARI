@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Кроссплатформенный эмулятор Atari 2600, Coleco Gemini, Atari 5200, Atari 7800 и Atari XEGS для Android и Windows x64 (единое оптимизированное ядро STORM CORE + STORM COMPILER + Vulkan 1.1 + RetroArch librashader + по 5 уникальных 3D-скинов и безелов на платформу + аутентичные оверлеи, клавиатура Atari 5200 и переключатель клавиатуры XEGS + RetroAchievements + интерфейс STORM DS Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.1</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
+  Версия <code>1.0.2</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
 </p>
 
 <p align="center">
   <a href="https://github.com/ReiKatari/STORM_ATARI">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.1">Релиз STORM ATARI 1.0.1</a> -
+  <a href="https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.2">Релиз STORM ATARI 1.0.2</a> -
   <a href="https://stormgamesworld.ru/programs?repo=STORM_ATARI">Страница на STORM GAMES WORLD</a> -
   <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
   <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
@@ -39,7 +39,11 @@
 
 ---
 
-## Что нового в версии 1.0.1
+## Что нового в версии 1.0.2
+
+- **Единая папка данных `/storage/emulated/0/STORM ATARI/` (правило E317)**: автоматическое создание стандартных подпапок (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) и безопасная односторонняя миграция сохранений, BIOS, шейдеров, рамок, обложек и скриншотов (с сохранением Vulkan-драйверов внутри `filesDir/vulkan_drivers`).
+
+### Ранее в 1.0.1
 
 - **Уникальная фирменная иконка STORM ATARI без границ**: новая неоновая иконка в едином стиле семейства STORM для Android (Adaptive Icon, legacy/round, логотип) и Windows x64 (`AppIcon.ico`, `icon_512.png`, `logo.png`).
 - **Полный русский README и раздел благодарностей**: подробное руководство, список поддерживаемых платформ и форматов, горячие клавиши, команды сборки и полные кредиты всем авторам открытых компонентов.

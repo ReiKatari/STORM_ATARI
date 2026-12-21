@@ -217,7 +217,7 @@ object AtariPrefs {
     }
 
     private fun bundledBiosDir(context: Context): java.io.File =
-        java.io.File(context.filesDir, "bios").apply { mkdirs() }
+        StormUserStorage.resolveSubdir(context, "bios")
 
     fun ensureBundledBiosExtracted(context: Context) {
         val dir = bundledBiosDir(context)

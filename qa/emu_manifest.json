@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.1",
-  "version_code": 10001,
-  "rules_version_audited": 316,
+  "version": "1.0.2",
+  "version_code": 10002,
+  "rules_version_audited": 317,
   "device": {
     "serial": "R5CY52F0SKW",
     "model": "SM_S938B",
@@ -35,25 +35,26 @@
     "ui_canonical_12_locale_verified": true,
     "zero_hscroll_and_overlap_verified": true,
     "compiler_simd_wx_verified": true,
-    "hotpath_zero_alloc_verified": true
+    "hotpath_zero_alloc_verified": true,
+    "internal_storage_storm_root_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.1.apk",
-  "artifact_sha256": "419ddc45cadda9b29267b38576b0dbd82d1ca88613d3fb38b22a36c66a1ce4d6",
+  "artifact_path": "releases/STORM_ATARI_1.0.2.apk",
+  "artifact_sha256": "0ab97813ca52c925d8fec571534b86d08c38694843738629b474ac482a5b32c1",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.1.apk",
-      "sha256": "419ddc45cadda9b29267b38576b0dbd82d1ca88613d3fb38b22a36c66a1ce4d6",
-      "size_bytes": 28359126
+      "path": "releases/STORM_ATARI_1.0.2.apk",
+      "sha256": "0ab97813ca52c925d8fec571534b86d08c38694843738629b474ac482a5b32c1",
+      "size_bytes": 28361505
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.1_Setup.exe",
-      "sha256": "ed151b1a61762484970823cc48987b82078763ad8cadd2177857e976150a7074",
+      "path": "releases/STORM_ATARI_1.0.2_Setup.exe",
+      "sha256": "269f5e4de877ac452cb7c20b827de20a7fc4c210ab0bbe27b43e519b78c56dd0",
       "size_bytes": 131995560
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.1_Windows.zip",
-      "sha256": "1c0560734ae7501a9e76305c9d0d91a523058503eef5f973534a448a546fa87d",
-      "size_bytes": 79922765
+      "path": "releases/STORM_ATARI_1.0.2_Windows.zip",
+      "sha256": "b4e5ea5080c5fed04551b6ad8a137b47d1b664657add491afc57339c15ebf282",
+      "size_bytes": 79922849
     }
   },
   "platforms_verified": [
@@ -64,6 +65,6 @@
     "atari_xegs"
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-21T10:37:53Z",
-  "previous_version": "1.0.0"
+  "verified_at_utc": "2026-12-21T12:20:11Z",
+  "previous_version": "1.0.1"
 }
