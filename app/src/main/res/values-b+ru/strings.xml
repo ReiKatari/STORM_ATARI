@@ -80,7 +80,7 @@
     <string name="sec_covers">Источники обложек</string>
     <string name="sec_badges">Бейджи на карточках</string>
     <string name="toggle_libretro_covers">Обложки Libretro (BoxArt)</string>
-    <string name="toggle_libretro_covers_sub">Официальные обложки из базы 9132 игр GB/GBC/GBA (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Официальные обложки Atari 2600/5200/7800/8-bit (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Бейджи RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Загружать официальные бейджи с RetroAchievements по хешу ROM</string>
     <string name="toggle_platform_badge">Бейдж платформы (GB / GBC / GBA / Mini)</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">Нет кадров для перемотки</string>
     <string name="toast_solar_fmt">Солнце: %d/10</string>
     <string name="overlay_title">Экран, оверлей и шейдеры</string>
-    <string name="overlay_subtitle">Независимые профили для GB, GBC, GBA и Atari XEGS</string>
+    <string name="overlay_subtitle">Независимые профили для Atari 2600, Gemini, 5200, 7800 и XEGS</string>
     <string name="overlay_editor_btn_fmt">Редактор экрана и кнопок (%s)</string>
     <string name="overlay_ra_shader_fmt">Шейдер RetroArch .slangp (%s)</string>
     <string name="overlay_librashader_active">librashader активен (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Записано %1$d по адресу %2$s</string>
     <string name="ram_cheat_added_fmt">Добавлен чит: %s</string>
     <string name="skin_title">Корпус консоли (3D-скин)</string>
-    <string name="skin_subtitle">Независимые профили для GB, GBC, GBA и Atari XEGS</string>
+    <string name="skin_subtitle">Независимые профили для Atari 2600, Gemini, 5200, 7800 и XEGS</string>
     <string name="skin_brightness_fmt">Яркость корпуса (%s)</string>
     <string name="skin_none">Без корпуса (Полный экран)</string>
     <string name="boot_initializing">Инициализация STORM ATARI...</string>
@@ -529,7 +529,7 @@
     <string name="retry">Повторить</string>
     <string name="no_roms_found">Игры не найдены</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">Каталог игр GB / GBC / GBA и русификации</string>
+    <string name="sgw_store_subtitle">Каталог и переводы Atari 2600, 5200, 7800 и XEGS</string>
     <string name="sgw_tab_translations">Переводы</string>
     <string name="sgw_tab_updates">Обновления (%1$d)</string>
     <string name="sgw_downloading_status">Скачивание ROM</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Ошибка загрузки</string>
     <string name="err_no_writable_rom_dir">Не настроена папка ROM с правом записи</string>
     <string name="err_cancelled">Отменено пользователем</string>
-    <string name="err_invalid_rom">Скачанный файл не является корректным ROM GB/GBC/GBA</string>
+    <string name="err_invalid_rom">Скачанный файл не является корректным ROM Atari</string>
     <string name="err_write_rom_failed">Не удалось записать файл ROM</string>
     <string name="err_rom_dir_readonly">Папка ROM доступна только для чтения или недоступна</string>
-    <string name="err_invalid_replacement_rom">Заменяющий ROM не является корректным файлом GB/GBC/GBA</string>
+    <string name="err_invalid_replacement_rom">Заменяющий ROM не является корректным файлом Atari</string>
     <string name="err_write_replacement_failed">Не удалось записать обновлённый ROM</string>
     <string name="err_zip_no_rom">В ZIP-архиве не найден файл .gb/.gbc/.gba/.sgb</string>
     <string name="err_7z_no_rom">В 7z-архиве не найден файл .gb/.gbc/.gba/.sgb</string>

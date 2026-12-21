@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 object SgwApiClient {
     const val BASE_URL = "https://stormgamesworld.ru"
-    private const val USER_AGENT = "STORM-ATARI/1.0.0 (Android)"
+    private const val USER_AGENT = "STORM-ATARI/1.0.1 (Android)"
 
     private val REGION_TAG_REGEX = Regex("""\[(US|EU|JP|WW|AU|RU)\]""", RegexOption.IGNORE_CASE)
     private val COVER_BRACKET_GROUP_REGEX = Regex("""\[([^\]]+)\]""")
@@ -1063,12 +1063,12 @@ object SgwApiClient {
     private fun inferFilenameFromUrl(url: String, entry: SgwGameEntry): String {
         val tail = url.substringBefore('?').substringAfterLast('/').trim()
         if (
-            tail.endsWith(".gb", true) ||
-            tail.endsWith(".gbc", true) ||
-            tail.endsWith(".gba", true) ||
-            tail.endsWith(".sgb", true) ||
-            tail.endsWith(".min", true) ||
-            tail.endsWith(".pocket", true) ||
+            tail.endsWith(".a26", true) ||
+            tail.endsWith(".a52", true) ||
+            tail.endsWith(".a78", true) ||
+            tail.endsWith(".xex", true) ||
+            tail.endsWith(".atr", true) ||
+            tail.endsWith(".car", true) ||
             tail.endsWith(".zip", true) ||
             tail.endsWith(".7z", true)
         ) {

@@ -268,7 +268,7 @@ data class SystemOverlayProfile(
     val stickStyle: String = "classic",
     val hotkeyStyle: String = "circle",
     val buttonIconOverrides: Map<String, String> = emptyMap(),
-    val uiThemeKey: String = "", // "" = follow app theme, or any Theme.preferenceValue per GB/GBC/GBA!
+    val uiThemeKey: String = "", // "" = follow app theme, or any Theme.preferenceValue per Atari 2600/5200/7800/XEGS!
     val shaderOverlay: Int = NativeCore.FILTER_NEAREST,
     val retroArchShaderPath: String = "",
     val bezelStyle: String = "none",

@@ -80,7 +80,7 @@
     <string name="sec_covers">Fonti copertine</string>
     <string name="sec_badges">Badge schede</string>
     <string name="toggle_libretro_covers">Copertine Libretro BoxArt</string>
-    <string name="toggle_libretro_covers_sub">Copertine ufficiali da 9.132 titoli GB/GBC/GBA (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Copertine ufficiali da Atari 2600/5200/7800/8-bit (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Badge RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Scarica i badge ufficiali dei giochi da RetroAchievements tramite hash ROM</string>
     <string name="toggle_platform_badge">Badge piattaforma (GB / GBC / GBA / Mini)</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">Nessun fotogramma per riavvolgere</string>
     <string name="toast_solar_fmt">Sole: %d/10</string>
     <string name="overlay_title">Schermo, overlay e shader</string>
-    <string name="overlay_subtitle">Profili indipendenti per GB, GBC, GBA e Atari XEGS</string>
+    <string name="overlay_subtitle">Profili indipendenti per Atari 2600, Gemini, 5200, 7800 e XEGS</string>
     <string name="overlay_editor_btn_fmt">Editor schermo e pulsanti (%s)</string>
     <string name="overlay_ra_shader_fmt">Shader RetroArch .slangp (%s)</string>
     <string name="overlay_librashader_active">librashader attivo (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Scritto %1$d in %2$s</string>
     <string name="ram_cheat_added_fmt">Trucco aggiunto: %s</string>
     <string name="skin_title">Scocca console (Skin 3D)</string>
-    <string name="skin_subtitle">Profili indipendenti per GB, GBC, GBA e Atari XEGS</string>
+    <string name="skin_subtitle">Profili indipendenti per Atari 2600, Gemini, 5200, 7800 e XEGS</string>
     <string name="skin_brightness_fmt">Luminosità scocca (%s)</string>
     <string name="skin_none">Senza scocca (Schermo intero)</string>
     <string name="boot_initializing">Inizializzazione STORM ATARI...</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Download non riuscito</string>
     <string name="err_no_writable_rom_dir">Nessuna cartella ROM scrivibile configurata</string>
     <string name="err_cancelled">Annullato dall\'utente</string>
-    <string name="err_invalid_rom">Il file scaricato non è una ROM GB/GBC/GBA valida</string>
+    <string name="err_invalid_rom">Il file scaricato non è una ROM Atari valida</string>
     <string name="err_write_rom_failed">Impossibile scrivere il file ROM</string>
     <string name="err_rom_dir_readonly">Cartella ROM di sola lettura o non disponibile</string>
-    <string name="err_invalid_replacement_rom">La ROM sostitutiva non è un file GB/GBC/GBA valido</string>
+    <string name="err_invalid_replacement_rom">La ROM sostitutiva non è un file Atari valido</string>
     <string name="err_write_replacement_failed">Impossibile scrivere la ROM sostitutiva</string>
     <string name="err_zip_no_rom">L\'archivio ZIP non contiene ROM .gb/.gbc/.gba/.sgb</string>
     <string name="err_7z_no_rom">L\'archivio 7z non contiene ROM .gb/.gbc/.gba/.sgb</string>

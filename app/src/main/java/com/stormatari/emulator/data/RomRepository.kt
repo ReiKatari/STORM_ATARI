@@ -27,14 +27,16 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 object RomRepository {
-    private val ROM_EXTENSIONS = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val ROM_EXTENSIONS = setOf("a26", "a52", "a78", "xex", "atr", "xfd", "atx", "car", "cas", "bin", "rom")
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
-        "HANDHELDS/Atari 2600",
-        "HANDHELDS/Nintendo Coleco Gemini",
-        "HANDHELDS/Atari 5200",
-        "HANDHELDS/Atari 7800",
-        "HANDHELDS/Atari XEGS",
+        "CONSOLES/Atari 2600",
+        "CONSOLES/Coleco Gemini",
+        "CONSOLES/Atari 5200",
+        "CONSOLES/Atari 7800",
+        "CONSOLES/Atari XEGS",
+        "COMPUTERS/Atari 800",
+        "COMPUTERS/Atari XEGS",
     )
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
@@ -291,7 +293,7 @@ object RomRepository {
 
     fun resolveFileName(context: Context, uri: Uri): String {
         DocumentFile.fromSingleUri(context, uri)?.name?.let { return it }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.gba"
+        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.a26"
     }
 
     suspend fun materializeRomToCache(context: Context, rom: RomEntry): File? = withContext(Dispatchers.IO) {

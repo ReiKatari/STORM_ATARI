@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream
 object RomFileReplacementManager {
     private const val TAG = "RomFileReplacement"
     private const val MIN_VALID_ROM_BYTES = 512L
-    private val romExtensions = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val romExtensions = setOf("a26", "a52", "a78", "xex", "atr", "xfd", "atx", "car", "cas", "bin", "rom")
 
     suspend fun downloadNewRom(
         context: Context,
@@ -164,7 +164,7 @@ object RomFileReplacementManager {
             val (romPayload, cleanTargetName) = prepareRomPayload(partFile, outcome.suggestedFileName, entry)
             extractedTempFile = if (romPayload.absolutePath != partFile.absolutePath) romPayload else null
 
-            // 3. Verify payload (>= 512 bytes, valid GB/GBC/GBA ROM, not HTML/JSON/archive)
+            // 3. Verify payload (>= 512 bytes, valid Atari 2600/5200/7800/XEGS ROM, not HTML/JSON/archive)
             verifyRomPayload(romPayload)
             val inspectedPayload = RomRepository.inspectUri(context, Uri.fromFile(romPayload), cleanTargetName)
                 ?: return@withContext SgwReplaceResult(

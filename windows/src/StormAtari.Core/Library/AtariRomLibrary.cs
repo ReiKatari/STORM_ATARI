@@ -153,7 +153,7 @@ public sealed partial class AtariRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".gb" or ".gbc" or ".gba" or ".sgb" or ".min" or ".pocket" or ".zip" or ".7z";
+        return ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -242,7 +242,7 @@ public sealed partial class AtariRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -271,7 +271,7 @@ public sealed partial class AtariRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom")
                 {
                     match = entry;
                     break;
@@ -395,30 +395,26 @@ public sealed partial class AtariRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".gba" => StormPlatform.Gba,
-            ".gbc" => StormPlatform.Gbc,
-            ".sgb" => StormPlatform.Sgb,
-            ".gb" => StormPlatform.Gb,
-            ".min" => StormPlatform.PokemonMini,
-            ".pocket" => (data.Length >= 0x150 && (data[0x143] & 0x80) != 0) ? StormPlatform.Gbc : StormPlatform.Gb,
+            ".a26" => StormPlatform.Gb,
+            ".a52" => StormPlatform.Gbc,
+            ".a78" => StormPlatform.Gba,
+            ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" => StormPlatform.PokemonMini,
             _ => StormPlatform.None,
         };
 
-        if (plat == StormPlatform.None)
+        if (plat == StormPlatform.None && data.Length >= 16)
         {
-            if (data.Length > 0x21B8 && data[0x2100] == (byte)'M' && data[0x2101] == (byte)'N')
-            {
-                plat = StormPlatform.PokemonMini;
-            }
-            else if (data.Length >= 0xC0 && data[0xB2] == 0x96 && data[3] == 0xEA)
+            if (data.Length >= 128 && data[1] == (byte)'A' && data[2] == (byte)'T' && data[3] == (byte)'A' && data[4] == (byte)'R' && data[5] == (byte)'I' && data[6] == (byte)'7' && data[7] == (byte)'8' && data[8] == (byte)'0' && data[9] == (byte)'0')
             {
                 plat = StormPlatform.Gba;
             }
-            else if (data.Length >= 0x150)
+            else if (data[0] == 0xFF && data[1] == 0xFF)
             {
-                if ((data[0x143] & 0x80) != 0) plat = StormPlatform.Gbc;
-                else if (data[0x146] == 0x03 && data[0x14B] == 0x33) plat = StormPlatform.Sgb;
-                else plat = StormPlatform.Gb;
+                plat = StormPlatform.PokemonMini;
+            }
+            else if (ext is ".bin" or ".rom")
+            {
+                plat = StormPlatform.Gb;
             }
         }
         if (plat == StormPlatform.None) return false;
@@ -1116,10 +1112,11 @@ public sealed partial class AtariRomLibrary
 
     private static string RepoNameForKey(string sysKey) => sysKey switch
     {
-        "gb" => "Nintendo_-_Game_Boy",
-        "gbc" => "Nintendo_-_Game_Boy_Color",
-        "atari_xegs" => "Nintendo_-_Pokemon_Mini",
-        _ => "Nintendo_-_Game_Boy_Advance",
+        "atari_2600" or "coleco_gemini" or "gb" or "sgb" => "Atari_-_2600",
+        "atari_5200" or "gbc" => "Atari_-_5200",
+        "atari_7800" or "gba" => "Atari_-_7800",
+        "atari_xegs" => "Atari_-_8-bit",
+        _ => "Atari_-_2600",
     };
 
     private static string[] BuildLibretroImageUrls(string sysKey, string fileName, string folder = "Named_Boxarts")

@@ -2,8 +2,8 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.0",
-  "version_code": 10000,
+  "version": "1.0.1",
+  "version_code": 10001,
   "rules_version_audited": 316,
   "device": {
     "serial": "R5CY52F0SKW",
@@ -37,23 +37,23 @@
     "compiler_simd_wx_verified": true,
     "hotpath_zero_alloc_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.0.apk",
-  "artifact_sha256": "e44e4dd840daf7a1f95b1538c5f598058cb590ab51afac60bed0a9a2330dd716",
+  "artifact_path": "releases/STORM_ATARI_1.0.1.apk",
+  "artifact_sha256": "419ddc45cadda9b29267b38576b0dbd82d1ca88613d3fb38b22a36c66a1ce4d6",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.0.apk",
-      "sha256": "e44e4dd840daf7a1f95b1538c5f598058cb590ab51afac60bed0a9a2330dd716",
-      "size_bytes": 28039610
+      "path": "releases/STORM_ATARI_1.0.1.apk",
+      "sha256": "419ddc45cadda9b29267b38576b0dbd82d1ca88613d3fb38b22a36c66a1ce4d6",
+      "size_bytes": 28359126
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.0_Setup.exe",
-      "sha256": "99b9171c80e84dd65ca78eda5dc2305a357edd35628c8a9c8cc0b9a71be44d34",
-      "size_bytes": 131897256
+      "path": "releases/STORM_ATARI_1.0.1_Setup.exe",
+      "sha256": "ed151b1a61762484970823cc48987b82078763ad8cadd2177857e976150a7074",
+      "size_bytes": 131995560
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.0_Windows.zip",
-      "sha256": "f419521dc4a15455a8f23b2da2a7ee4838b179c0c6ddc0e84522572f40f82614",
-      "size_bytes": 79845248
+      "path": "releases/STORM_ATARI_1.0.1_Windows.zip",
+      "sha256": "1c0560734ae7501a9e76305c9d0d91a523058503eef5f973534a448a546fa87d",
+      "size_bytes": 79922765
     }
   },
   "platforms_verified": [
@@ -64,5 +64,6 @@
     "atari_xegs"
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-21T08:11:47Z"
+  "verified_at_utc": "2026-12-21T10:37:53Z",
+  "previous_version": "1.0.0"
 }

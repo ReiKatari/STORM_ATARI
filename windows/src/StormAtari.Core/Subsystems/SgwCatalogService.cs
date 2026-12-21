@@ -37,7 +37,7 @@ public sealed class SgwCatalogGame
     public int GameId { get; set; }
     public int PlatformId { get; set; }
     public StormPlatform Platform { get; set; } = StormPlatform.Gba;
-    public string PlatformName { get; set; } = "GBA";
+    public string PlatformName { get; set; } = "Atari 2600";
     public string Title { get; set; } = string.Empty;
     public string OriginalTitle { get; set; } = string.Empty;
     public string FinalTitle { get; set; } = string.Empty;
@@ -182,7 +182,7 @@ internal partial class SgwCatalogJsonContext : JsonSerializerContext
 
 /// <summary>
 /// Fetches and caches the STORM GAMES WORLD catalog and /translations feed for all 4 supported platforms
-/// (GB, GBC, GBA, Atari XEGS),
+/// (Atari 2600, 5200, 7800, Atari XEGS),
 /// matches local ROMs for version/translation updates, and performs resilient HTTP/1.1 downloads
 /// with Smart DNS failover (87.255.6.63), multi-URL fallback, Range resume, and 100% save migration.
 /// </summary>
@@ -1799,7 +1799,7 @@ public sealed class SgwCatalogService
             {
                 finalRomFileName = SanitizeFileName(baseFileName);
                 string ext = Path.GetExtension(finalRomFileName).ToLowerInvariant();
-                if (ext is not (".gb" or ".gbc" or ".gba" or ".sgb" or ".min" or ".pocket"))
+                if (ext is not (".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".car"))
                 {
                     finalRomFileName = Path.GetFileNameWithoutExtension(finalRomFileName) + preferredExt;
                 }
@@ -2368,7 +2368,7 @@ public sealed class SgwCatalogService
                         .FirstOrDefault(f =>
                         {
                             string ext = Path.GetExtension(f).ToLowerInvariant();
-                            return ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket" && new FileInfo(f).Length > 512;
+                            return ext is ".a78" or ".a52" or ".a26" or ".xex" or ".atr" or ".car" && new FileInfo(f).Length > 512;
                         });
                     if (!string.IsNullOrWhiteSpace(foundRom))
                     {
@@ -2408,7 +2408,7 @@ public sealed class SgwCatalogService
         {
             if (string.IsNullOrWhiteSpace(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
             string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-            if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+            if (ext is ".a78" or ".a52" or ".a26" or ".xex" or ".atr" or ".car")
             {
                 match = entry;
                 break;
@@ -2945,11 +2945,11 @@ public sealed class SgwCatalogService
 
     private static string DefaultExtensionForPlatform(StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb => ".gb",
-        StormPlatform.Gbc => ".gbc",
-        StormPlatform.Sgb => ".sgb",
-        StormPlatform.PokemonMini => ".min",
-        _ => ".gba",
+        StormPlatform.Gb => ".a26",
+        StormPlatform.Gbc => ".a52",
+        StormPlatform.Sgb => ".xex",
+        StormPlatform.PokemonMini => ".atr",
+        _ => ".a78",
     };
 
     private static string SanitizeFileName(string raw)

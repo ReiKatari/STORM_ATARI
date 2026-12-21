@@ -14,7 +14,7 @@ using StormAtari.UI.Common;
 namespace StormAtari.UI.Views.Emulation;
 
 /// <summary>
-/// Animated 3D GB/GBC/GBA neon STORM boot splash overlay matching the STORM ecosystem style.
+/// Animated 3D Atari 2600/5200/7800/XEGS neon STORM boot splash overlay matching the STORM ecosystem style.
 /// </summary>
 public class Atari3DBootOverlay : Border
 {

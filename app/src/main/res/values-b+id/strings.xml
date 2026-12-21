@@ -80,7 +80,7 @@
     <string name="sec_covers">Sumber Sampul</string>
     <string name="sec_badges">Lencana Kartu</string>
     <string name="toggle_libretro_covers">Sampul BoxArt Libretro</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from 9,132-title GB/GBC/GBA index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from Atari 2600/5200/7800/8-bit index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Lencana RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Unduh lencana game resmi dari RetroAchievements berdasarkan hash ROM</string>
     <string name="toggle_platform_badge">Lencana Platform (GB / GBC / GBA / Mini)</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">Tidak ada bingkai untuk diputar ulang</string>
     <string name="toast_solar_fmt">Surya: %d/10</string>
     <string name="overlay_title">Layar, Hamparan, dan Shader</string>
-    <string name="overlay_subtitle">Independent profiles for GB, GBC, GBA &amp; Atari XEGS</string>
+    <string name="overlay_subtitle">Independent profiles for Atari 2600, Gemini, 5200, 7800 &amp; XEGS</string>
     <string name="overlay_editor_btn_fmt">Editor Layar &amp; Tombol (%s)</string>
     <string name="overlay_ra_shader_fmt">Shader RetroArch .slangp (%s)</string>
     <string name="overlay_librashader_active">librashader aktif (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Menulis %1$d ke %2$s</string>
     <string name="ram_cheat_added_fmt">Cheat ditambahkan: %s</string>
     <string name="skin_title">Cangkang Konsol (Skin 3D)</string>
-    <string name="skin_subtitle">Independent profiles for GB, GBC, GBA &amp; Atari XEGS</string>
+    <string name="skin_subtitle">Independent profiles for Atari 2600, Gemini, 5200, 7800 &amp; XEGS</string>
     <string name="skin_brightness_fmt">Kecerahan Cangkang (%s)</string>
     <string name="skin_none">Tanpa Skin (Layar Penuh)</string>
     <string name="boot_initializing">Initializing STORM ATARI...</string>
@@ -986,10 +986,10 @@
     <string name="err_download_failed">Unduhan gagal</string>
     <string name="err_no_writable_rom_dir">Tidak ada folder ROM yang dapat ditulis</string>
     <string name="err_cancelled">Dibatalkan oleh pengguna</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid GB/GBC/GBA ROM</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid Atari ROM</string>
     <string name="err_write_rom_failed">Gagal menulis berkas ROM</string>
     <string name="err_rom_dir_readonly">Folder ROM hanya baca atau tidak tersedia</string>
-    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid GB/GBC/GBA file</string>
+    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid Atari file</string>
     <string name="err_write_replacement_failed">Gagal menulis ROM pengganti</string>
     <string name="err_zip_no_rom">ZIP archive contains no .gb/.gbc/.gba/.sgb ROM file</string>
     <string name="err_7z_no_rom">7z archive contains no .gb/.gbc/.gba/.sgb ROM file</string>

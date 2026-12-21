@@ -80,7 +80,7 @@
     <string name="sec_covers">Cover Art Sources</string>
     <string name="sec_badges">Card Badges</string>
     <string name="toggle_libretro_covers">Libretro BoxArt Covers</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from 9,132-title GB/GBC/GBA index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Official Atari 2600/5200/7800/8-bit boxart (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements Badges</string>
     <string name="toggle_ra_covers_sub">Download official game badges from RetroAchievements by ROM hash</string>
     <string name="toggle_platform_badge">Platform Badge (GB / GBC / GBA / Mini)</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">No frames available to rewind</string>
     <string name="toast_solar_fmt">Solar: %d/10</string>
     <string name="overlay_title">Screen, Overlay &amp; Shaders</string>
-    <string name="overlay_subtitle">Independent profiles for GB, GBC, GBA &amp; Atari XEGS</string>
+    <string name="overlay_subtitle">Independent profiles for Atari 2600, Gemini, 5200, 7800 &amp; XEGS</string>
     <string name="overlay_editor_btn_fmt">Screen &amp; Buttons Editor (%s)</string>
     <string name="overlay_ra_shader_fmt">RetroArch .slangp Shader (%s)</string>
     <string name="overlay_librashader_active">librashader active (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Wrote %1$d to %2$s</string>
     <string name="ram_cheat_added_fmt">Cheat added: %s</string>
     <string name="skin_title">Console Shell (3D Skin)</string>
-    <string name="skin_subtitle">Independent profiles for GB, GBC, GBA &amp; Atari XEGS</string>
+    <string name="skin_subtitle">Independent profiles for Atari 2600, Gemini, 5200, 7800 &amp; XEGS</string>
     <string name="skin_brightness_fmt">Shell Brightness (%s)</string>
     <string name="skin_none">No Skin (Fullscreen)</string>
     <string name="boot_initializing">Initializing STORM ATARI...</string>
@@ -529,7 +529,7 @@
     <string name="retry">Retry</string>
     <string name="no_roms_found">No ROMs found</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">GB, GBC and GBA catalog and Russian translations</string>
+    <string name="sgw_store_subtitle">Atari 2600, 5200, 7800 &amp; XEGS catalog and translations</string>
     <string name="sgw_tab_translations">Translations</string>
     <string name="sgw_tab_updates">Updates (%1$d)</string>
     <string name="sgw_downloading_status">Downloading ROM</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Download failed</string>
     <string name="err_no_writable_rom_dir">No writable ROM folder configured</string>
     <string name="err_cancelled">Cancelled by user</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid GB/GBC/GBA ROM</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid Atari ROM</string>
     <string name="err_write_rom_failed">Failed to write ROM file</string>
     <string name="err_rom_dir_readonly">ROM folder is read-only or unavailable</string>
-    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid GB/GBC/GBA file</string>
+    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid Atari file</string>
     <string name="err_write_replacement_failed">Failed to write replacement ROM</string>
     <string name="err_zip_no_rom">ZIP archive contains no .gb/.gbc/.gba/.sgb ROM file</string>
     <string name="err_7z_no_rom">7z archive contains no .gb/.gbc/.gba/.sgb ROM file</string>

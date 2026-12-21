@@ -44,13 +44,13 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-ATARI/2.10.1 (Android)"
+    private const val USER_AGENT = "STORM-ATARI/1.0.1 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
-    private const val REPO_GB = "Nintendo_-_Game_Boy"
-    private const val REPO_GBC = "Nintendo_-_Game_Boy_Color"
-    private const val REPO_GBA = "Nintendo_-_Game_Boy_Advance"
-    private const val REPO_POKEMON_MINI = "Nintendo_-_Pokemon_Mini"
+    private const val REPO_GB = "Atari_-_2600"
+    private const val REPO_GBC = "Atari_-_5200"
+    private const val REPO_GBA = "Atari_-_7800"
+    private const val REPO_POKEMON_MINI = "Atari_-_8-bit"
 
     private data class IndexEntry(
         val fileName: String,
@@ -89,7 +89,7 @@ object BoxArtRepository {
     private val failedSgw = ConcurrentHashMap<String, Long>()
 
     private fun libretroCacheDir(context: Context): File =
-        File(context.filesDir, "boxart").apply { mkdirs() }
+        File(context.filesDir, "boxart_atari").apply { mkdirs() }
 
     private fun sgwCoverCacheDir(context: Context): File =
         File(context.cacheDir, "sgw_covers").apply { mkdirs() }
@@ -101,10 +101,11 @@ object BoxArtRepository {
         File(context.filesDir, "custom_covers").apply { mkdirs() }
 
     private fun downloadedIndexFile(context: Context, system: ConsoleSystem): File =
-        File(libretroCacheDir(context), "gh_index_${system.name.lowercase()}_v3.txt")
+        File(libretroCacheDir(context), "gh_index_atari_${system.name.lowercase()}_v4.txt")
 
     private fun coverKey(rom: RomEntry): String {
-        val base = rom.md5.ifBlank { rom.crc32.toString(16) }.ifBlank { rom.fileName.hashCode().toString() }
+        val crcPart = if (rom.crc32 != 0L) rom.crc32.toString(16) else ""
+        val base = rom.md5.ifBlank { crcPart }.ifBlank { "${rom.fileName}_${rom.uriString}".hashCode().toString() }
         return "${rom.consoleSystem.name.lowercase()}_${base.replace(Regex("[^a-zA-Z0-9_-]"), "_")}"
     }
 
@@ -116,9 +117,9 @@ object BoxArtRepository {
     }
 
     private fun assetNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "boxart_index/gb.txt"
-        ConsoleSystem.GBC -> "boxart_index/gbc.txt"
-        ConsoleSystem.GBA -> "boxart_index/gba.txt"
+        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "boxart_index/atari_2600.txt"
+        ConsoleSystem.GBC -> "boxart_index/atari_5200.txt"
+        ConsoleSystem.GBA -> "boxart_index/atari_7800.txt"
         ConsoleSystem.POKEMON_MINI -> "boxart_index/atari_xegs.txt"
     }
 
