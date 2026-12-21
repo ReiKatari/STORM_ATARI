@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Storm.AuroraFluid.Kit/Storm.AuroraFluid.Kit.csproj" />
+    <Project Path="src/StormAtari.Core/StormAtari.Core.csproj" />
+    <Project Path="src/StormAtari.UI/StormAtari.UI.csproj" />
+    <Project Path="src/StormAtari.Desktop/StormAtari.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/installer/">
+    <Project Path="installer/StormAtari.Installer.csproj" />
+  </Folder>
+</Solution>

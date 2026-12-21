@@ -1,0 +1,491 @@
+{
+  "schema": "storm.bezels/1",
+  "emulator": "STORM ATARI",
+  "platforms": {
+    "atari_2600": [
+      {
+        "id": "classic_cartridge",
+        "label": "Atari 2600 Classic Hardware",
+        "landscape": "bezels/atari_2600/classic_cartridge.webp",
+        "portrait": "bezels/atari_2600/classic_cartridge_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "d05748bee4eff7aa4f9fb2a043f5aafb67a14ceeab4c6ed0441ef2fab4721ec6"
+      },
+      {
+        "id": "cyber_arcade",
+        "label": "Atari 2600 Cyber Arcade",
+        "landscape": "bezels/atari_2600/cyber_arcade.webp",
+        "portrait": "bezels/atari_2600/cyber_arcade_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "acaeac49bb78251931c99ba121c7b4600c0a6f8069578b5a6429db0721a79df4"
+      },
+      {
+        "id": "hardware_art",
+        "label": "Atari 2600 Studio Edition",
+        "landscape": "bezels/atari_2600/hardware_art.webp",
+        "portrait": "bezels/atari_2600/hardware_art_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "964ab366727bef4cb00cecf0500884c88bb22403e752a7f38b723a03363f3405"
+      },
+      {
+        "id": "museum_dark",
+        "label": "Atari 2600 Museum Dark",
+        "landscape": "bezels/atari_2600/museum_dark.webp",
+        "portrait": "bezels/atari_2600/museum_dark_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "745a8c2871a8712162907884064649bedc9358f503f040aaf574963902e15524"
+      },
+      {
+        "id": "retro_magazine",
+        "label": "Atari 2600 Retro 1977",
+        "landscape": "bezels/atari_2600/retro_magazine.webp",
+        "portrait": "bezels/atari_2600/retro_magazine_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "cbf5e86b784ac4ffa2a91140ba68bf9b705c0e7888282cd008940704b5d1041e"
+      }
+    ],
+    "coleco_gemini": [
+      {
+        "id": "classic_cartridge",
+        "label": "Coleco Gemini Classic Hardware",
+        "landscape": "bezels/coleco_gemini/classic_cartridge.webp",
+        "portrait": "bezels/coleco_gemini/classic_cartridge_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "efb8709c0489792c2e1939eb9d3bcc0ab7b851b4961951bf183efe2be9e7b611"
+      },
+      {
+        "id": "cyber_arcade",
+        "label": "Coleco Gemini Cyber Arcade",
+        "landscape": "bezels/coleco_gemini/cyber_arcade.webp",
+        "portrait": "bezels/coleco_gemini/cyber_arcade_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "aad0283eb9421b65efed95f49d88d754b6ba579a435ed2cde3ee0f66dcb43347"
+      },
+      {
+        "id": "hardware_art",
+        "label": "Coleco Gemini Studio Edition",
+        "landscape": "bezels/coleco_gemini/hardware_art.webp",
+        "portrait": "bezels/coleco_gemini/hardware_art_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "1b7c15f065c2ef1a643951b31beb7ce2e70bde324b29a3c550588f3aac7ded45"
+      },
+      {
+        "id": "museum_dark",
+        "label": "Coleco Gemini Museum Dark",
+        "landscape": "bezels/coleco_gemini/museum_dark.webp",
+        "portrait": "bezels/coleco_gemini/museum_dark_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "bdf7ebcdf87bd9dc4cdfe846905ab654bddfc960948214025564b00535c5ce43"
+      },
+      {
+        "id": "retro_magazine",
+        "label": "Coleco Gemini Retro 1977",
+        "landscape": "bezels/coleco_gemini/retro_magazine.webp",
+        "portrait": "bezels/coleco_gemini/retro_magazine_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "33c08dbbae919821ed95c6a2bd8e1189d2342701b92031b75c089a2898e06528"
+      }
+    ],
+    "atari_5200": [
+      {
+        "id": "classic_cartridge",
+        "label": "Atari 5200 Classic Hardware",
+        "landscape": "bezels/atari_5200/classic_cartridge.webp",
+        "portrait": "bezels/atari_5200/classic_cartridge_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "743194ed462482781a2f50a7173611460013cfb49252b52e5c4629f96a79cdeb"
+      },
+      {
+        "id": "cyber_arcade",
+        "label": "Atari 5200 Cyber Arcade",
+        "landscape": "bezels/atari_5200/cyber_arcade.webp",
+        "portrait": "bezels/atari_5200/cyber_arcade_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "6d92d4bbb6c3e3b17884b7b1e738d4e17c02a859fa4587fe880e890762064e5e"
+      },
+      {
+        "id": "hardware_art",
+        "label": "Atari 5200 Studio Edition",
+        "landscape": "bezels/atari_5200/hardware_art.webp",
+        "portrait": "bezels/atari_5200/hardware_art_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "482d3ea7f94760a1b3f24f6e031798c7fdfc9fb4dd104038ac2d2eec53024268"
+      },
+      {
+        "id": "museum_dark",
+        "label": "Atari 5200 Museum Dark",
+        "landscape": "bezels/atari_5200/museum_dark.webp",
+        "portrait": "bezels/atari_5200/museum_dark_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "4fa1bddfaf1163d0a6e24bea600209ba2d3832ce66bbd2dc57ea38a2d787ceec"
+      },
+      {
+        "id": "retro_magazine",
+        "label": "Atari 5200 Retro 1977",
+        "landscape": "bezels/atari_5200/retro_magazine.webp",
+        "portrait": "bezels/atari_5200/retro_magazine_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "a6a15530fcaf3c3705a07b0b09644b700610fa6af2b791db370c98c144cfb80e"
+      }
+    ],
+    "atari_7800": [
+      {
+        "id": "classic_cartridge",
+        "label": "Atari 7800 Classic Hardware",
+        "landscape": "bezels/atari_7800/classic_cartridge.webp",
+        "portrait": "bezels/atari_7800/classic_cartridge_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "a2301c35f22e633bf2beb4290a455ad12ce001edd8154b64ff7b1f3f6a190034"
+      },
+      {
+        "id": "cyber_arcade",
+        "label": "Atari 7800 Cyber Arcade",
+        "landscape": "bezels/atari_7800/cyber_arcade.webp",
+        "portrait": "bezels/atari_7800/cyber_arcade_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "77d93bda839d743fd4e05c2597e6db87d9c5d7720b8dee591f43b7da1a4ad336"
+      },
+      {
+        "id": "hardware_art",
+        "label": "Atari 7800 Studio Edition",
+        "landscape": "bezels/atari_7800/hardware_art.webp",
+        "portrait": "bezels/atari_7800/hardware_art_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "9dd6b762bf5a040c96a15b26845b2b56fdafbf24e72c3c3a79a81ed8fb7a17f6"
+      },
+      {
+        "id": "museum_dark",
+        "label": "Atari 7800 Museum Dark",
+        "landscape": "bezels/atari_7800/museum_dark.webp",
+        "portrait": "bezels/atari_7800/museum_dark_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "f2fcaf8fb4c260f3df49bb1085691c59d8134df27365b7a2299a58e98c10d4af"
+      },
+      {
+        "id": "retro_magazine",
+        "label": "Atari 7800 Retro 1977",
+        "landscape": "bezels/atari_7800/retro_magazine.webp",
+        "portrait": "bezels/atari_7800/retro_magazine_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "88abff19fd07573a93a91a84fb5416af7e46209b9382acaac7fdc2bb2630725d"
+      }
+    ],
+    "atari_xegs": [
+      {
+        "id": "classic_cartridge",
+        "label": "Atari XEGS Classic Hardware",
+        "landscape": "bezels/atari_xegs/classic_cartridge.webp",
+        "portrait": "bezels/atari_xegs/classic_cartridge_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "cc31b3d3c2382c05bcd02c0733602f3d37522335b57c560e10b12dfc6531756e"
+      },
+      {
+        "id": "cyber_arcade",
+        "label": "Atari XEGS Cyber Arcade",
+        "landscape": "bezels/atari_xegs/cyber_arcade.webp",
+        "portrait": "bezels/atari_xegs/cyber_arcade_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "8ca2da9679851fc747d40dd8c7f0f6fde6f42e9e9f37b9b9a3843f8fb43da999"
+      },
+      {
+        "id": "hardware_art",
+        "label": "Atari XEGS Studio Edition",
+        "landscape": "bezels/atari_xegs/hardware_art.webp",
+        "portrait": "bezels/atari_xegs/hardware_art_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "334f2a4a9e8719e1403d8429d0a5cccf1ab5d5fb8746b4d5b42caaf055e12389"
+      },
+      {
+        "id": "museum_dark",
+        "label": "Atari XEGS Museum Dark",
+        "landscape": "bezels/atari_xegs/museum_dark.webp",
+        "portrait": "bezels/atari_xegs/museum_dark_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "780527b0d477acf820ac86e77dc0a9083efa049ecb20ad124f1ec138c569caa5"
+      },
+      {
+        "id": "retro_magazine",
+        "label": "Atari XEGS Retro 1977",
+        "landscape": "bezels/atari_xegs/retro_magazine.webp",
+        "portrait": "bezels/atari_xegs/retro_magazine_portrait.webp",
+        "screen_rect": [
+          0.1852,
+          0.0806,
+          0.6289,
+          0.8389
+        ],
+        "portrait_screen_rect": [
+          0.05,
+          0.1398,
+          0.9,
+          0.3797
+        ],
+        "sha256": "a9ed2bba3625a31905f79032fcfab8669d81881bf14b8e2eb2dddcecb6898249"
+      }
+    ]
+  }
+}
