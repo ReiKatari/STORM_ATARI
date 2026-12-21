@@ -1,79 +1,84 @@
-<p align="center">
-  <img src="logo.png" width="220" alt="STORM ATARI Logo" />
-</p>
-
+<p align="center"><img src="logo.png" width="220" alt="STORM ATARI Logo" /></p>
 <h1 align="center">STORM ATARI</h1>
+<img src="https://img.shields.io/badge/Платформы-Android%20%7C%20Windows%20x64-0ea5e9" alt="Платформы" />
+<img src="https://img.shields.io/badge/Ядро-STORM%20CORE%20(Stella%20%7C%20Atari800%20%7C%20ProSystem)-7c3aed" alt="Ядро" />
+<img src="https://img.shields.io/badge/Android-Kotlin%20%7C%20Jetpack%20Compose%20%7C%20NDK%2028-16a34a" alt="Android" />
+<img src="https://img.shields.io/badge/Desktop-.NET%2010%20%7C%20Avalonia%20UI%20%7C%20SkiaSharp-2563eb" alt="Desktop" />
+<img src="https://img.shields.io/badge/Графика-Vulkan%201.1%20%7C%20OpenGL%20ES%203.2%20%7C%20librashader-ea580c" alt="Графика" />
+<img src="https://img.shields.io/badge/Лицензия-MPL--2.0%20%2F%20GPL--2.0-475569" alt="Лицензия" />
 
-<p align="center">
-  <strong>Кроссплатформенный эмулятор Atari 2600, Coleco Gemini, Atari 5200, Atari 7800 и Atari XEGS для Android и Windows x64 (единое оптимизированное ядро STORM CORE + STORM COMPILER + Vulkan 1.1 + RetroArch librashader + по 5 уникальных 3D-скинов и безелов на платформу + аутентичные оверлеи, клавиатура Atari 5200 и переключатель клавиатуры XEGS + RetroAchievements + интерфейс STORM DS Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.2</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
-</p>
+> Кроссплатформенный бесплатный эмулятор Atari 2600, Coleco Gemini, Atari 5200, Atari 7800 и Atari XEGS для Android и Windows x64. Построен на едином хосте STORM CORE с изолированными ядрами Stella, Atari800 и ProSystem, ускорителем STORM COMPILER, Vulkan 1.1 / librashader, встроенными чистыми OS ROM Altirra и аутентичными 3D-скинами.
 
-<p align="center">
-  <a href="https://github.com/ReiKatari/STORM_ATARI">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.2">Релиз STORM ATARI 1.0.2</a> -
-  <a href="https://stormgamesworld.ru/programs?repo=STORM_ATARI">Страница на STORM GAMES WORLD</a> -
-  <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
-  <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
-</p>
+**Версия:** `1.0.2` | **GitHub:** [ReiKatari/STORM_ATARI](https://github.com/ReiKatari/STORM_ATARI) | **Релизы:** [STORM ATARI 1.0.2](https://github.com/ReiKatari/STORM_ATARI/releases/tag/1.0.2) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_ATARI) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ---
 
 ## О проекте
 
-**STORM ATARI** - это современный 100% бесплатный эмулятор с открытым исходным кодом (MPL-2.0, без рекламы, без платных подписок и без телеметрии) для классического семейства игровых систем **Atari 2600**, **Coleco Gemini**, **Atari 5200 SuperSystem**, **Atari 7800 ProSystem** и **Atari XEGS** для **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**.
+**STORM ATARI** - это 100% бесплатный эмулятор с открытым исходным кодом (`MPL-2.0`; интегрированные ядра Stella, Atari800 и ProSystem под `GPL-2.0`, без рекламы, подписок и телеметрии) для классического семейства консолей и компьютеров **Atari 2600**, **Coleco Gemini**, **Atari 5200 SuperSystem**, **Atari 7800 ProSystem** и **Atari XEGS** на **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**.
 
-Проект выполнен в фирменном визуальном стиле экосистемы **STORM** (единая дизайн-система **Watermelon** на Android и **AuroraFluid** на Windows по стандарту **STORM DS**), открывается мгновенно в полноэкранном режиме без системных панелей и работает на едином оптимизированном хосте **STORM CORE** с ускорителем **STORM COMPILER** и изолированными нативными ядрами **Stella** (Atari 2600 / Coleco Gemini), **Atari800** (Atari 5200 / Atari XEGS со встроенными чистыми OS ROM Altirra) и **ProSystem** (Atari 7800).
+Проект оформлен в едином визуальном стиле экосистемы **STORM** (**Watermelon** на Android и **AuroraFluid** на Windows по стандарту **STORM DS**), открывается мгновенно в полноэкранном режиме, поддерживает 12 языков и хранит все пользовательские данные на Android в единой папке `/storage/emulated/0/STORM ATARI/` (правило E317).
+
+---
+
+## Технологический стек
+
+- **Нативное ядро**: C/C++17, STORM CORE (`storm_atari_core`), изолированные библиотеки `storm_atari_stella` (Stella), `storm_atari_atari800` (Atari800 + Altirra OS/BASIC/5200), `storm_atari_prosystem` (ProSystem + BupBoop / CoreTone)
+- **Оптимизация и SIMD**: STORM COMPILER (выравнивание по 64-байтным кэш-линиям), неблокирующие счётчики `FastMemCache`, CPUID, AVX2, SSE2, ARM64 NEON
+- **Android**: Kotlin, Jetpack Compose, Material 3, Android NDK 28, CMake, Ninja, Coil
+- **Windows x64**: C#, .NET 10, Avalonia UI, SkiaSharp, MSVC Release, XInput
+- **Графика и шейдеры**: Vulkan 1.1, OpenGL ES 3.2, librashader (`.slang` / `.slangp` / `.glsl` / `.glslp`), libadrenotools, калибровочные ТВ-таблицы
+- **Звук и сохранения**: Google Oboe (задержка 6/12 мс), двухступенчатая стереопанорама с кэшем фильтров, переиспользование буфера `rewind_scratch`
+- **Экосистема и сервисы**: RetroAchievements (`rcheevos`), сетевой / локальный мультиплеер, Libretro Thumbnails, GitHub / STORM GAMES WORLD Updater
 
 ---
 
 ## Поддерживаемые платформы и форматы
 
-| # | Платформа | Ядро | Форматы образов | Особенности |
+### Поддерживаемые системы (5 платформ)
+
+| # | Платформа | Ядро | Форматы образов | BIOS и особенности |
 | --- | --- | --- | --- | --- |
-| 1 | **Atari 2600** | **Stella** (`storm_atari_stella`) | `.a26`, `.bin`, `.rom`, `.zip`, `.7z` | Переключатели `RESET` / `SELECT` / `COLOR/BW` / `DIFF A` / `DIFF B`, NTSC/PAL |
-| 2 | **Coleco Gemini** | **Stella** (`storm_atari_stella`) | `.a26`, `.bin`, `.rom`, `.zip`, `.7z` | Полная совместимость с библиотекой 2600 и аутентичным двойным стиком |
-| 3 | **Atari 5200** | **Atari800** (`storm_atari_atari800`) | `.a52`, `.bin`, `.rom`, `.zip`, `.7z` | Встроенный Altirra 5200 OS ROM, два огня и сворачиваемая 12-кнопочная клавиатура |
-| 4 | **Atari 7800** | **ProSystem** (`storm_atari_prosystem`) | `.a78`, `.bin`, `.zip`, `.7z` | Контроллер ProLine с двумя кнопками огня, поддержка POKEY и заголовков A78 |
-| 5 | **Atari XEGS** | **Atari800** (`storm_atari_atari800`) | `.xex`, `.atr`, `.car`, `.rom`, `.bin`, `.zip`, `.7z` | Встроенные Altirra OS/BASIC ROM, переключатель экранной клавиатуры и POKEY |
+| 1 | **Atari 2600** | Stella (`storm_atari_stella`) | `.a26`, `.bin`, `.rom`, `.zip`, `.7z` | BIOS не нужен; переключатели `RESET`, `SELECT`, `COLOR/BW`, `DIFF A/B`, NTSC/PAL |
+| 2 | **Coleco Gemini** | Stella (`storm_atari_stella`) | `.a26`, `.bin`, `.rom`, `.zip`, `.7z` | BIOS не нужен; полная совместимость с 2600 и двойной стик |
+| 3 | **Atari 5200** | Atari800 (`storm_atari_atari800`) | `.a52`, `.bin`, `.rom`, `.zip`, `.7z` | Встроенный Altirra 5200 OS ROM; сворачиваемая 12-кнопочная клавиатура |
+| 4 | **Atari 7800** | ProSystem (`storm_atari_prosystem`) | `.a78`, `.bin`, `.zip`, `.7z` | Контроллер ProLine (2 огня), поддержка POKEY и заголовков A78 |
+| 5 | **Atari XEGS** | Atari800 (`storm_atari_atari800`) | `.xex`, `.atr`, `.car`, `.rom`, `.bin`, `.zip`, `.7z` | Встроенные Altirra OS/BASIC ROM; переключатель экранной клавиатуры и POKEY |
+
+### Пакеты релизов
+
+| Артефакт | Платформа | Назначение |
+| --- | --- | --- |
+| `STORM_ATARI_1.0.2.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанная универсальная сборка с изолированными ядрами Stella/Atari800/ProSystem, Google Oboe и librashader |
+| `STORM_ATARI_1.0.2_Windows.zip` | Windows 10/11 (x64) | Портативная версия с `STORM ATARI.exe`, `storm_atari_core.dll` и 3 под-ядрами |
+| `STORM_ATARI_1.0.2_Setup.exe` | Windows 10/11 (x64) | Подписанный установщик STORM INSTALLER (Standard / Portable, 11 языков) |
 
 ---
 
-## Что нового в версии 1.0.2
+## Ключевые возможности
 
-- **Единая папка данных `/storage/emulated/0/STORM ATARI/` (правило E317)**: автоматическое создание стандартных подпапок (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) и безопасная односторонняя миграция сохранений, BIOS, шейдеров, рамок, обложек и скриншотов (с сохранением Vulkan-драйверов внутри `filesDir/vulkan_drivers`).
-
-### Ранее в 1.0.1
-
-- **Уникальная фирменная иконка STORM ATARI без границ**: новая неоновая иконка в едином стиле семейства STORM для Android (Adaptive Icon, legacy/round, логотип) и Windows x64 (`AppIcon.ico`, `icon_512.png`, `logo.png`).
-- **Полный русский README и раздел благодарностей**: подробное руководство, список поддерживаемых платформ и форматов, горячие клавиши, команды сборки и полные кредиты всем авторам открытых компонентов.
-- **Все улучшения качества блока 24 (316 правил)**: единые тёмные диалоги, ноль горизонтальной прокрутки в списках настроек, сворачиваемая клавиатура Atari 5200 и переключатель XEGS, выровненный по кэш-линиям `STORM COMPILER`, переиспользование буфера перемотки и кэшированные коэффициенты двухступенчатой стереопанорамы.
-
----
-
-## Ключевые особенности и архитектура
-
-- **Изолированные нативные ядра внутри единого хоста STORM CORE**: `storm_atari_stella`, `storm_atari_atari800` и `storm_atari_prosystem` собираются как отдельные разделяемые библиотеки (`.so` / `.dll`) без конфликтов символов и динамически загружаются через `dlopen` / `LoadLibrary` единым ядром `storm_atari_core`.
-- **Чистый старт без ручной настройки BIOS**: встроенные чистые образы **Altirra OS / BASIC / 5200 OS** позволяют запускать игры Atari 5200 и Atari XEGS сразу после установки (с поддержкой пользовательских файлов в папке `BIOS/`).
-- **STORM COMPILER и быстрая перемотка**: выравнивание структур по 64-байтным кэш-линиям, неблокирующие счётчики `FastMemCache`, SIMD-ускорение (`AVX2` / `SSE2` / `ARM64 NEON`) с побитовым тестом паритета против скалярного кода и переиспользование буфера `rewind_scratch`.
-- **Звук с минимальной задержкой (6/12 мс) и стереопанорама (1-12)**: вывод через **Google Oboe** (Android) и нативный аудиоконвейер Windows, двухступенчатая стереопанорама с сохранением плотного моно-баса и кэшированием коэффициентов фильтров.
-- **Графика, шейдеры и ТВ-калибровка**: **Vulkan 1.1**, **OpenGL ES 3.2**, **librashader** (`.slang` / `.slangp` / `.glsl` / `.glslp`), калибровочные ТВ-таблицы, по 5 уникальных **3D-скинов** и по 5 уникальных **безелей** (портрет и ландшафт) для каждой из 5 платформ.
-- **Аутентичные оверлеи и управление**: переключатели консоли 2600/Gemini/7800, сворачиваемая 12-кнопочная клавиатура Atari 5200, переключатель клавиатуры XEGS, отсутствие перекрытий на узких экранах (`360x640` - `1024x768`), поддержка геймпадов **XInput** и клавиатуры на Windows.
-- **RetroAchievements, мультиплеер и STORM GAMES WORLD**: живой рантайм **rcheevos** с режимами **Softcore** и **Hardcore 2x**, сетевой/локальный мультиплеер, встроенный каталог **STORM GAMES WORLD** и автообновление на **12 языках**.
+- **Изолированные нативные ядра внутри единого хоста STORM CORE**: `storm_atari_stella`, `storm_atari_atari800` и `storm_atari_prosystem` собираются отдельными `.so` / `.dll` без конфликтов символов и динамически загружаются через `dlopen` / `LoadLibrary`, обеспечивая чистый старт благодаря встроенным образам **Altirra OS / BASIC / 5200 OS**.
+- **STORM COMPILER и быстрая перемотка**: 64-байтное выравнивание структур, неблокирующие счётчики `FastMemCache`, SIMD-ускорение (`AVX2` / `SSE2` / `ARM64 NEON`) с побитовым тестом паритета и переиспользование буфера `rewind_scratch`.
+- **Графика, Vulkan, шейдеры и драйверы**: Vulkan 1.1, OpenGL ES 3.2, `librashader` (`.slang` / `.slangp` / `.glsl` / `.glslp`), калибровочные ТВ-таблицы и поддержка пользовательских драйверов Qualcomm Adreno через `libadrenotools` (`.so` изолированы в `filesDir/vulkan_drivers`).
+- **Уникальные 3D-скины, безелы и аутентичные оверлеи**: по 5 уникальных 3D-скинов и по 5 безелей (портрет и ландшафт) для каждой платформы, переключатели 2600 / Gemini / 7800 (`SW +`), сворачиваемая 12-кнопочная клавиатура Atari 5200 (`KEYPAD +`), переключатель клавиатуры XEGS (`KBD +`) и вёрстка без перекрытий от `360x640` до `1024x768`.
+- **Быстрые сохранения (Quick Save/Load) и звук**: слоты сохранений и быстрое сохранение/загрузка (`F5` / `F8`), низколатентный аудиовывод Google Oboe (6/12 мс) и двухступенчатая стереопанорама (1-12) с плотным моно-басом.
+- **Единая папка данных `/storage/emulated/0/STORM ATARI/` (E317)**: автоматическое создание 13 стандартных подпапок (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) и безопасная односторонняя миграция сохранений, BIOS, шейдеров, рамок, обложек и скриншотов.
+- **RetroAchievements, мультиплеер, STORM GAMES WORLD и 12 языков**: живой рантайм **rcheevos** (Softcore / Hardcore 2x, таблицы лидеров, Rich Presence), сетевой/локальный мультиплеер, единый каталог игр и автообновление на 12 языках.
 
 ---
 
 ## Инструкция по использованию и горячие клавиши
 
 ### Быстрый старт (Android и Windows)
-1. Запустите **STORM ATARI** и добавьте папку с ROM в **«Настройки -> Библиотека, обложки и бейджи -> Папки с ROM»** (или откройте отдельный файл `.a26`, `.a52`, `.a78`, `.xex`, `.atr`, `.car`, `.bin`, `.zip`, `.7z`).
-2. Для **Atari 5200** используйте кнопку `KEYPAD +` в игровом оверлее, чтобы раскрыть 12-кнопочную цифровую клавиатуру; для **Atari XEGS** доступна кнопка `KBD +`, а для **Atari 2600 / Coleco Gemini / Atari 7800** - панель переключателей `SW +`.
+
+1. Запустите **STORM ATARI** и укажите папку с ROM в **«Настройки -> Библиотека, обложки и бейджи -> Папки с ROM»** (на Android игры также автоматически подхватываются из `/storage/emulated/0/STORM ATARI/roms/`).
+2. Для **Atari 5200** нажмите `KEYPAD +` для раскрытия 12-кнопочной клавиатуры; для **Atari XEGS** используйте `KBD +`, а для **Atari 2600 / Coleco Gemini / Atari 7800** - панель переключателей `SW +`.
 3. В разделе **«Настройки -> Управление, экраны и 3D-скины»** выберите индивидуальный 3D-скин, безель, тему кнопок и шейдер RetroArch для каждой платформы.
-4. Для достижений войдите в **RetroAchievements** в соответствующем разделе настроек.
-5. Для загрузки игр, переводов и обновлений откройте вкладку **STORM GAMES WORLD**.
+4. Для достижений войдите в **RetroAchievements** в настройках, а для загрузки игр и обновлений откройте вкладку **STORM GAMES WORLD**.
 
 ### Горячие клавиши (Windows)
-- **Управление**: Стрелки / `WASD` (джойстик), `Z` / `J` (`FIRE 2`), `X` / `K` (`FIRE`), `Enter` (`START`), `Backspace` (`SELECT`), полная поддержка геймпадов **XInput**.
+
+- **Управление**: Стрелки / `WASD` (джойстик), `Z` / `J` (`FIRE 2`), `X` / `K` (`FIRE`), `Enter` (`START`), `Backspace` (`SELECT`), полная поддержка геймпадов **XInput**
 - **`Ctrl+K`** - Быстрый поиск и запуск игры
 - **`Esc`** - Открыть / закрыть меню паузы
 - **`F5` / `F8`** - Быстрое сохранение / Быстрая загрузка
@@ -86,17 +91,13 @@
 
 ## Сборка из исходного кода
 
-### Требования (Android)
-- **JDK**: 21
-- **Android SDK**: Platform 36 (`compileSdk = 36`, `minSdk = 26`)
-- **Android NDK**: `28.0.13004108`
-- **CMake**: `3.22.1+` + **Ninja**
+### Требования
 
-### Требования (Windows x64)
-- **Visual Studio 2022 / Insiders (MSVC)** + **CMake** + **Ninja** + **Windows SDK 10.0**
-- **.NET 10 SDK** (`10.0+`)
+- **Android**: JDK 21, Android SDK Platform 36 (`compileSdk = 36`, `minSdk = 26`), Android NDK `28.0.13004108`, CMake `3.22.1+`, Ninja.
+- **Windows x64**: Visual Studio 2022 / Insiders (MSVC), Windows SDK 10.0, CMake, Ninja, `.NET 10 SDK`.
 
 ### Команды сборки
+
 ```bash
 git clone https://github.com/ReiKatari/STORM_ATARI.git
 cd STORM_ATARI
@@ -113,10 +114,7 @@ dotnet publish windows/src/StormAtari.Desktop/StormAtari.Desktop.csproj -c Relea
 ./gradlew :app:assembleRelease --max-workers=2 -Dorg.gradle.priority=low
 ```
 
-Готовые артефакты релиза сохраняются в папку `releases/`:
-- `releases/STORM_ATARI_1.0.1.apk`
-- `releases/STORM_ATARI_1.0.1_Windows.zip`
-- `releases/STORM_ATARI_1.0.1_Setup.exe`
+Готовые артефакты релиза сохраняются в папку `releases/` (`STORM_ATARI_1.0.2.apk`, `STORM_ATARI_1.0.2_Windows.zip`, `STORM_ATARI_1.0.2_Setup.exe`).
 
 ---
 
@@ -124,7 +122,7 @@ dotnet publish windows/src/StormAtari.Desktop/StormAtari.Desktop.csproj -c Relea
 
 Проект **STORM ATARI** создан благодаря ценному вкладу тестировщиков и выдающейся работе авторов открытых проектов:
 
-- **[master1274 (4PDA)](https://4pda.to/forum/index.php?showuser=5042804)** - особая благодарность за тестирование, подробные отчёты об ошибках и предложения по улучшению интерфейса и производительности экосистемы STORM.
+- **[master1274 (4PDA)](https://4pda.to/forum/index.php?showuser=5042804)** - особая благодарность за тестирование, подробные отчёты об ошибках и предложения по улучшению интерфейса и производительности.
 - **[Stella (`stella-libretro`)](https://github.com/libretro/stella-libretro)** (**Bradford W. Mott**, **Stephen Anthony**, команда Stella и участники libretro) - ядро эмуляции **Atari 2600** и **Coleco Gemini** (`GPL-2.0`).
 - **[Atari800 (`libretro-atari800`)](https://github.com/libretro/libretro-atari800)** (**David Firth**, **Piotr Fusik**, команда Atari800 и участники libretro) - ядро эмуляции **Atari 5200** и **Atari XEGS** (`GPL-2.0`), включая встроенные чистые OS ROM **Altirra** (**Avery Lee**).
 - **[ProSystem (`prosystem-libretro`)](https://github.com/libretro/prosystem-libretro)** (**Greg Stanton** и участники libretro, аудиоподсистема **BupBoop / CoreTone**) - ядро эмуляции **Atari 7800 ProSystem** (`GPL-2.0`).
@@ -137,8 +135,10 @@ dotnet publish windows/src/StormAtari.Desktop/StormAtari.Desktop.csproj -c Relea
 
 ---
 
-## Лицензия, конфиденциальность и раскрытие монетизации
+## Лицензия, конфиденциальность и информация о бесплатности
 
-- **Монетизация:** STORM ATARI полностью бесплатен и распространяется с открытым исходным кодом (**MPL-2.0**; интегрированные ядра Stella, Atari800 и ProSystem лицензированы под **GPL-2.0**) без платных версий, встроенных покупок, подписок, рекламы и телеметрии.
-- **Политика конфиденциальности:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) (ноль телеметрии, хранение только локальных файлов и токена RA при явном входе).
-- **Сторонние лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (полный перечень зафиксированных коммитов, лицензий и исходных репозиториев всех компонентов).
+- **Полная бесплатность:** **STORM ATARI** полностью бесплатен и распространяется с открытым исходным кодом (**MPL-2.0**; интегрированные ядра Stella, Atari800 и ProSystem лицензированы под **GPL-2.0**) - без рекламы, без встроенных покупок, без подписок и без телеметрии.
+- **Лицензия проекта:** [LICENSE](LICENSE).
+- **Политика конфиденциальности:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) (ноль телеметрии; сохраняются только локальные файлы пользователя и токен RetroAchievements при явном входе).
+- **Лицензии сторонних компонентов:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (полный перечень зафиксированных коммитов, лицензий и исходных репозиториев всех компонентов).
+- **Официальная страница:** [stormgamesworld.ru](https://stormgamesworld.ru/programs?repo=STORM_ATARI).
