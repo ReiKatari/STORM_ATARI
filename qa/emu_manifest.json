@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.4",
-  "version_code": 10004,
-  "rules_version_audited": 329,
+  "version": "1.0.5",
+  "version_code": 10005,
+  "rules_version_audited": 332,
   "device": {
     "serial": "R5CY52F0SKW",
     "model": "SM_S938B",
@@ -39,23 +39,23 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.4.apk",
-  "artifact_sha256": "594ce3db791724fbf7775cc303c7fdd43bc61e05d05406b5d23b385b61dd547e",
+  "artifact_path": "releases/STORM_ATARI_1.0.5.apk",
+  "artifact_sha256": "1b763521f68e3e80f90db98e69285eea48529a4ff6ca2d701fa033dcd572c33b",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.4.apk",
-      "sha256": "594ce3db791724fbf7775cc303c7fdd43bc61e05d05406b5d23b385b61dd547e",
-      "size_bytes": 28363487
+      "path": "releases/STORM_ATARI_1.0.5.apk",
+      "sha256": "1b763521f68e3e80f90db98e69285eea48529a4ff6ca2d701fa033dcd572c33b",
+      "size_bytes": 28369085
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.4_Setup.exe",
-      "sha256": "0b48c0c3e15f6b821d34d87c455dd8870dbc1f9d69251eeb39ac6038182326af",
-      "size_bytes": 131996584
+      "path": "releases/STORM_ATARI_1.0.5_Setup.exe",
+      "sha256": "4bf17a31ff31f7c522ca1ff15eb05071f4229f65f6735b8f2f9c95d4c0cc35c9",
+      "size_bytes": 131999144
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.4_Windows.zip",
-      "sha256": "666ad3cdbd3e65cef2ba6e0e85feb2e9d30722199faeddbe5cd2cffe80b621e1",
-      "size_bytes": 79923792
+      "path": "releases/STORM_ATARI_1.0.5_Windows.zip",
+      "sha256": "82a37bf10ab8adb0e8e68a56ae86695ca490fcdf785ef1ce9a19e752eef3f662",
+      "size_bytes": 79926219
     }
   },
   "platforms_verified": [
@@ -73,6 +73,6 @@
     }
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-22T07:08:12Z",
-  "previous_version": "1.0.3"
+  "verified_at_utc": "2026-12-22T19:07:42Z",
+  "previous_version": "1.0.4"
 }

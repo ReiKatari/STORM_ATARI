@@ -381,8 +381,18 @@ public class RomDetailsModal : AuroraGlassCard
         stack.Children.Add(listPanel);
 
         var nameBox = new TextBox { PlaceholderText = AtariLoc.T("CheatNamePlaceholder"), Height = 32, IsEnabled = !cheatsBlocked };
-        var codeBox = new TextBox { PlaceholderText = AtariLoc.T("CheatCodePlaceholder"), Height = 54, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, IsEnabled = !cheatsBlocked };
+        var codeBox = new TextBox { PlaceholderText = AtariLoc.T("CheatCodePlaceholder"), MinHeight = 64, MaxHeight = 156, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, IsEnabled = !cheatsBlocked };
         var statusMsg = new TextBlock { FontSize = 11, Foreground = StormThemeBrushes.AccentSecondary, TextWrapping = TextWrapping.Wrap };
+        var addToCodeBtn = new AuroraVolumetricButton { Height = 32, MinWidth = 150, Padding = new Thickness(12, 0), IsEnabled = !cheatsBlocked };
+        addToCodeBtn.Content = new TextBlock { Text = AtariLoc.T("CheatAddToCode"), FontSize = 11.5, FontWeight = FontWeight.SemiBold, Foreground = StormThemeBrushes.PrimaryText, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        addToCodeBtn.Click += (_, _) =>
+        {
+            string cur = codeBox.Text ?? string.Empty;
+            if (cur.Length > 0 && !cur.EndsWith("\n")) cur += "\n";
+            codeBox.Text = cur;
+            codeBox.CaretIndex = cur.Length;
+            codeBox.Focus();
+        };
         var addBtn = new AuroraVolumetricButton { Height = 32, Width = 180, HorizontalAlignment = HorizontalAlignment.Left, IsEnabled = !cheatsBlocked };
         addBtn.Content = new TextBlock { Text = AtariLoc.T("BtnAddCheatCode"), FontSize = 11.5, FontWeight = FontWeight.SemiBold, Foreground = StormThemeBrushes.PrimaryText, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         addBtn.Click += (_, _) =>
@@ -403,7 +413,10 @@ public class RomDetailsModal : AuroraGlassCard
         };
         stack.Children.Add(nameBox);
         stack.Children.Add(codeBox);
-        stack.Children.Add(addBtn);
+        var btnRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        btnRow.Children.Add(addToCodeBtn);
+        btnRow.Children.Add(addBtn);
+        stack.Children.Add(btnRow);
         stack.Children.Add(statusMsg);
     }
 

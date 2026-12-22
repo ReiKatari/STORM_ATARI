@@ -274,6 +274,7 @@ struct LibretroApi {
     size_t (*get_memory_size)(unsigned) = nullptr;
     void (*cheat_reset)(void) = nullptr;
     void (*cheat_set)(unsigned, bool, const char*) = nullptr;
+    void (*set_controller_port_device)(unsigned, unsigned) = nullptr;
 
     void close() {
         if (handle) {
@@ -340,6 +341,7 @@ struct LibretroApi {
                && sym("retro_get_memory_size", get_memory_size);
         sym("retro_cheat_reset", cheat_reset);
         sym("retro_cheat_set", cheat_set);
+        sym("retro_set_controller_port_device", set_controller_port_device);
         if (!ok) { close(); return false; }
         core_id = cid;
         return true;
@@ -746,12 +748,20 @@ STORM_ATARI_API int storm_atari_load_rom_buffer(StormAtariContext* ctx, const vo
     ctx->api.set_input_poll(cb_input_poll);
     ctx->api.set_input_state(cb_input_state);
     ctx->api.init();
+    if (ctx->api.set_controller_port_device) {
+        ctx->api.set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        ctx->api.set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    }
 
     struct retro_game_info gi{};
     gi.path = ctx->rom_virtual_name.c_str();
     gi.data = ctx->rom_bytes.data();
     gi.size = ctx->rom_bytes.size();
     bool loaded = ctx->api.load_game(&gi);
+    if (loaded && ctx->api.set_controller_port_device) {
+        ctx->api.set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        ctx->api.set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    }
     if (loaded && ctx->api.get_system_av_info) {
         struct retro_system_av_info av{};
         ctx->api.get_system_av_info(&av);
@@ -1018,11 +1028,27 @@ STORM_ATARI_API int storm_atari_cheat_add(StormAtariContext* ctx, const char* na
     if (!ctx || !code) return -1;
     std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
     if (ctx->hardcore_mode) return STORM_ERR_HARDCORE_BLOCKED;
-    ctx->cheats.push_back({name ? name : "Cheat", code, enabled});
-    if (ctx->api.handle && ctx->api.cheat_set) {
-        ctx->api.cheat_set(static_cast<unsigned>(ctx->cheats.size() - 1), enabled != 0, code);
+    const std::string cname = name ? name : "Cheat";
+    std::string raw = code;
+    size_t pos = 0;
+    int added = 0;
+    while (pos <= raw.size()) {
+        size_t eol = raw.find_first_of("\r\n", pos);
+        std::string line = (eol == std::string::npos) ? raw.substr(pos) : raw.substr(pos, eol - pos);
+        size_t a = line.find_first_not_of(" \t");
+        size_t b = line.find_last_not_of(" \t");
+        if (a != std::string::npos) {
+            line = line.substr(a, b - a + 1);
+            ctx->cheats.push_back({cname, line, enabled});
+            if (ctx->api.handle && ctx->api.cheat_set) {
+                ctx->api.cheat_set(static_cast<unsigned>(ctx->cheats.size() - 1), enabled != 0, line.c_str());
+            }
+            ++added;
+        }
+        if (eol == std::string::npos) break;
+        pos = eol + 1;
     }
-    return 0;
+    return added > 0 ? 0 : -1;
 }
 
 STORM_ATARI_API size_t storm_atari_read_memory(const StormAtariContext* ctx, int region, uint32_t addr, uint8_t* dst, size_t len) {

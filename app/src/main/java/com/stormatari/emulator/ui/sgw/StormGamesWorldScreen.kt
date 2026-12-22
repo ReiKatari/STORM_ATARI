@@ -534,8 +534,8 @@ fun StormGamesWorldScreen(
                 }
             }
 
-            // Platform Dropdown (with left icons) + Translations & Updates pills
-            val allPlatLabel = stringResource(R.string.filter_all_platforms)
+            // Platform Dropdown (with left icons) - Unified DREAM 3-dropdown layout (E323)
+            val allPlatLabel = stringResource(R.string.sgw_all_platforms)
             val gbLabel = stringResource(R.string.sgw_tab_gb)
             val gbcLabel = stringResource(R.string.sgw_tab_gbc)
             val gbaLabel = stringResource(R.string.sgw_tab_gba)
@@ -548,7 +548,7 @@ fun StormGamesWorldScreen(
                 listOf(
                     com.stormatari.emulator.ui.common.StormDropdownItem(
                         value = SgwStoreTab.ALL,
-                        label = allPlatLabel,
+                        label = allPlatLabel, // R.string.sgw_all_platforms
                         iconRes = R.drawable.ic_plat_all,
                         badge = "${allCatalogEntries.size}",
                     ),

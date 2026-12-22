@@ -149,7 +149,8 @@ import com.stormatari.emulator.ui.ra.GameAchievementsDialog
 import com.stormatari.emulator.ui.ra.RaMeasuredProgress
 import com.stormatari.emulator.ui.settings.InterlockInlineHint
 import com.stormatari.emulator.ui.settings.VideoInterlockBanner
-import com.stormatari.emulator.ui.settings.VideoInterlockCompactLine
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import com.stormatari.emulator.ui.settings.applyBalancedProfile
 import com.stormatari.emulator.ui.settings.computeVideoInterlockState
 import com.stormatari.emulator.ui.settings.readDisplayRefreshHz
@@ -630,12 +631,6 @@ PauseTileItem("sensors", stringResource(R.string.pause_sensors), Icons.Filled.Se
                             }
                         }
 
-                        VideoInterlockCompactLine(
-                            state = pauseVideoInterlock,
-                            modifier = Modifier.padding(vertical = 2.dp),
-                            onClick = { subDialog = PauseSubDialog.VIDEO },
-                        )
-
                         // Quick Speed Bars (FF & Rewind - removes duplicates from action grid)
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
@@ -1004,12 +999,6 @@ PauseTileItem("sensors", stringResource(R.string.pause_sensors), Icons.Filled.Se
                 fsrQualityMode = cfg.fsrQualityMode,
                 fsrSharpness = cfg.fsrSharpness,
             )
-            VideoInterlockCompactLine(
-                state = pauseVideoInterlock,
-                modifier = Modifier.padding(horizontal = horizontalEdge, vertical = 2.dp),
-                onClick = { subDialog = PauseSubDialog.VIDEO },
-            )
-
             // 3. STORM ATARI Compact Customizable Icon Tile Grid (Zero Section Headers!)
             LazyVerticalGrid(
                 columns = GridCells.Fixed(gridColumns),
@@ -2432,7 +2421,7 @@ private fun CheatsDialog(
     var newName by remember { mutableStateOf("") }
     val nameFocus = remember { FocusRequester() }
     val codeFocus = remember { FocusRequester() }
-    var newCode by remember { mutableStateOf("") }
+    var newCode by remember { mutableStateOf(TextFieldValue("")) }
 
     StormDsDialogScaffold(
         onDismiss = onDismiss,
@@ -2452,28 +2441,57 @@ private fun CheatsDialog(
                 unfocusedLabelColor = colors.text2,
             )
             OutlinedTextField(value = newName, onValueChange = { newName = it }, label = { Text(stringResource(R.string.cheat_name_hint)) }, singleLine = true, colors = tfColors, modifier = Modifier.fillMaxWidth().stormGamepadTextField(nameFocus, singleLine = true))
-            OutlinedTextField(value = newCode, onValueChange = { newCode = it }, label = { Text(stringResource(R.string.cheat_code_hint)) }, colors = tfColors, modifier = Modifier.fillMaxWidth().stormGamepadTextField(codeFocus, singleLine = false))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(colors.green)
-                    .clickable {
-                        if (newCode.isNotBlank()) {
-                            val next = cheats + CheatItem(UUID.randomUUID().toString(), newName.ifBlank { context.getString(R.string.cheat_default_name_fmt, cheats.size + 1) }, newCode.trim(), true)
-                            cheats = next
-                            AtariPrefs.saveCheatsForRom(key, next)
-                            onCheatsUpdated(next)
-                            newName = ""; newCode = ""
+            OutlinedTextField(
+                value = newCode,
+                onValueChange = { newCode = it },
+                label = { Text(stringResource(R.string.cheat_code_hint)) },
+                singleLine = false,
+                minLines = 2,
+                maxLines = 8,
+                textStyle = androidx.compose.ui.text.TextStyle(color = colors.text, fontFamily = WatermelonMono, fontSize = 12.5.sp),
+                colors = tfColors,
+                modifier = Modifier.fillMaxWidth().stormGamepadTextField(codeFocus, singleLine = false),
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surface2)
+                        .border(1.dp, colors.green, RoundedCornerShape(10.dp))
+                        .clickable {
+                            val nextTxt = if (newCode.text.isEmpty() || newCode.text.endsWith("\n")) newCode.text else newCode.text + "\n"
+                            newCode = TextFieldValue(text = nextTxt, selection = TextRange(nextTxt.length))
+                            codeFocus.requestFocus()
                         }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(R.string.cheat_add_to_code), color = colors.green, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.green)
+                        .clickable {
+                            val cleanCode = newCode.text.trim()
+                            if (cleanCode.isNotEmpty()) {
+                                val next = cheats + CheatItem(UUID.randomUUID().toString(), newName.ifBlank { context.getString(R.string.cheat_default_name_fmt, cheats.size + 1) }, cleanCode, true)
+                                cheats = next
+                                AtariPrefs.saveCheatsForRom(key, next)
+                                onCheatsUpdated(next)
+                                newName = ""; newCode = TextFieldValue("")
+                            }
+                        }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.Add, contentDescription = null, tint = Color(0xFF05060A), modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_add), color = Color(0xFF05060A), fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                     }
-                    .padding(vertical = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Add, contentDescription = null, tint = Color(0xFF05060A), modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_add), color = Color(0xFF05060A), fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                 }
             }
             cheats.forEach { item ->
