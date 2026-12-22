@@ -21,6 +21,12 @@ extern "C" {
 #include <string>
 #include <vector>
 
+#if defined(__aarch64__)
+#include <arm_neon.h>
+#elif defined(_M_X64) || defined(__x86_64__) || defined(__SSE2__)
+#include <emmintrin.h>
+#endif
+
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -518,7 +524,30 @@ static void RETRO_CALLCONV cb_video_refresh(const void* data, unsigned width, un
         uint32_t* dst = ctx->frame_rgba.data() + static_cast<size_t>(y) * width;
         if (ctx->pixel_format == RETRO_PIXEL_FORMAT_XRGB8888) {
             const uint32_t* s = reinterpret_cast<const uint32_t*>(src_row);
-            for (unsigned x = 0; x < width; ++x) {
+            unsigned x = 0;
+#if defined(__aarch64__)
+            const uint8x16_t kSwizzle = {2, 1, 0, 3, 6, 5, 4, 7, 10, 9, 8, 11, 14, 13, 12, 15};
+            const uint32x4_t kAlpha = vdupq_n_u32(0xFF000000u);
+            for (; x + 4 <= width; x += 4) {
+                uint8x16_t px = vreinterpretq_u8_u32(vld1q_u32(s + x));
+                uint32x4_t out = vorrq_u32(vreinterpretq_u32_u8(vqtbl1q_u8(px, kSwizzle)), kAlpha);
+                vst1q_u32(dst + x, out);
+            }
+#elif defined(_M_X64) || defined(__x86_64__) || defined(__SSE2__)
+            const __m128i kAlpha = _mm_set1_epi32(static_cast<int>(0xFF000000u));
+            const __m128i kMaskRB = _mm_set1_epi32(0x00FF00FF);
+            const __m128i kMaskG = _mm_set1_epi32(0x0000FF00);
+            for (; x + 4 <= width; x += 4) {
+                __m128i p = _mm_loadu_si128(reinterpret_cast<const __m128i*>(s + x));
+                __m128i rb = _mm_and_si128(p, kMaskRB);
+                __m128i r_to_b = _mm_srli_epi32(rb, 16);
+                __m128i b_to_r = _mm_slli_epi32(rb, 16);
+                __m128i swapped = _mm_and_si128(_mm_or_si128(r_to_b, b_to_r), kMaskRB);
+                __m128i out = _mm_or_si128(_mm_or_si128(swapped, _mm_and_si128(p, kMaskG)), kAlpha);
+                _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + x), out);
+            }
+#endif
+            for (; x < width; ++x) {
                 uint32_t p = s[x];
                 uint8_t r = static_cast<uint8_t>((p >> 16) & 0xFFu);
                 uint8_t g = static_cast<uint8_t>((p >> 8) & 0xFFu);

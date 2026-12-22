@@ -334,6 +334,15 @@ Java_ru_stormgames_atari_NativeCore_nativeSetPokemonMiniConfig(
 }
 
 JNIEXPORT void JNICALL
+Java_ru_stormgames_atari_NativeCore_nativeSetSystemDir(JNIEnv* env, jclass, jlong handle, jstring dirPath) {
+    auto* ctx = reinterpret_cast<StormAtariContext*>(handle);
+    if (!ctx) return;
+    const char* cdir = dirPath ? env->GetStringUTFChars(dirPath, nullptr) : nullptr;
+    storm_atari_set_system_dir(ctx, cdir ? cdir : "");
+    if (dirPath && cdir) env->ReleaseStringUTFChars(dirPath, cdir);
+}
+
+JNIEXPORT void JNICALL
 Java_ru_stormgames_atari_NativeCore_nativeSetKeys(JNIEnv*, jclass, jlong handle, jint mask) {
     storm_atari_set_keys(reinterpret_cast<StormAtariContext*>(handle), static_cast<uint32_t>(mask));
 }
@@ -657,9 +666,11 @@ Java_ru_stormgames_atari_NativeCore_nativeGlesRender(
             }
         }
     }
-    int w = 0, h = 0;
+    int w = 0, h = 0, rw = 0, rh = 0;
+    storm_atari_get_video_info(ctx, &rw, &rh, nullptr);
+    const size_t need_px = (rw > 0 && rh > 0) ? (static_cast<size_t>(rw) * static_cast<size_t>(rh)) : (640u * 480u);
     static thread_local std::vector<uint32_t> raw_buf;
-    if (raw_buf.size() < 256u * 256u) raw_buf.resize(256u * 256u);
+    if (raw_buf.size() < need_px || raw_buf.size() < 640u * 480u) raw_buf.resize(need_px > 640u * 480u ? need_px : 640u * 480u);
     if (storm_atari_copy_raw_frame_rgba(ctx, raw_buf.data(), static_cast<int>(raw_buf.size()), &w, &h) != 0) {
         storm::gles_render(nullptr, 0, 0, vpX, vpY, vpW, vpH, displayMode, ghosting, ccStrength, isGrayscale == JNI_TRUE, integerScaling == JNI_TRUE);
         return;
@@ -916,9 +927,11 @@ Java_ru_stormgames_atari_NativeCore_nativeVkRender(
             }
         }
     }
-    int w = 0, h = 0;
+    int w = 0, h = 0, rw = 0, rh = 0;
+    storm_atari_get_video_info(ctx, &rw, &rh, nullptr);
+    const size_t vk_need_px = (rw > 0 && rh > 0) ? (static_cast<size_t>(rw) * static_cast<size_t>(rh)) : (640u * 480u);
     static thread_local std::vector<uint32_t> vk_raw_buf;
-    if (vk_raw_buf.size() < 256u * 256u) vk_raw_buf.resize(256u * 256u);
+    if (vk_raw_buf.size() < vk_need_px || vk_raw_buf.size() < 640u * 480u) vk_raw_buf.resize(vk_need_px > 640u * 480u ? vk_need_px : 640u * 480u);
     if (storm_atari_copy_raw_frame_rgba(ctx, vk_raw_buf.data(), static_cast<int>(vk_raw_buf.size()), &w, &h) == 0) {
         return storm::vk_render(vk_raw_buf.data(), w, h, vpX, vpY, vpW, vpH,
                                 displayMode, rotDeg, ghosting, ccStrength, g_gray, g_int)

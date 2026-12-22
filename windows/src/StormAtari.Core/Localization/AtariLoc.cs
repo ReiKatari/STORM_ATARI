@@ -13,7 +13,7 @@ public sealed record AtariLanguageInfo(string Code, string NativeName, string En
 /// </summary>
 public static class AtariLoc
 {
-    public const string AppVersion = "1.0.3";
+    public const string AppVersion = "1.0.4";
 
     public static event Action<string>? LanguageChanged;
 

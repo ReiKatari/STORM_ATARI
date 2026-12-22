@@ -661,11 +661,11 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10003"))
-        assertTrue(gradle.contains("versionName = \"1.0.3\""))
+        assertTrue(gradle.contains("versionCode = 10004"))
+        assertTrue(gradle.contains("versionName = \"1.0.4\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_atari_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_ATARI_VERSION_STRING \"1.0.3\""))
+        assertTrue(coreHeader.contains("#define STORM_ATARI_VERSION_STRING \"1.0.4\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(Regex("\\\$appVersion\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\"").containsMatchIn(installerPs1))
@@ -873,11 +873,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_atari_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.3\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.4\""))
         assertTrue(gradleText.contains("targets(\"storm_atari_core\", \"storm_atari_stella\", \"storm_atari_atari800\", \"storm_atari_prosystem\")"))
 
         val headerText = File(repoRoot, "core/include/storm_atari_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_ATARI_VERSION_STRING \"1.0.3\""))
+        assertTrue(headerText.contains("STORM_ATARI_VERSION_STRING \"1.0.4\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))

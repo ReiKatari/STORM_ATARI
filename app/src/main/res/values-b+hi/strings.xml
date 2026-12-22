@@ -529,7 +529,7 @@
     <string name="retry">पुनः प्रयास</string>
     <string name="no_roms_found">कोई ROM नहीं मिला</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">GB, GBC और GBA कैटलॉग तथा रूसी अनुवाद</string>
+    <string name="sgw_store_subtitle">Atari 2600, 5200, 7800 और XEGS कैटलॉग तथा अनुवाद</string>
     <string name="sgw_tab_translations">अनुवाद</string>
     <string name="sgw_tab_updates">अपडेट (%1$d)</string>
     <string name="sgw_downloading_status">ROM डाउनलोड हो रहा है</string>

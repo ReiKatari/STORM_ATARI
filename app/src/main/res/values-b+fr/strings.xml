@@ -529,7 +529,7 @@
     <string name="retry">Réessayer</string>
     <string name="no_roms_found">Aucune ROM trouvée</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">Catalogue GB, GBC et GBA et traductions</string>
+    <string name="sgw_store_subtitle">Catalogue Atari 2600, 5200, 7800 et XEGS et traductions</string>
     <string name="sgw_tab_translations">Traductions</string>
     <string name="sgw_tab_updates">Mises à jour (%1$d)</string>
     <string name="sgw_downloading_status">Téléchargement ROM</string>

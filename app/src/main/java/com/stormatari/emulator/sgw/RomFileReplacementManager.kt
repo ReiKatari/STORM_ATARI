@@ -380,7 +380,14 @@ object RomFileReplacementManager {
             ?: entry.fileName?.trim()?.takeIf { it.isNotBlank() }
             ?: "${entry.title}.$defaultExt"
         val cleanTargetName = normalizeRomFilename(rawCandidate, defaultExt)
-        return partFile to cleanTargetName
+        val targetExt = cleanTargetName.substringAfterLast('.', defaultExt).lowercase(Locale.ROOT)
+        val renamed = File(partFile.parentFile, "${partFile.nameWithoutExtension}.$targetExt")
+        return if (partFile.renameTo(renamed)) {
+            renamed to cleanTargetName
+        } else {
+            partFile.copyTo(renamed, overwrite = true)
+            renamed to cleanTargetName
+        }
     }
 
     private fun extractRarPayloadIfSupported(partFile: File, entry: SgwGameEntry): Pair<File, String>? {

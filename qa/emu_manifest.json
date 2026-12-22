@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.3",
-  "version_code": 10003,
-  "rules_version_audited": 322,
+  "version": "1.0.4",
+  "version_code": 10004,
+  "rules_version_audited": 329,
   "device": {
     "serial": "R5CY52F0SKW",
     "model": "SM_S938B",
@@ -36,35 +36,43 @@
     "zero_hscroll_and_overlap_verified": true,
     "compiler_simd_wx_verified": true,
     "hotpath_zero_alloc_verified": true,
-    "internal_storage_storm_root_verified": true
+    "internal_storage_storm_root_verified": true,
+    "live_game_boot_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.3.apk",
-  "artifact_sha256": "59f0faaab5cb3d3dae6703c044910013c27d3437cd02b3bd1b8c64e74c10051d",
+  "artifact_path": "releases/STORM_ATARI_1.0.4.apk",
+  "artifact_sha256": "594ce3db791724fbf7775cc303c7fdd43bc61e05d05406b5d23b385b61dd547e",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.3.apk",
-      "sha256": "59f0faaab5cb3d3dae6703c044910013c27d3437cd02b3bd1b8c64e74c10051d",
-      "size_bytes": 28362508
+      "path": "releases/STORM_ATARI_1.0.4.apk",
+      "sha256": "594ce3db791724fbf7775cc303c7fdd43bc61e05d05406b5d23b385b61dd547e",
+      "size_bytes": 28363487
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.3_Setup.exe",
-      "sha256": "1a28181f74bafcf0ddd0a0246db4759cb2aef200ed1e8d95a8a657884e4ddd91",
+      "path": "releases/STORM_ATARI_1.0.4_Setup.exe",
+      "sha256": "0b48c0c3e15f6b821d34d87c455dd8870dbc1f9d69251eeb39ac6038182326af",
       "size_bytes": 131996584
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.3_Windows.zip",
-      "sha256": "d6b40734c4b664380fa1b74956a3715ad17e8169fcf9d6a113abfcbe51eba0ac",
-      "size_bytes": 79923644
+      "path": "releases/STORM_ATARI_1.0.4_Windows.zip",
+      "sha256": "666ad3cdbd3e65cef2ba6e0e85feb2e9d30722199faeddbe5cd2cffe80b621e1",
+      "size_bytes": 79923792
     }
   },
   "platforms_verified": [
-    "atari_2600",
-    "coleco_gemini",
-    "atari_5200",
-    "atari_7800",
-    "atari_xegs"
+    {
+      "platform": "atari2600",
+      "boot": "PASS",
+      "rom": "River Raid (USA).zip",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "atari5200",
+      "boot": "PASS",
+      "rom": "Ms. Pac-Man (USA).zip",
+      "device": "SM-S938B"
+    }
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-21T21:24:41Z",
-  "previous_version": "1.0.2"
+  "verified_at_utc": "2026-12-22T07:08:12Z",
+  "previous_version": "1.0.3"
 }

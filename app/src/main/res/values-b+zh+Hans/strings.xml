@@ -529,7 +529,7 @@
     <string name="retry">重试</string>
     <string name="no_roms_found">未找到 ROM</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">GB、GBC 与 GBA 游戏目录及汉/俄化</string>
+    <string name="sgw_store_subtitle">Atari 2600、5200、7800 与 XEGS 目录及翻译</string>
     <string name="sgw_tab_translations">翻译</string>
     <string name="sgw_tab_updates">更新 (%1$d)</string>
     <string name="sgw_downloading_status">正在下载 ROM</string>

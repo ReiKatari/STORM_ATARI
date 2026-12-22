@@ -125,6 +125,7 @@ class MainActivity : AppCompatActivity() {
     private var coverLoadJob: Job? = null
     private var sgwUpdateCheckJob: Job? = null
     private var lastKnownStoragePermGranted = false
+    private val showStoragePermissionPromptState = mutableStateOf(false)
     private var pendingPatchRom: RomEntry? = null
     private var pendingCoverRom: RomEntry? = null
     private var pendingImportSaveTargetRom: RomEntry? = null
@@ -617,6 +618,20 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
 
+                if (showStoragePermissionPromptState.value) {
+                    com.stormatari.emulator.ui.common.StoragePermissionPromptDialog(
+                        onAllow = {
+                            markStoragePermissionPrompted()
+                            showStoragePermissionPromptState.value = false
+                            launchStoragePermissionRequest()
+                        },
+                        onLater = {
+                            markStoragePermissionPrompted()
+                            showStoragePermissionPromptState.value = false
+                        },
+                    )
+                }
+
                 updateInfoDialogState.value?.let { (infoMode, infoMsg) ->
                     StormUpdateInfoDialog(
                         mode = infoMode,
@@ -696,6 +711,13 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+    private fun markStoragePermissionPrompted() {
+        getSharedPreferences("storm_storage_prefs", MODE_PRIVATE)
+            .edit()
+            .putBoolean("storage_all_files_prompted", true)
+            .commit()
+    }
+
     private fun checkAndRequestStoragePermission() {
         if (com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)) return
         val prefs = getSharedPreferences("storm_storage_prefs", MODE_PRIVATE)
@@ -704,56 +726,37 @@ class MainActivity : AppCompatActivity() {
             if (isFinishing || isDestroyed) return@post
             if (com.stormatari.emulator.data.StormUserStorage.hasStoragePermission(this)) return@post
             if (prefs.getBoolean("storage_all_files_prompted", false)) return@post
-            val markPrompted = {
-                prefs.edit().putBoolean("storage_all_files_prompted", true).commit()
-            }
-            showStoragePermissionPromptDialog(markPrompted)
+            showStoragePermissionPromptState.value = true
         }
     }
 
-    private fun showStoragePermissionPromptDialog(markPrompted: () -> Boolean) {
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(R.string.storage_all_files_dialog_title)
-            .setMessage(R.string.storage_all_files_dialog_message)
-            .setCancelable(true)
-            .setNegativeButton(R.string.storage_all_files_dialog_later) { d, _ ->
-                markPrompted()
-                d.dismiss()
+    private fun launchStoragePermissionRequest() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val intent = Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                data = android.net.Uri.parse("package:$packageName")
+                addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
             }
-            .setPositiveButton(R.string.storage_all_files_dialog_grant) { d, _ ->
-                markPrompted()
-                d.dismiss()
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val intent = Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
-                        data = android.net.Uri.parse("package:$packageName")
-                        addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                    }
-                    try {
-                        startActivity(intent)
-                    } catch (_: Exception) {
-                        runCatching {
-                            startActivity(
-                                Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                                }
-                            )
+            try {
+                startActivity(intent)
+            } catch (_: Exception) {
+                runCatching {
+                    startActivity(
+                        Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
                         }
-                    }
-                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                    androidx.core.app.ActivityCompat.requestPermissions(
-                        this,
-                        arrayOf(
-                            android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                            android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        ),
-                        4034,
                     )
                 }
             }
-            .setOnCancelListener {
-                markPrompted()
-            }
-            .show()
+        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            androidx.core.app.ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                ),
+                4034,
+            )
+        }
     }
 
     private fun openRomAchievements(rom: RomEntry) {

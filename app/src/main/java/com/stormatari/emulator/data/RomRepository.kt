@@ -123,11 +123,14 @@ object RomRepository {
             )
         }
 
-        val fallbackDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "roms")
-        if (fallbackDir.isDirectory && fallbackDir.canRead()) {
-            val canonical = runCatching { fallbackDir.canonicalPath }.getOrDefault(fallbackDir.absolutePath)
-            if (scannedLocalDirKeys.add(canonical)) {
-                scanLocalDir(context, fallbackDir, existingByUri, result, depth = 0, forceRescan = forceRescan)
+        val unifiedFallbackDir = getDefaultFallbackRomsDir(context).apply { runCatching { mkdirs() } }
+        val legacyFallbackDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "roms")
+        for (fallbackDir in listOf(unifiedFallbackDir, legacyFallbackDir)) {
+            if (fallbackDir.isDirectory && fallbackDir.canRead()) {
+                val canonical = runCatching { fallbackDir.canonicalPath }.getOrDefault(fallbackDir.absolutePath)
+                if (scannedLocalDirKeys.add(canonical)) {
+                    scanLocalDir(context, fallbackDir, existingByUri, result, depth = 0, forceRescan = forceRescan)
+                }
             }
         }
 
@@ -302,9 +305,26 @@ object RomRepository {
         }
         val uri = Uri.parse(rom.uriString)
         val ext = rom.fileName.substringAfterLast('.', "").lowercase()
+        // E327: Direct file pass-through for non-archive local ROMs (zero copy, zero OOM)
+        if (uri.scheme == "file" && ext !in ARCHIVE_EXTENSIONS) {
+            val localFile = uri.path?.let { File(it) }
+            if (localFile != null && localFile.isFile && localFile.canRead()) {
+                return@withContext localFile
+            }
+        }
+        val cacheDir = File(context.cacheDir, "active_roms").apply { mkdirs() }
+        if (ext !in ARCHIVE_EXTENSIONS) {
+            val safeName = rom.fileName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val outFile = File(cacheDir, safeName)
+            val copied = runCatching {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(outFile).use { output -> input.copyTo(output, bufferSize = 65536) }
+                } != null && outFile.length() > 0L
+            }.getOrDefault(false)
+            return@withContext if (copied) outFile else null
+        }
         val pair = runCatching { extractRomBytes(context, uri, rom.fileName, ext) }.getOrNull() ?: return@withContext null
         val (bytes, innerName) = pair
-        val cacheDir = File(context.cacheDir, "active_roms").apply { mkdirs() }
         val safeName = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
         val outFile = File(cacheDir, safeName)
         FileOutputStream(outFile).use { it.write(bytes) }
@@ -446,7 +466,17 @@ object RomRepository {
                         if (entry.isDirectory) continue
                         val eExt = entry.name.substringAfterLast('.', "").lowercase()
                         if (eExt in ROM_EXTENSIONS) {
-                            return zis.readBytes() to entry.name.substringAfterLast('/')
+                            val streamOut = java.io.ByteArrayOutputStream()
+                            val buf = ByteArray(65536)
+                            val maxInspectBytes = 8 * 1024 * 1024
+                            var total = 0
+                            while (total < maxInspectBytes) {
+                                val n = zis.read(buf, 0, minOf(buf.size, maxInspectBytes - total))
+                                if (n <= 0) break
+                                streamOut.write(buf, 0, n)
+                                total += n
+                            }
+                            return streamOut.toByteArray() to entry.name.substringAfterLast('/')
                         }
                     }
                 }
@@ -483,7 +513,21 @@ object RomRepository {
             return null
         }
 
-        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
+        // Stream into bounded buffer (avoid unbounded heap readBytes on large images)
+        val streamOut = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(65536)
+        val maxInspectBytes = 8 * 1024 * 1024
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            var total = 0
+            while (total < maxInspectBytes) {
+                val n = input.read(buf, 0, minOf(buf.size, maxInspectBytes - total))
+                if (n <= 0) break
+                streamOut.write(buf, 0, n)
+                total += n
+            }
+        } ?: return null
+        val bytes = streamOut.toByteArray()
+        if (bytes.isEmpty()) return null
         return bytes to name
     }
 

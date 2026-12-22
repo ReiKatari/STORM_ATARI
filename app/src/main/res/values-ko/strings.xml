@@ -529,7 +529,7 @@
     <string name="retry">다시 시도</string>
     <string name="no_roms_found">ROM을 찾을 수 없습니다</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">Atari 2600, 5200, 7800 카탈로그 및 번역</string>
+    <string name="sgw_store_subtitle">Atari 2600, 5200, 7800, XEGS 카탈로그 및 번역</string>
     <string name="sgw_tab_translations">번역</string>
     <string name="sgw_tab_updates">업데이트 (%1$d)</string>
     <string name="sgw_downloading_status">ROM 다운로드 중</string>

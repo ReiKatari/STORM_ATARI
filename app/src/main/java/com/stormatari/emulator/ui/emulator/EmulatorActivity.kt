@@ -1191,6 +1191,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
             coreLock.withLock {
                 nativeHandle = h
+                val biosDir = com.stormatari.emulator.data.StormUserStorage.resolveSubdir(this@EmulatorActivity, "bios").absolutePath
+                NativeCore.nativeSetSystemDir(h, biosDir)
                 applyCoreConfigLocked(h, rom)
                 val rc = NativeCore.nativeLoadRomFile(h, cachedRom.absolutePath)
                 if (rc != 0) {

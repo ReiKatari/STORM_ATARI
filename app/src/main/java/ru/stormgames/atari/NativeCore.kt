@@ -184,6 +184,7 @@ object NativeCore {
     ): Int
 
     @JvmStatic external fun nativeSetPokemonMiniConfig(handle: Long, biosMinPath: String?, paletteIndex: Int): Int
+    @JvmStatic external fun nativeSetSystemDir(handle: Long, systemDir: String?)
 
     @JvmStatic external fun nativeSetKeys(handle: Long, mask: Int)
     @JvmStatic external fun nativeSetPlayerKeys(handle: Long, port: Int, mask: Int)
