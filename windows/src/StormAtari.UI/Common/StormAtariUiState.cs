@@ -538,11 +538,11 @@ public sealed class StormAtariUiState
                 if (localKeys.Contains($"{c.Platform}|{c.GetCleanTitleBeforeYear().ToLowerInvariant()}")) return false;
                 bool matchPlat = ActiveFilter switch
                 {
-                    AtariPlatformFilter.Gb => StormPlatform.Gb.MatchesLinkedGroup(c.Platform),
-                    AtariPlatformFilter.Sgb => c.Platform == StormPlatform.Sgb || c.HardwareFlags.HasFlag(StormHwFlags.Sgb),
-                    AtariPlatformFilter.AnaloguePocket => StormPlatform.AnaloguePocket.MatchesLinkedGroup(c.Platform),
-                    AtariPlatformFilter.Gbc => c.Platform == StormPlatform.Gbc,
-                    AtariPlatformFilter.Gba => c.Platform == StormPlatform.Gba,
+                    AtariPlatformFilter.Atari2600 => StormPlatform.Atari2600.MatchesLinkedGroup(c.Platform),
+                    AtariPlatformFilter.ColecoGemini => c.Platform == StormPlatform.ColecoGemini || c.HardwareFlags.HasFlag(StormHwFlags.Sgb),
+                    AtariPlatformFilter.Atari2600Jr => StormPlatform.Atari2600Jr.MatchesLinkedGroup(c.Platform),
+                    AtariPlatformFilter.Atari5200 => c.Platform == StormPlatform.Atari5200,
+                    AtariPlatformFilter.Atari7800 => c.Platform == StormPlatform.Atari7800,
                     AtariPlatformFilter.Favorites => false,
                     _ => true,
                 };
@@ -574,10 +574,10 @@ public sealed class StormAtariUiState
 
     public static Color GetPlatformBadgeColor(StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb => Color.Parse("#8BAC0F"),
-        StormPlatform.Gbc => Color.Parse("#7B42F6"),
-        StormPlatform.Gba => Color.Parse("#4F46E5"),
-        StormPlatform.Sgb => Color.Parse("#F59E0B"),
+        StormPlatform.Atari2600 => Color.Parse("#8BAC0F"),
+        StormPlatform.Atari5200 => Color.Parse("#7B42F6"),
+        StormPlatform.Atari7800 => Color.Parse("#4F46E5"),
+        StormPlatform.ColecoGemini => Color.Parse("#F59E0B"),
         _ => Color.Parse("#64748B"),
     };
 }

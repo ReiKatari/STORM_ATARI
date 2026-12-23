@@ -17,12 +17,12 @@ namespace StormAtari.Core.Library;
 public enum AtariPlatformFilter
 {
     All = 0,
-    Gb = 1,
-    Gbc = 2,
-    Gba = 3,
+    Atari2600 = 1,
+    Atari5200 = 2,
+    Atari7800 = 3,
     Favorites = 4,
-    Sgb = 5,
-    AnaloguePocket = 6,
+    ColecoGemini = 5,
+    Atari2600Jr = 6,
 }
 
 public enum AtariSortMode
@@ -395,10 +395,10 @@ public sealed partial class AtariRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".a26" => StormPlatform.Gb,
-            ".a52" => StormPlatform.Gbc,
-            ".a78" => StormPlatform.Gba,
-            ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" => StormPlatform.PokemonMini,
+            ".a26" => StormPlatform.Atari2600,
+            ".a52" => StormPlatform.Atari5200,
+            ".a78" => StormPlatform.Atari7800,
+            ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" => StormPlatform.AtariXegs,
             _ => StormPlatform.None,
         };
 
@@ -406,15 +406,15 @@ public sealed partial class AtariRomLibrary
         {
             if (data.Length >= 128 && data[1] == (byte)'A' && data[2] == (byte)'T' && data[3] == (byte)'A' && data[4] == (byte)'R' && data[5] == (byte)'I' && data[6] == (byte)'7' && data[7] == (byte)'8' && data[8] == (byte)'0' && data[9] == (byte)'0')
             {
-                plat = StormPlatform.Gba;
+                plat = StormPlatform.Atari7800;
             }
             else if (data[0] == 0xFF && data[1] == 0xFF)
             {
-                plat = StormPlatform.PokemonMini;
+                plat = StormPlatform.AtariXegs;
             }
             else if (ext is ".bin" or ".rom")
             {
-                plat = StormPlatform.Gb;
+                plat = StormPlatform.Atari2600;
             }
         }
         if (plat == StormPlatform.None) return false;
@@ -432,7 +432,7 @@ public sealed partial class AtariRomLibrary
             md5Ascii.AsSpan(0, len).CopyTo(new Span<byte>(md5Dst, len));
         }
 
-        if (plat == StormPlatform.Gba && data.Length >= 0xC0)
+        if (plat == StormPlatform.Atari7800 && data.Length >= 0xC0)
         {
             fixed (byte* tDst = info.title)
             {
@@ -463,7 +463,7 @@ public sealed partial class AtariRomLibrary
                 regBytes.AsSpan(0, Math.Min(regBytes.Length, 15)).CopyTo(new Span<byte>(rDst, 15));
             }
         }
-        else if (plat == StormPlatform.PokemonMini && data.Length >= 0x21B8)
+        else if (plat == StormPlatform.AtariXegs && data.Length >= 0x21B8)
         {
             fixed (byte* tDst = info.title)
             {
@@ -590,11 +590,11 @@ public sealed partial class AtariRomLibrary
 
         q = filter switch
         {
-            AtariPlatformFilter.Gb => q.Where(r => StormPlatform.Gb.MatchesLinkedGroup(r.Platform)),
-            AtariPlatformFilter.Sgb => q.Where(r => r.Platform == StormPlatform.Sgb || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)),
-            AtariPlatformFilter.AnaloguePocket => q.Where(r => StormPlatform.AnaloguePocket.MatchesLinkedGroup(r.Platform)),
-            AtariPlatformFilter.Gbc => q.Where(r => r.Platform == StormPlatform.Gbc),
-            AtariPlatformFilter.Gba => q.Where(r => r.Platform == StormPlatform.Gba),
+            AtariPlatformFilter.Atari2600 => q.Where(r => StormPlatform.Atari2600.MatchesLinkedGroup(r.Platform)),
+            AtariPlatformFilter.ColecoGemini => q.Where(r => r.Platform == StormPlatform.ColecoGemini || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)),
+            AtariPlatformFilter.Atari2600Jr => q.Where(r => StormPlatform.Atari2600Jr.MatchesLinkedGroup(r.Platform)),
+            AtariPlatformFilter.Atari5200 => q.Where(r => r.Platform == StormPlatform.Atari5200),
+            AtariPlatformFilter.Atari7800 => q.Where(r => r.Platform == StormPlatform.Atari7800),
             AtariPlatformFilter.Favorites => q.Where(r => r.IsFavorite),
             _ => q,
         };
@@ -662,10 +662,10 @@ public sealed partial class AtariRomLibrary
             if (localKeys.Contains(key)) continue;
             string ext = entry.Platform switch
             {
-                StormPlatform.Gba => "gba",
-                StormPlatform.Gbc => "gbc",
-                StormPlatform.Sgb => "sgb",
-                StormPlatform.PokemonMini => "min",
+                StormPlatform.Atari7800 => "gba",
+                StormPlatform.Atari5200 => "gbc",
+                StormPlatform.ColecoGemini => "sgb",
+                StormPlatform.AtariXegs => "min",
                 _ => "gb",
             };
             merged.Add(new AtariRomRecord
@@ -919,9 +919,9 @@ public sealed partial class AtariRomLibrary
         {
             var systemsToTry = rom.Platform switch
             {
-                StormPlatform.Gb or StormPlatform.Sgb => new[] { "gb", "gbc" },
-                StormPlatform.Gbc => new[] { "gbc", "gb" },
-                StormPlatform.PokemonMini => new[] { "atari_xegs" },
+                StormPlatform.Atari2600 or StormPlatform.ColecoGemini => new[] { "gb", "gbc" },
+                StormPlatform.Atari5200 => new[] { "gbc", "gb" },
+                StormPlatform.AtariXegs => new[] { "atari_xegs" },
                 _ => new[] { "gba" },
             };
 
@@ -1171,9 +1171,9 @@ public sealed partial class AtariRomLibrary
     {
         var systemsToTry = platform switch
         {
-            StormPlatform.Gb or StormPlatform.Sgb => new[] { "gb", "gbc" },
-            StormPlatform.Gbc => new[] { "gbc", "gb" },
-            StormPlatform.PokemonMini => new[] { "atari_xegs" },
+            StormPlatform.Atari2600 or StormPlatform.ColecoGemini => new[] { "gb", "gbc" },
+            StormPlatform.Atari5200 => new[] { "gbc", "gb" },
+            StormPlatform.AtariXegs => new[] { "atari_xegs" },
             _ => new[] { "gba" },
         };
 

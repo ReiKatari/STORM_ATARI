@@ -138,7 +138,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
     private var nativeHandle: Long = 0L
     private var romEntry: RomEntry? = null
-    private var activeSystem: ConsoleSystem = ConsoleSystem.GBA
+    private var activeSystem: ConsoleSystem = ConsoleSystem.ATARI_2600
     private var glView: GLSurfaceView? = null
     private var vkView: SurfaceView? = null
     private var shaderSource: String = ""
@@ -304,13 +304,13 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         }
         activeSystem = rom.consoleSystem
         videoWidthState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
+            ConsoleSystem.ATARI_7800 -> 240
+            ConsoleSystem.ATARI_XEGS -> 96
             else -> 160
         }
         videoHeightState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
+            ConsoleSystem.ATARI_7800 -> 160
+            ConsoleSystem.ATARI_XEGS -> 64
             else -> 144
         }
 
@@ -355,32 +355,32 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
         setContent {
             val initOverlayForTheme = when (activeSystem) {
-                ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbOverlayState.value
-                ConsoleSystem.GBC -> AtariPrefs.gbcOverlayState.value
-                ConsoleSystem.GBA -> AtariPrefs.gbaOverlayState.value
-                ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmOverlayState.value
+                ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbOverlayState.value
+                ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcOverlayState.value
+                ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaOverlayState.value
+                ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmOverlayState.value
             }
             val systemThemeOverride = remember(initOverlayForTheme.uiThemeKey) {
                 initOverlayForTheme.uiThemeKey.takeIf { it.isNotBlank() }?.let { Theme.fromPreference(it) }
             }
             StormWatermelonTheme(themeOverride = systemThemeOverride) {
                 val skinKey = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinState.value
-                    ConsoleSystem.GBC -> AtariPrefs.gbcSkinState.value
-                    ConsoleSystem.GBA -> AtariPrefs.gbaSkinState.value
-                    ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinState.value
+                    ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinState.value
+                    ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinState.value
+                    ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinState.value
+                    ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinState.value
                 }
                 val skinDim = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinDimmingState.intValue
-                    ConsoleSystem.GBC -> AtariPrefs.gbcSkinDimmingState.intValue
-                    ConsoleSystem.GBA -> AtariPrefs.gbaSkinDimmingState.intValue
-                    ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinDimmingState.intValue
+                    ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinDimmingState.intValue
+                    ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinDimmingState.intValue
+                    ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinDimmingState.intValue
+                    ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinDimmingState.intValue
                 }
                 val overlayProfile = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbOverlayState.value
-                    ConsoleSystem.GBC -> AtariPrefs.gbcOverlayState.value
-                    ConsoleSystem.GBA -> AtariPrefs.gbaOverlayState.value
-                    ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmOverlayState.value
+                    ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbOverlayState.value
+                    ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcOverlayState.value
+                    ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaOverlayState.value
+                    ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmOverlayState.value
                 }
                 val coreCfg = AtariPrefs.coreConfigState.value
                 val autoSkinBezel = AtariPrefs.autoSkinBezelOrientationState.value
@@ -743,7 +743,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                             },
                             onOpenMultiplayer = { showMultiplayerState.value = true },
                             onOpenRaAccount = { showRaAccountState.value = true },
-                            onTriggerShake = if (activeSystem == ConsoleSystem.POKEMON_MINI) {
+                            onTriggerShake = if (activeSystem == ConsoleSystem.ATARI_XEGS) {
                                 {
                                     sensorKeyMask.updateAndGet { it or NativeCore.KEY_SHAKE }
                                     pushCombinedKeys()
@@ -2078,7 +2078,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             mgr.registerListener(this, rotSensor, SensorManager.SENSOR_DELAY_GAME)
         }
 
-        if (romSupportsTilt || activeSystem == ConsoleSystem.POKEMON_MINI || (wantDepthParallax && !depthUsesRotationVector)) {
+        if (romSupportsTilt || activeSystem == ConsoleSystem.ATARI_XEGS || (wantDepthParallax && !depthUsesRotationVector)) {
             mgr.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
                 mgr.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
             }
@@ -2308,7 +2308,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                     val ty = (event.values[1] / 9.81f).coerceIn(-2f, 2f)
                     NativeCore.nativeSetTilt(nativeHandle, tx, ty)
                 }
-                if (activeSystem == ConsoleSystem.POKEMON_MINI && !isPaused.get()) {
+                if (activeSystem == ConsoleSystem.ATARI_XEGS && !isPaused.get()) {
                     val ax = event.values[0]
                     val ay = event.values[1]
                     val az = event.values[2]

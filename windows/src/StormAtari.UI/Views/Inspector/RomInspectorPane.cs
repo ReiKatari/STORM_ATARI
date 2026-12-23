@@ -345,14 +345,14 @@ public class RomInspectorPane : Border
 
         var s = StormAtariUiState.Instance.Settings;
         bool showCover = s.ShowLibretroCovers || s.ShowRaCovers;
-        var plat = rom?.Platform ?? StormPlatform.Gba;
+        var plat = rom?.Platform ?? StormPlatform.Atari7800;
 
         _coreVal.Text = "STORM ATARI";
         string skinRaw = plat switch
         {
-            StormPlatform.Gb or StormPlatform.Sgb => s.GbConsoleSkin.ToString(),
-            StormPlatform.Gbc => s.GbcConsoleSkin.ToString(),
-            StormPlatform.PokemonMini => s.PokemonMiniConsoleSkin.ToString(),
+            StormPlatform.Atari2600 or StormPlatform.ColecoGemini => s.GbConsoleSkin.ToString(),
+            StormPlatform.Atari5200 => s.GbcConsoleSkin.ToString(),
+            StormPlatform.AtariXegs => s.PokemonMiniConsoleSkin.ToString(),
             _ => s.GbaConsoleSkin.ToString(),
         };
         _skinVal.Text = string.Equals(skinRaw, "None", StringComparison.OrdinalIgnoreCase)

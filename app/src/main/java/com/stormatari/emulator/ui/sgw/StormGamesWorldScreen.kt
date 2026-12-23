@@ -1545,8 +1545,8 @@ private fun SgwSelectedDetailsCard(
                 ) {
                     StormColorPill(
                         text = entry.platform.label,
-                        bg = if (entry.platform == SgwPlatform.GBC) pills.purpleBg else pills.cyanBg,
-                        textColor = if (entry.platform == SgwPlatform.GBC) pills.purpleText else pills.cyanText,
+                        bg = if (entry.platform == SgwPlatform.ATARI_5200) pills.purpleBg else pills.cyanBg,
+                        textColor = if (entry.platform == SgwPlatform.ATARI_5200) pills.purpleText else pills.cyanText,
                         fontSize = 9.5.sp,
                     )
                     if (copyTarget != null) {
@@ -2000,18 +2000,18 @@ private fun SgwEmptyState(
 
 private fun platformShortBadge(platform: SgwPlatform, @Suppress("UNUSED_PARAMETER") pills: StormPillPalette): Pair<String, Color> =
     platform.label to when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> Color(0xD9059669)
-        SgwPlatform.GBC -> Color(0xD97C3AED)
-        SgwPlatform.GBA -> Color(0xD90284C7)
-        SgwPlatform.POKEMON_MINI -> Color(0xD90EA5E9)
+        SgwPlatform.ATARI_2600, SgwPlatform.COLECO_GEMINI, SgwPlatform.ATARI_2600_JR -> Color(0xD9059669)
+        SgwPlatform.ATARI_5200 -> Color(0xD97C3AED)
+        SgwPlatform.ATARI_7800 -> Color(0xD90284C7)
+        SgwPlatform.ATARI_XEGS -> Color(0xD90EA5E9)
     }
 
 private fun consoleSystemShortBadge(system: ConsoleSystem): Pair<String, Color> =
     system.label to when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> Color(0xD9059669)
-        ConsoleSystem.GBC -> Color(0xD97C3AED)
-        ConsoleSystem.GBA -> Color(0xD90284C7)
-        ConsoleSystem.POKEMON_MINI -> Color(0xD90EA5E9)
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> Color(0xD9059669)
+        ConsoleSystem.ATARI_5200 -> Color(0xD97C3AED)
+        ConsoleSystem.ATARI_7800 -> Color(0xD90284C7)
+        ConsoleSystem.ATARI_XEGS -> Color(0xD90EA5E9)
     }
 
 @Composable

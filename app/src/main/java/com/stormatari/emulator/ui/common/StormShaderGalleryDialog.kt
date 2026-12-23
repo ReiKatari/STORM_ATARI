@@ -1200,7 +1200,7 @@ private fun ShaderGalleryItemRow(
 
 @Composable
 fun StormShaderGalleryDialog(
-    initialSystem: ConsoleSystem = ConsoleSystem.GBA,
+    initialSystem: ConsoleSystem = ConsoleSystem.ATARI_7800,
     showSystemTabs: Boolean = false,
     initialCategory: ShaderGalleryCategory = ShaderGalleryCategory.ALL,
     liveFrameBitmap: Bitmap? = null,

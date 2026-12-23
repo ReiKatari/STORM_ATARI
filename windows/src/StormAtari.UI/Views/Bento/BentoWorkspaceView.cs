@@ -26,12 +26,12 @@ public class BentoWorkspaceView : Grid
     private enum WorkspaceFilterKind
     {
         All = 0,
-        Gb = 1,
-        Gbc = 2,
-        Gba = 3,
+        Atari2600 = 1,
+        Atari5200 = 2,
+        Atari7800 = 3,
         Mini = 4,
-        Sgb = 5,
-        AnaloguePocket = 6,
+        ColecoGemini = 5,
+        Atari2600Jr = 6,
         Favorites = 7,
         RusTranslations = 8,
         WithAchievements = 9,
@@ -327,14 +327,14 @@ public class BentoWorkspaceView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)WorkspaceFilterKind.All, AtariLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)WorkspaceFilterKind.Gb, StormPlatform.Gb.GetDisplayName(), "ic_plat_atari_2600"),
-            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Sgb.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new((int)WorkspaceFilterKind.Gbc, StormPlatform.Gbc.GetDisplayName(), "ic_plat_atari_5200"),
-            new((int)WorkspaceFilterKind.Gba, StormPlatform.Gba.GetDisplayName(), "ic_plat_atari_7800"),
-            new((int)WorkspaceFilterKind.Mini, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_xegs"),
+            new((int)WorkspaceFilterKind.Atari2600, StormPlatform.Atari2600.GetDisplayName(), "ic_plat_atari_2600"),
+            new((int)WorkspaceFilterKind.ColecoGemini, StormPlatform.ColecoGemini.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new((int)WorkspaceFilterKind.Atari2600Jr, StormPlatform.Atari2600Jr.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new((int)WorkspaceFilterKind.Atari5200, StormPlatform.Atari5200.GetDisplayName(), "ic_plat_atari_5200"),
+            new((int)WorkspaceFilterKind.Atari7800, StormPlatform.Atari7800.GetDisplayName(), "ic_plat_atari_7800"),
+            new((int)WorkspaceFilterKind.Mini, StormPlatform.AtariXegs.GetDisplayName(), "ic_plat_atari_xegs"),
         };
-        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Gb or WorkspaceFilterKind.Sgb or WorkspaceFilterKind.AnaloguePocket or WorkspaceFilterKind.Gbc or WorkspaceFilterKind.Gba or WorkspaceFilterKind.Mini
+        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Atari2600 or WorkspaceFilterKind.ColecoGemini or WorkspaceFilterKind.Atari2600Jr or WorkspaceFilterKind.Atari5200 or WorkspaceFilterKind.Atari7800 or WorkspaceFilterKind.Mini
             ? (int)_activeWorkspaceFilter
             : (int)WorkspaceFilterKind.All;
         var combo = BitmapHelper.CreateIconDropdown(items, curKey, key =>
@@ -343,11 +343,11 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = wf;
             var coreFilter = wf switch
             {
-                WorkspaceFilterKind.Gb => AtariPlatformFilter.Gb,
-                WorkspaceFilterKind.Sgb => AtariPlatformFilter.Sgb,
-                WorkspaceFilterKind.AnaloguePocket => AtariPlatformFilter.AnaloguePocket,
-                WorkspaceFilterKind.Gbc => AtariPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => AtariPlatformFilter.Gba,
+                WorkspaceFilterKind.Atari2600 => AtariPlatformFilter.Atari2600,
+                WorkspaceFilterKind.ColecoGemini => AtariPlatformFilter.ColecoGemini,
+                WorkspaceFilterKind.Atari2600Jr => AtariPlatformFilter.Atari2600Jr,
+                WorkspaceFilterKind.Atari5200 => AtariPlatformFilter.Atari5200,
+                WorkspaceFilterKind.Atari7800 => AtariPlatformFilter.Atari7800,
                 _ => AtariPlatformFilter.All,
             };
             StormAtariUiState.Instance.SetFilter(coreFilter);
@@ -362,8 +362,8 @@ public class BentoWorkspaceView : Grid
         var list = StormAtariUiState.Instance.GetFilteredRoms();
         return _activeWorkspaceFilter switch
         {
-            WorkspaceFilterKind.Sgb => list.Where(r => r.Platform == StormPlatform.Sgb || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)).ToList(),
-            WorkspaceFilterKind.Mini => list.Where(r => r.Platform == StormPlatform.PokemonMini).ToList(),
+            WorkspaceFilterKind.ColecoGemini => list.Where(r => r.Platform == StormPlatform.ColecoGemini || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)).ToList(),
+            WorkspaceFilterKind.Mini => list.Where(r => r.Platform == StormPlatform.AtariXegs).ToList(),
             WorkspaceFilterKind.RusTranslations => list.Where(r => StormAtari.Core.Subsystems.SgwCatalogService.HasRussianTranslationMarker(r)).ToList(),
             WorkspaceFilterKind.WithAchievements => list.Where(r => !string.IsNullOrWhiteSpace(r.RaHash)).ToList(),
             WorkspaceFilterKind.RecentlyPlayed => list.Where(r => r.PlayTimeSeconds > 0).ToList(),
@@ -428,9 +428,9 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = filter;
             var coreFilter = filter switch
             {
-                WorkspaceFilterKind.Gb => AtariPlatformFilter.Gb,
-                WorkspaceFilterKind.Gbc => AtariPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => AtariPlatformFilter.Gba,
+                WorkspaceFilterKind.Atari2600 => AtariPlatformFilter.Atari2600,
+                WorkspaceFilterKind.Atari5200 => AtariPlatformFilter.Atari5200,
+                WorkspaceFilterKind.Atari7800 => AtariPlatformFilter.Atari7800,
                 WorkspaceFilterKind.Favorites => AtariPlatformFilter.Favorites,
                 _ => AtariPlatformFilter.All,
             };

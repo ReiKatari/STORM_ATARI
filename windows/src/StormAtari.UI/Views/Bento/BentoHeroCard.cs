@@ -89,7 +89,7 @@ public class BentoHeroCard : AuroraGlassCard
 
         _metaText = new TextBlock
         {
-            Text = "GB / GBC / GBA / SGB / Mini | STORM CORE",
+            Text = "Atari 2600 / 5200 / 7800 / XEGS | STORM CORE",
             FontSize = 11.5,
             Foreground = StormThemeBrushes.SecondaryText,
             TextTrimming = TextTrimming.CharacterEllipsis
@@ -269,10 +269,10 @@ public class BentoHeroCard : AuroraGlassCard
         {
             if (s.ShowPlatformBadge)
             {
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GB", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gb), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBC", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gbc), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBA", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gba), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("MINI", BentoRomCard.GetPlatformBadgeColor(StormPlatform.PokemonMini), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("2600", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Atari2600), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("5200", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Atari5200), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("7800", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Atari7800), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("XEGS", BentoRomCard.GetPlatformBadgeColor(StormPlatform.AtariXegs), true));
             }
             _badgesRow.IsVisible = _badgesRow.Children.Count > 0;
             _titleText.Text = AtariLoc.Format("HeroReadyBannerFmt", AtariLoc.AppVersion);

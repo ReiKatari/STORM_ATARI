@@ -81,10 +81,10 @@ object SgwCatalogRepository {
                             )
                         }
 
-                        val gb = buildPlatformEntries(SgwPlatform.GB)
-                        val gbc = buildPlatformEntries(SgwPlatform.GBC)
-                        val gba = buildPlatformEntries(SgwPlatform.GBA)
-                        val pokemonMini = buildPlatformEntries(SgwPlatform.POKEMON_MINI)
+                        val gb = buildPlatformEntries(SgwPlatform.ATARI_2600)
+                        val gbc = buildPlatformEntries(SgwPlatform.ATARI_5200)
+                        val gba = buildPlatformEntries(SgwPlatform.ATARI_7800)
+                        val pokemonMini = buildPlatformEntries(SgwPlatform.ATARI_XEGS)
                         val translations = deduplicateCatalogEntries(
                             rawTranslations.map { trans ->
                                 val main = mainByPlatformId[trans.platform to trans.id] ?: mainById[trans.id]

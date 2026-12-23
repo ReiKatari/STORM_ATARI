@@ -135,12 +135,12 @@ public static class BitmapHelper
 
     public static string GetPlatformIconName(StormAtari.Core.Native.StormPlatform plat) => plat switch
     {
-        StormAtari.Core.Native.StormPlatform.Gb => "ic_plat_atari_2600",
-        StormAtari.Core.Native.StormPlatform.Sgb => "ic_plat_coleco_gemini",
-        StormAtari.Core.Native.StormPlatform.AnaloguePocket => "ic_plat_coleco_gemini",
-        StormAtari.Core.Native.StormPlatform.Gbc => "ic_plat_atari_5200",
-        StormAtari.Core.Native.StormPlatform.Gba => "ic_plat_atari_7800",
-        StormAtari.Core.Native.StormPlatform.PokemonMini => "ic_plat_atari_xegs",
+        StormAtari.Core.Native.StormPlatform.Atari2600 => "ic_plat_atari_2600",
+        StormAtari.Core.Native.StormPlatform.ColecoGemini => "ic_plat_coleco_gemini",
+        StormAtari.Core.Native.StormPlatform.Atari2600Jr => "ic_plat_coleco_gemini",
+        StormAtari.Core.Native.StormPlatform.Atari5200 => "ic_plat_atari_5200",
+        StormAtari.Core.Native.StormPlatform.Atari7800 => "ic_plat_atari_7800",
+        StormAtari.Core.Native.StormPlatform.AtariXegs => "ic_plat_atari_xegs",
         _ => "ic_plat_all",
     };
 

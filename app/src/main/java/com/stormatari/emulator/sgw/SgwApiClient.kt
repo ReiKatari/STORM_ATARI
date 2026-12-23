@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 object SgwApiClient {
     const val BASE_URL = "https://stormgamesworld.ru"
-    private const val USER_AGENT = "STORM-ATARI/1.0.5 (Android)"
+    private const val USER_AGENT = "STORM-ATARI/1.0.6 (Android)"
 
     private val REGION_TAG_REGEX = Regex("""\[(US|EU|JP|WW|AU|RU)\]""", RegexOption.IGNORE_CASE)
     private val COVER_BRACKET_GROUP_REGEX = Regex("""\[([^\]]+)\]""")
@@ -352,12 +352,12 @@ object SgwApiClient {
                     val name = obj.optCleanString("name")
                     if (id <= 0 || name.isBlank()) continue
                     when (name) {
-                        "Atari 2600" -> { resolvedPlatformIds[SgwPlatform.GB] = id; resolvedIdToPlatform[id] = SgwPlatform.GB }
-                        "Coleco Gemini" -> { resolvedPlatformIds[SgwPlatform.SGB] = id; resolvedIdToPlatform[id] = SgwPlatform.SGB }
-                        "Coleco Gemini" -> { resolvedPlatformIds[SgwPlatform.ANALOGUE_POCKET] = id; resolvedIdToPlatform[id] = SgwPlatform.ANALOGUE_POCKET }
-                        "Atari 5200" -> { resolvedPlatformIds[SgwPlatform.GBC] = id; resolvedIdToPlatform[id] = SgwPlatform.GBC }
-                        "Atari 7800" -> { resolvedPlatformIds[SgwPlatform.GBA] = id; resolvedIdToPlatform[id] = SgwPlatform.GBA }
-                        "Atari XEGS" -> { resolvedPlatformIds[SgwPlatform.POKEMON_MINI] = id; resolvedIdToPlatform[id] = SgwPlatform.POKEMON_MINI }
+                        "Atari 2600" -> { resolvedPlatformIds[SgwPlatform.ATARI_2600] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_2600 }
+                        "Coleco Gemini" -> { resolvedPlatformIds[SgwPlatform.COLECO_GEMINI] = id; resolvedIdToPlatform[id] = SgwPlatform.COLECO_GEMINI }
+                        "Atari 2600 Jr." -> { resolvedPlatformIds[SgwPlatform.ATARI_2600_JR] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_2600_JR }
+                        "Atari 5200" -> { resolvedPlatformIds[SgwPlatform.ATARI_5200] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_5200 }
+                        "Atari 7800" -> { resolvedPlatformIds[SgwPlatform.ATARI_7800] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_7800 }
+                        "Atari XEGS" -> { resolvedPlatformIds[SgwPlatform.ATARI_XEGS] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_XEGS }
                     }
                 }
             }
@@ -1080,10 +1080,10 @@ object SgwApiClient {
         }
         val safeBase = entry.title.replace(Regex("""[\\/:*?"<>|]"""), "_").trim().ifBlank { "game_${entry.id}" }
         val ext = when (entry.platform) {
-            SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "gb"
-            SgwPlatform.GBC -> "gbc"
-            SgwPlatform.GBA -> "gba"
-            SgwPlatform.POKEMON_MINI -> "min"
+            SgwPlatform.ATARI_2600, SgwPlatform.COLECO_GEMINI, SgwPlatform.ATARI_2600_JR -> "gb"
+            SgwPlatform.ATARI_5200 -> "gbc"
+            SgwPlatform.ATARI_7800 -> "gba"
+            SgwPlatform.ATARI_XEGS -> "min"
         }
         return "$safeBase.$ext"
     }

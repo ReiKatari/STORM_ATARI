@@ -847,28 +847,6 @@ public class SettingsView : Grid
             AtariLoc.T("SetColorGba")
         ], (int)s.ColorCorrectionMode, i => s.ColorCorrectionMode = (StormColorCorrectionMode)i));
 
-        var palNames = AtariEmulatorSession.GetDmgPaletteNames().ToArray();
-        p.Children.Add(CreateCombo(AtariLoc.Format("SetDmgPalCountFmt", palNames.Length), palNames, Math.Clamp(s.DmgPaletteIndex, 0, palNames.Length - 1), i => s.DmgPaletteIndex = i));
-        string[] pmPalettes =
-        [
-            AtariLoc.T("PmPalClassicLcd"),
-            AtariLoc.T("PmPalOldPokemini"),
-            AtariLoc.T("PmPalBlackWhite"),
-            AtariLoc.T("PmPalGreen"),
-            AtariLoc.T("PmPalGreenVector"),
-            AtariLoc.T("PmPalRed"),
-            AtariLoc.T("PmPalRedVector"),
-            AtariLoc.T("PmPalBlueLcd"),
-            AtariLoc.T("PmPalLedBacklight"),
-            AtariLoc.T("PmPalGirlish"),
-            AtariLoc.T("PmPalBlue"),
-            AtariLoc.T("PmPalBlueVector"),
-            AtariLoc.T("PmPalSepia"),
-            AtariLoc.T("PmPalInvertedBw")
-        ];
-
-        p.Children.Add(CreateCombo(AtariLoc.T("SetPmPaletteLabel"), pmPalettes, Math.Clamp(s.PokeminiPaletteIndex, 0, 13), i => s.PokeminiPaletteIndex = Math.Clamp(i, 0, 13)));
-
         bool isLiteProfile = s.OptimizationProfile == StormOptimizationProfile.Lite;
         if (isLiteProfile)
         {
@@ -1089,7 +1067,6 @@ public class SettingsView : Grid
             }));
 
         p.Children.Add(CreateSlider(AtariLoc.T("SetGhostingCheck"), 0, 100, s.LcdGhosting, "%", v => s.LcdGhosting = (int)v));
-        p.Children.Add(CreateCheck(AtariLoc.T("SetSgbBorderCheck"), s.SgbBorders, v => s.SgbBorders = v));
         p.Children.Add(CreateCheck(AtariLoc.T("SetBoot3dCheck"), s.Show3DBootSplash, v => s.Show3DBootSplash = v));
         p.Children.Add(CreateCheck(AtariLoc.T("SetShowFpsOverlayChk"), s.ShowFpsOverlay, v =>
         {
@@ -1603,14 +1580,14 @@ public class SettingsView : Grid
             StormLinkMode.LanHost, StormLinkMode.LanClient,
             StormLinkMode.WirelessHost, StormLinkMode.WirelessClient,
             StormLinkMode.IrHost, StormLinkMode.IrClient,
-            StormLinkMode.DolphinJoyBus, StormLinkMode.GbPrinter, StormLinkMode.LocalLoopback
+            StormLinkMode.DolphinJoyBus, StormLinkMode.LocalLoopback
         ];
         string[] modeLabels =
         [
             AtariLoc.T("MpModeLanHost"), AtariLoc.T("MpModeLanClient"),
             AtariLoc.T("MpModeWirelessHost"), AtariLoc.T("MpModeWirelessClient"),
             AtariLoc.T("MpModeIrHost"), AtariLoc.T("MpModeIrClient"),
-            AtariLoc.T("MpModeDolphin"), AtariLoc.T("MpModePrinter"), AtariLoc.T("MpModeLoopback")
+            AtariLoc.T("MpModeDolphin"), AtariLoc.T("MpModeLoopback")
         ];
         int mIdx = Math.Max(0, Array.IndexOf(modes, _mpSelectedMode));
         p.Children.Add(CreateCombo(AtariLoc.T("MpUiLinkModeLabel"), modeLabels, mIdx, i => { _mpSelectedMode = modes[i]; LoadTab(_activeTabIndex); }));
@@ -1814,12 +1791,12 @@ public class SettingsView : Grid
             AtariLoc.T("BezelStyleRetroMagazine"),
             AtariLoc.T("BezelStyleCustom")
         ];
-        var activeProf = s.GetOverlayProfileForPlatform(StormAtariUiState.Instance.Emulator.ActivePlatform == StormPlatform.None ? StormPlatform.Gba : StormAtariUiState.Instance.Emulator.ActivePlatform);
+        var activeProf = s.GetOverlayProfileForPlatform(StormAtariUiState.Instance.Emulator.ActivePlatform == StormPlatform.None ? StormPlatform.Atari7800 : StormAtariUiState.Instance.Emulator.ActivePlatform);
         p.Children.Add(CreateCombo(AtariLoc.T("BezelThemeLabel"), bezelNames, (int)activeProf.BezelTheme, i =>
         {
             var theme = (SystemBezelTheme)i;
             if (theme != SystemBezelTheme.None) { s.ConsoleSkinEnabled = false; }
-            foreach (var plat in new[] { StormPlatform.Gb, StormPlatform.Gbc, StormPlatform.Gba, StormPlatform.PokemonMini })
+            foreach (var plat in new[] { StormPlatform.Atari2600, StormPlatform.Atari5200, StormPlatform.Atari7800, StormPlatform.AtariXegs })
             {
                 s.GetOverlayProfileForPlatform(plat).BezelTheme = theme;
             }
@@ -1879,7 +1856,6 @@ public class SettingsView : Grid
             ("TurboR", AtariLoc.T("KeyTurboRLabel")),
             ("C", AtariLoc.T("KeyCLabel")),
             ("Power", AtariLoc.T("KeyPowerLabel")),
-            ("Shake", AtariLoc.T("KeyShakeLabel")),
             ("OpenMenu", AtariLoc.T("KeyOpenMenu")),
             ("FastForward", AtariLoc.T("KeyFfLabel")),
             ("HoldFastForward", AtariLoc.T("KeyHoldFastForward")),
@@ -2041,9 +2017,6 @@ public class SettingsView : Grid
         p.Children.Add(CreateCombo(AtariLoc.T("SetRsRight"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickRightAction)), i => { s.RightStickRightAction = rsActionKeys[i]; StormAtariUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(AtariLoc.T("SetRsUp"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickUpAction)), i => { s.RightStickUpAction = rsActionKeys[i]; StormAtariUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(AtariLoc.T("SetRsDown"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickDownAction)), i => { s.RightStickDownAction = rsActionKeys[i]; StormAtariUiState.Instance.Emulator.ApplySettings(s); }));
-
-        p.Children.Add(CreateCheck(AtariLoc.T("SetRtcSync"), s.UseHostRtc, v => s.UseHostRtc = v));
-        p.Children.Add(CreateSlider(AtariLoc.T("SetBoktaiSolarLabel"), 0, 10, s.SolarLuxLevel, "Lux", v => s.SolarLuxLevel = (int)v));
     }
 
     private static Border Create3DPhysicalKeyBadge(string keyName, bool highlighted)

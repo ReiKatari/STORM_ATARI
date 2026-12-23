@@ -12,20 +12,20 @@ enum class SgwPlatform(
     val linkedGroup: String,
     val queryApi: Boolean = true,
 ) {
-    GB(41, "Atari 2600", "atari_classic_family"),
-    SGB(41, "Coleco Gemini", "atari_classic_family", queryApi = false),
-    ANALOGUE_POCKET(41, "Coleco Gemini", "atari_classic_family", queryApi = false),
-    GBC(508, "Atari 5200", "atari_5200"),
-    GBA(43, "Atari 7800", "atari_7800"),
-    POKEMON_MINI(50, "Atari XEGS", "atari_xegs");
+    ATARI_2600(41, "Atari 2600", "atari_classic_family"),
+    COLECO_GEMINI(41, "Coleco Gemini", "atari_classic_family", queryApi = false),
+    ATARI_2600_JR(41, "Coleco Gemini", "atari_classic_family", queryApi = false),
+    ATARI_5200(508, "Atari 5200", "atari_5200"),
+    ATARI_7800(43, "Atari 7800", "atari_7800"),
+    ATARI_XEGS(50, "Atari XEGS", "atari_xegs");
 
     fun toConsoleSystem(): ConsoleSystem = when (this) {
-        GB -> ConsoleSystem.GB
-        SGB -> ConsoleSystem.SGB
-        ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-        GBC -> ConsoleSystem.GBC
-        GBA -> ConsoleSystem.GBA
-        POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+        ATARI_2600 -> ConsoleSystem.ATARI_2600
+        COLECO_GEMINI -> ConsoleSystem.COLECO_GEMINI
+        ATARI_2600_JR -> ConsoleSystem.ATARI_2600_JR
+        ATARI_5200 -> ConsoleSystem.ATARI_5200
+        ATARI_7800 -> ConsoleSystem.ATARI_7800
+        ATARI_XEGS -> ConsoleSystem.ATARI_XEGS
     }
 
     fun matchesFilter(entry: SgwGameEntry): Boolean =
@@ -42,21 +42,21 @@ enum class SgwPlatform(
             if (id <= 0) null else entries.firstOrNull { it.platformId == id }
 
         fun fromConsoleSystem(system: ConsoleSystem): SgwPlatform = when (system) {
-            ConsoleSystem.GB -> GB
-            ConsoleSystem.SGB -> SGB
-            ConsoleSystem.ANALOGUE_POCKET -> ANALOGUE_POCKET
-            ConsoleSystem.GBC -> GBC
-            ConsoleSystem.GBA -> GBA
-            ConsoleSystem.POKEMON_MINI -> POKEMON_MINI
+            ConsoleSystem.ATARI_2600 -> ATARI_2600
+            ConsoleSystem.COLECO_GEMINI -> COLECO_GEMINI
+            ConsoleSystem.ATARI_2600_JR -> ATARI_2600_JR
+            ConsoleSystem.ATARI_5200 -> ATARI_5200
+            ConsoleSystem.ATARI_7800 -> ATARI_7800
+            ConsoleSystem.ATARI_XEGS -> ATARI_XEGS
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+            NativeCore.PLATFORM_SGB -> COLECO_GEMINI
+            NativeCore.PLATFORM_ANALOGUE_POCKET -> ATARI_2600_JR
+            NativeCore.PLATFORM_GBC -> ATARI_5200
+            NativeCore.PLATFORM_GBA -> ATARI_7800
+            NativeCore.PLATFORM_POKEMON_MINI -> ATARI_XEGS
+            else -> ATARI_2600
         }
     }
 }

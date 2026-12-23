@@ -422,9 +422,9 @@ public sealed class AtariAppSettings
 
     public SystemOverlayProfile GetOverlayProfileForPlatform(StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb or StormPlatform.Sgb => GbOverlayProfile,
-        StormPlatform.Gbc => GbcOverlayProfile,
-        StormPlatform.PokemonMini => PokemonMiniOverlayProfile,
+        StormPlatform.Atari2600 or StormPlatform.ColecoGemini => GbOverlayProfile,
+        StormPlatform.Atari5200 => GbcOverlayProfile,
+        StormPlatform.AtariXegs => PokemonMiniOverlayProfile,
         _ => GbaOverlayProfile,
     };
 }
@@ -433,7 +433,7 @@ public sealed class AtariRomRecord
 {
     public string FilePath { get; set; } = string.Empty;
     public string FileName { get; set; } = string.Empty;
-    public StormPlatform Platform { get; set; } = StormPlatform.Gba;
+    public StormPlatform Platform { get; set; } = StormPlatform.Atari7800;
     public string Title { get; set; } = string.Empty;
     public string GameCode { get; set; } = string.Empty;
     public string Maker { get; set; } = string.Empty;

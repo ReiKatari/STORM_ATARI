@@ -4,16 +4,17 @@ import kotlinx.serialization.Serializable
 import ru.stormgames.atari.NativeCore
 
 enum class ConsoleSystem(
+    val id: Int,
     val label: String,
     val fullName: String,
     val linkedGroup: String,
 ) {
-    GB("Atari 2600", "Atari 2600", "gb_family"),
-    SGB("Coleco Gemini", "Coleco Gemini", "sgb"),
-    ANALOGUE_POCKET("Coleco Gemini", "Coleco Gemini", "gb_family"),
-    GBC("Atari 5200", "Atari 5200", "gbc"),
-    GBA("Atari 7800", "Atari 7800", "gba"),
-    POKEMON_MINI("Atari XEGS", "Atari XEGS", "pokemon_mini");
+    ATARI_2600(1, "Atari 2600", "Atari 2600", "atari_2600"),
+    COLECO_GEMINI(4, "Coleco Gemini", "Coleco Gemini", "coleco_gemini"),
+    ATARI_2600_JR(6, "Atari 2600 Jr.", "Atari 2600 Jr.", "atari_2600"),
+    ATARI_5200(2, "Atari 5200", "Atari 5200", "atari_5200"),
+    ATARI_7800(3, "Atari 7800", "Atari 7800", "atari_7800"),
+    ATARI_XEGS(5, "Atari XEGS", "Atari XEGS", "atari_xegs");
 
     val isArcadeSystem: Boolean
         get() = false
@@ -31,13 +32,25 @@ enum class ConsoleSystem(
         this == other || linkedGroup == other.linkedGroup
 
     companion object {
-        fun fromPlatform(platform: Int): ConsoleSystem = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+        fun fromPlatform(platform: Int): ConsoleSystem =
+            entries.firstOrNull { it.id == platform } ?: ATARI_2600
+
+        fun fromString(raw: String?): ConsoleSystem {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return ATARI_2600
+            entries.firstOrNull { it.name == k }?.let { return it }
+            k.toIntOrNull()?.let { idVal ->
+                entries.firstOrNull { it.id == idVal }?.let { return it }
+            }
+            return when (k) {
+                "GB" -> ATARI_2600
+                "SGB" -> COLECO_GEMINI
+                "ANALOGUE_POCKET" -> ATARI_2600_JR
+                "GBC" -> ATARI_5200
+                "GBA" -> ATARI_7800
+                "POKEMON_MINI" -> ATARI_XEGS
+                else -> ATARI_2600
+            }
         }
     }
 }
@@ -48,23 +61,23 @@ enum class RomFilter {
     RECENTLY_PLAYED,
     UNPLAYED,
     HAS_SAVES,
-    GB,
-    SGB,
-    ANALOGUE_POCKET,
-    GBC,
-    GBA,
-    POKEMON_MINI,
+    ATARI_2600,
+    COLECO_GEMINI,
+    ATARI_2600_JR,
+    ATARI_5200,
+    ATARI_7800,
+    ATARI_XEGS,
     RUS_TRANSLATIONS,
     RETRO_ACHIEVEMENTS;
 
     val targetSystem: ConsoleSystem?
         get() = when (this) {
-            GB -> ConsoleSystem.GB
-            SGB -> ConsoleSystem.SGB
-            ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-            GBC -> ConsoleSystem.GBC
-            GBA -> ConsoleSystem.GBA
-            POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+            ATARI_2600 -> ConsoleSystem.ATARI_2600
+            COLECO_GEMINI -> ConsoleSystem.COLECO_GEMINI
+            ATARI_2600_JR -> ConsoleSystem.ATARI_2600_JR
+            ATARI_5200 -> ConsoleSystem.ATARI_5200
+            ATARI_7800 -> ConsoleSystem.ATARI_7800
+            ATARI_XEGS -> ConsoleSystem.ATARI_XEGS
             else -> null
         }
 
@@ -74,6 +87,23 @@ enum class RomFilter {
     fun matchesPlatform(platform: Int): Boolean {
         val group = linkedGroup ?: return true
         return ConsoleSystem.fromPlatform(platform).linkedGroup == group
+    }
+
+    companion object {
+        fun fromString(raw: String?): RomFilter {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return ALL
+            entries.firstOrNull { it.name == k }?.let { return it }
+            return when (k) {
+                "GB" -> ATARI_2600
+                "SGB" -> COLECO_GEMINI
+                "ANALOGUE_POCKET" -> ATARI_2600_JR
+                "GBC" -> ATARI_5200
+                "GBA" -> ATARI_7800
+                "POKEMON_MINI" -> ATARI_XEGS
+                else -> ALL
+            }
+        }
     }
 }
 

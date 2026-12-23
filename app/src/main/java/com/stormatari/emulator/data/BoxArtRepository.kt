@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-ATARI/1.0.5 (Android)"
+    private const val USER_AGENT = "STORM-ATARI/1.0.6 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
     private const val REPO_GB = "Atari_-_2600"
@@ -75,10 +75,10 @@ object BoxArtRepository {
     private val sgwDownloadSemaphore = Semaphore(6)
 
     private val indexMutexes = mapOf(
-        ConsoleSystem.GB to Mutex(),
-        ConsoleSystem.GBC to Mutex(),
-        ConsoleSystem.GBA to Mutex(),
-        ConsoleSystem.POKEMON_MINI to Mutex(),
+        ConsoleSystem.ATARI_2600 to Mutex(),
+        ConsoleSystem.ATARI_5200 to Mutex(),
+        ConsoleSystem.ATARI_7800 to Mutex(),
+        ConsoleSystem.ATARI_XEGS to Mutex(),
     )
     private val indexCache = ConcurrentHashMap<ConsoleSystem, List<IndexEntry>>()
     private val exactIndexMultiMap = ConcurrentHashMap<ConsoleSystem, Map<String, MutableList<IndexEntry>>>()
@@ -110,17 +110,17 @@ object BoxArtRepository {
     }
 
     private fun repoNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> REPO_GB
-        ConsoleSystem.GBC -> REPO_GBC
-        ConsoleSystem.GBA -> REPO_GBA
-        ConsoleSystem.POKEMON_MINI -> REPO_POKEMON_MINI
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> REPO_GB
+        ConsoleSystem.ATARI_5200 -> REPO_GBC
+        ConsoleSystem.ATARI_7800 -> REPO_GBA
+        ConsoleSystem.ATARI_XEGS -> REPO_POKEMON_MINI
     }
 
     private fun assetNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "boxart_index/atari_2600.txt"
-        ConsoleSystem.GBC -> "boxart_index/atari_5200.txt"
-        ConsoleSystem.GBA -> "boxart_index/atari_7800.txt"
-        ConsoleSystem.POKEMON_MINI -> "boxart_index/atari_xegs.txt"
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> "boxart_index/atari_2600.txt"
+        ConsoleSystem.ATARI_5200 -> "boxart_index/atari_5200.txt"
+        ConsoleSystem.ATARI_7800 -> "boxart_index/atari_7800.txt"
+        ConsoleSystem.ATARI_XEGS -> "boxart_index/atari_xegs.txt"
     }
 
     private fun buildImageUrls(system: ConsoleSystem, fileName: String, folder: String = "Named_Boxarts"): List<String> {
@@ -287,10 +287,10 @@ object BoxArtRepository {
     }
 
     private fun systemsWithFallback(platform: ConsoleSystem): List<ConsoleSystem> = when (platform) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> listOf(ConsoleSystem.GB, ConsoleSystem.GBC)
-        ConsoleSystem.GBC -> listOf(ConsoleSystem.GBC, ConsoleSystem.GB)
-        ConsoleSystem.GBA -> listOf(ConsoleSystem.GBA)
-        ConsoleSystem.POKEMON_MINI -> listOf(ConsoleSystem.POKEMON_MINI)
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> listOf(ConsoleSystem.ATARI_2600, ConsoleSystem.ATARI_5200)
+        ConsoleSystem.ATARI_5200 -> listOf(ConsoleSystem.ATARI_5200, ConsoleSystem.ATARI_2600)
+        ConsoleSystem.ATARI_7800 -> listOf(ConsoleSystem.ATARI_7800)
+        ConsoleSystem.ATARI_XEGS -> listOf(ConsoleSystem.ATARI_XEGS)
     }
 
     /**
@@ -681,7 +681,7 @@ object BoxArtRepository {
                         names.add(p.removePrefix("Named_Boxarts/"))
                     }
                 }
-                val minCount = if (system == ConsoleSystem.POKEMON_MINI) 5 else 50
+                val minCount = if (system == ConsoleSystem.ATARI_XEGS) 5 else 50
                 if (names.size < minCount) null else names.sorted().joinToString("\n")
             }
         }.onFailure { Log.w(TAG, "GitHub tree fetch failed for $system: ${it.message}") }.getOrNull()

@@ -28,12 +28,12 @@ public sealed class CatalogView : Grid
     private enum CatalogFilterKind
     {
         All = 0,
-        Gb = 1,
-        Sgb = 4,
-        AnaloguePocket = 5,
-        Gbc = 2,
-        Gba = 3,
-        PokemonMini = 6,
+        Atari2600 = 1,
+        ColecoGemini = 4,
+        Atari2600Jr = 5,
+        Atari5200 = 2,
+        Atari7800 = 3,
+        AtariXegs = 6,
         Translations = 7,
         Updates = 8,
     }
@@ -543,14 +543,14 @@ public sealed class CatalogView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)CatalogFilterKind.All, AtariLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)CatalogFilterKind.Gb, StormPlatform.Gb.GetDisplayName(), "ic_plat_atari_2600"),
-            new((int)CatalogFilterKind.Sgb, StormPlatform.Sgb.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new((int)CatalogFilterKind.AnaloguePocket, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new((int)CatalogFilterKind.Gbc, StormPlatform.Gbc.GetDisplayName(), "ic_plat_atari_5200"),
-            new((int)CatalogFilterKind.Gba, StormPlatform.Gba.GetDisplayName(), "ic_plat_atari_7800"),
-            new((int)CatalogFilterKind.PokemonMini, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_xegs"),
+            new((int)CatalogFilterKind.Atari2600, StormPlatform.Atari2600.GetDisplayName(), "ic_plat_atari_2600"),
+            new((int)CatalogFilterKind.ColecoGemini, StormPlatform.ColecoGemini.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new((int)CatalogFilterKind.Atari2600Jr, StormPlatform.Atari2600Jr.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new((int)CatalogFilterKind.Atari5200, StormPlatform.Atari5200.GetDisplayName(), "ic_plat_atari_5200"),
+            new((int)CatalogFilterKind.Atari7800, StormPlatform.Atari7800.GetDisplayName(), "ic_plat_atari_7800"),
+            new((int)CatalogFilterKind.AtariXegs, StormPlatform.AtariXegs.GetDisplayName(), "ic_plat_atari_xegs"),
         };
-        int curKey = _activeFilter is CatalogFilterKind.Gb or CatalogFilterKind.Sgb or CatalogFilterKind.AnaloguePocket or CatalogFilterKind.Gbc or CatalogFilterKind.Gba or CatalogFilterKind.PokemonMini
+        int curKey = _activeFilter is CatalogFilterKind.Atari2600 or CatalogFilterKind.ColecoGemini or CatalogFilterKind.Atari2600Jr or CatalogFilterKind.Atari5200 or CatalogFilterKind.Atari7800 or CatalogFilterKind.AtariXegs
             ? (int)_activeFilter
             : (int)CatalogFilterKind.All;
         var combo = BitmapHelper.CreateIconDropdown(items, curKey, key =>
@@ -567,12 +567,12 @@ public sealed class CatalogView : Grid
     {
         var allGames = StormAtariUiState.Instance.CatalogGames;
         int allCount = allGames.Count;
-        int gbCount = allGames.Count(g => StormPlatform.Gb.MatchesLinkedGroup(g.Platform));
+        int gbCount = allGames.Count(g => StormPlatform.Atari2600.MatchesLinkedGroup(g.Platform));
         int sgbCount = gbCount;
         int pocketCount = gbCount;
-        int gbcCount = allGames.Count(g => g.Platform == StormPlatform.Gbc);
-        int gbaCount = allGames.Count(g => g.Platform == StormPlatform.Gba);
-        int pmCount = allGames.Count(g => g.Platform == StormPlatform.PokemonMini);
+        int gbcCount = allGames.Count(g => g.Platform == StormPlatform.Atari5200);
+        int gbaCount = allGames.Count(g => g.Platform == StormPlatform.Atari7800);
+        int pmCount = allGames.Count(g => g.Platform == StormPlatform.AtariXegs);
         int transCount = allGames.Count(g => g.IsTranslationRelease || g.HasTranslation || g.IsRussianTranslation);
         int updateCount = StormAtariUiState.Instance.AvailableRomUpdates.Count;
         _headerUpdatesBadge.IsVisible = updateCount > 0;
@@ -584,12 +584,12 @@ public sealed class CatalogView : Grid
             label.Text = kind switch
             {
                 CatalogFilterKind.All => $"{AtariLoc.T("CatalogFilterAll")} ({allCount})",
-                CatalogFilterKind.Gb => $"Atari 2600 ({gbCount})",
-                CatalogFilterKind.Sgb => $"Coleco Gemini ({sgbCount})",
-                CatalogFilterKind.AnaloguePocket => $"Coleco Gemini ({pocketCount})",
-                CatalogFilterKind.Gbc => $"Atari 5200 ({gbcCount})",
-                CatalogFilterKind.Gba => $"Atari 7800 ({gbaCount})",
-                CatalogFilterKind.PokemonMini => $"Atari XEGS ({pmCount})",
+                CatalogFilterKind.Atari2600 => $"Atari 2600 ({gbCount})",
+                CatalogFilterKind.ColecoGemini => $"Coleco Gemini ({sgbCount})",
+                CatalogFilterKind.Atari2600Jr => $"Coleco Gemini ({pocketCount})",
+                CatalogFilterKind.Atari5200 => $"Atari 5200 ({gbcCount})",
+                CatalogFilterKind.Atari7800 => $"Atari 7800 ({gbaCount})",
+                CatalogFilterKind.AtariXegs => $"Atari XEGS ({pmCount})",
                 CatalogFilterKind.Translations => $"{AtariLoc.T("CatalogFilterTranslations")} ({transCount})",
                 CatalogFilterKind.Updates => string.Format(CultureInfo.InvariantCulture, AtariLoc.T("CatalogFilterUpdatesFmt"), updateCount),
                 _ => label.Text
@@ -627,12 +627,12 @@ public sealed class CatalogView : Grid
         IEnumerable<SgwCatalogGame> filtered = _activeFilter switch
         {
             CatalogFilterKind.All => allGames,
-            CatalogFilterKind.Gb => allGames.Where(g => StormPlatform.Gb.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.Sgb => allGames.Where(g => StormPlatform.Sgb.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.AnaloguePocket => allGames.Where(g => StormPlatform.AnaloguePocket.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.Gbc => allGames.Where(g => g.Platform == StormPlatform.Gbc),
-            CatalogFilterKind.Gba => allGames.Where(g => g.Platform == StormPlatform.Gba),
-            CatalogFilterKind.PokemonMini => allGames.Where(g => g.Platform == StormPlatform.PokemonMini),
+            CatalogFilterKind.Atari2600 => allGames.Where(g => StormPlatform.Atari2600.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.ColecoGemini => allGames.Where(g => StormPlatform.ColecoGemini.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.Atari2600Jr => allGames.Where(g => StormPlatform.Atari2600Jr.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.Atari5200 => allGames.Where(g => g.Platform == StormPlatform.Atari5200),
+            CatalogFilterKind.Atari7800 => allGames.Where(g => g.Platform == StormPlatform.Atari7800),
+            CatalogFilterKind.AtariXegs => allGames.Where(g => g.Platform == StormPlatform.AtariXegs),
             CatalogFilterKind.Translations => allGames.Where(g => g.IsTranslationRelease || g.HasTranslation || g.IsRussianTranslation),
             CatalogFilterKind.Updates => updatesList.GroupBy(u => $"{u.RemoteGame.Platform}|{u.RemoteGame.GameId}|{u.RemoteGame.IsTranslationRelease}|{u.RemoteGame.TranslationReleaseId}").Select(g => g.First().RemoteGame),
             _ => allGames

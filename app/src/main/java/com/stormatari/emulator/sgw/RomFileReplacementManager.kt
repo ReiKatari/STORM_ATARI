@@ -438,10 +438,10 @@ object RomFileReplacementManager {
     }
 
     private fun defaultExtFor(platform: SgwPlatform): String = when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "gb"
-        SgwPlatform.GBC -> "gbc"
-        SgwPlatform.GBA -> "gba"
-        SgwPlatform.POKEMON_MINI -> "min"
+        SgwPlatform.ATARI_2600, SgwPlatform.COLECO_GEMINI, SgwPlatform.ATARI_2600_JR -> "gb"
+        SgwPlatform.ATARI_5200 -> "gbc"
+        SgwPlatform.ATARI_7800 -> "gba"
+        SgwPlatform.ATARI_XEGS -> "min"
     }
 
     private fun sanitizeArchiveRomEntryName(rawEntryName: String): String? {
