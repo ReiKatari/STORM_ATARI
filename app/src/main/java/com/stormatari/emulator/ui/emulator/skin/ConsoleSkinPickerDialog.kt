@@ -74,16 +74,16 @@ fun ConsoleSkinPickerDialog(
     var activeTab by remember { mutableStateOf(initialSystem) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> AtariPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> AtariPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinState.value
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinState.value
+        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinState.value
+        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinState.value
+        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> AtariPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> AtariPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = AtariPrefs.coreConfigState.value.consoleSkinEnabled
     val skins = remember(activeTab) { AtariSkinId.forSystem(activeTab) }
@@ -355,13 +355,13 @@ internal fun SkinMiniPreview(
         val wPx = with(density) { maxWidth.toPx() }.toInt().coerceAtLeast(1)
         val hPx = with(density) { maxHeight.toPx() }.toInt().coerceAtLeast(1)
         val natW = when (system) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
+            ConsoleSystem.ATARI_7800 -> 240
+            ConsoleSystem.ATARI_XEGS -> 96
             else -> 160
         }
         val natH = when (system) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
+            ConsoleSystem.ATARI_7800 -> 160
+            ConsoleSystem.ATARI_XEGS -> 64
             else -> 144
         }
         val rect = remember(wPx, hPx, system, skinId) {

@@ -52,12 +52,12 @@ public class AtariSkinAndOverlayViews : Grid
         _tabsRow = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         _tabsRow.Children.Add(BitmapHelper.CreateIconDropdown(
         [
-            new(0, StormPlatform.Gb.GetDisplayName(), "ic_plat_atari_2600"),
-            new(4, StormPlatform.Sgb.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new(5, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_coleco_gemini"),
-            new(1, StormPlatform.Gbc.GetDisplayName(), "ic_plat_atari_5200"),
-            new(2, StormPlatform.Gba.GetDisplayName(), "ic_plat_atari_7800"),
-            new(3, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_xegs"),
+            new(0, StormPlatform.Atari2600.GetDisplayName(), "ic_plat_atari_2600"),
+            new(4, StormPlatform.ColecoGemini.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new(5, StormPlatform.Atari2600Jr.GetDisplayName(), "ic_plat_coleco_gemini"),
+            new(1, StormPlatform.Atari5200.GetDisplayName(), "ic_plat_atari_5200"),
+            new(2, StormPlatform.Atari7800.GetDisplayName(), "ic_plat_atari_7800"),
+            new(3, StormPlatform.AtariXegs.GetDisplayName(), "ic_plat_atari_xegs"),
         ], _selectedSystemTab, idx =>
         {
             _selectedSystemTab = idx;
@@ -180,12 +180,12 @@ public class AtariSkinAndOverlayViews : Grid
         var s = StormAtariUiState.Instance.Settings;
         StormPlatform plat = _selectedSystemTab switch
         {
-            0 => StormPlatform.Gb,
-            1 => StormPlatform.Gbc,
-            2 => StormPlatform.Gba,
-            4 => StormPlatform.Sgb,
-            5 => StormPlatform.AnaloguePocket,
-            _ => StormPlatform.PokemonMini,
+            0 => StormPlatform.Atari2600,
+            1 => StormPlatform.Atari5200,
+            2 => StormPlatform.Atari7800,
+            4 => StormPlatform.ColecoGemini,
+            5 => StormPlatform.Atari2600Jr,
+            _ => StormPlatform.AtariXegs,
         };
 
         // 1. 3D Console Skins Catalog with Live SkiaSharp Mini-Renders

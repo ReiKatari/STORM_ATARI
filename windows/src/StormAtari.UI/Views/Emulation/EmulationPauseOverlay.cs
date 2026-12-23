@@ -403,7 +403,7 @@ public class EmulationPauseOverlay : Border
         };
         _bodyPanel.Children.Add(enableSkinCheck);
 
-        if (plat is StormPlatform.Gb or StormPlatform.Sgb)
+        if (plat is StormPlatform.Atari2600 or StormPlatform.ColecoGemini)
         {
             _bodyPanel.Children.Add(CreateCombo(AtariLoc.T("SetSkinGbLabel"), LocalizeSkinNames(Enum.GetNames<GbConsoleSkin>()), (int)s.GbConsoleSkin, idx =>
             {
@@ -412,7 +412,7 @@ public class EmulationPauseOverlay : Border
                 StormAtariUiState.Instance.NotifySkinOrOverlayChanged();
             }));
         }
-        else if (plat == StormPlatform.Gbc)
+        else if (plat == StormPlatform.Atari5200)
         {
             _bodyPanel.Children.Add(CreateCombo(AtariLoc.T("SetSkinGbcLabel"), LocalizeSkinNames(Enum.GetNames<GbcConsoleSkin>()), (int)s.GbcConsoleSkin, idx =>
             {
@@ -421,7 +421,7 @@ public class EmulationPauseOverlay : Border
                 StormAtariUiState.Instance.NotifySkinOrOverlayChanged();
             }));
         }
-        else if (plat == StormPlatform.PokemonMini)
+        else if (plat == StormPlatform.AtariXegs)
         {
             _bodyPanel.Children.Add(CreateCombo(AtariLoc.T("SetSkinPmLabel"), LocalizeSkinNames(Enum.GetNames<PokemonMiniConsoleSkin>()), (int)s.PokemonMiniConsoleSkin, idx =>
             {
@@ -765,11 +765,6 @@ public class EmulationPauseOverlay : Border
             s.DmgPaletteIndex = idx;
             StormAtariUiState.Instance.SaveSettings();
         }));
-        _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetGhostingCheck"), 0, 100, s.LcdGhosting, "%", v =>
-        {
-            s.LcdGhosting = (int)v;
-            StormAtariUiState.Instance.SaveSettings();
-        }));
         _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetFastForwardLabel"), 1, 8, s.FastForwardMultiplier, "x", v =>
         {
             s.FastForwardMultiplier = (float)v;
@@ -949,10 +944,6 @@ public class EmulationPauseOverlay : Border
         }
         AddQuickAsync(AtariLoc.T("MpQuickHostLan"), Color.Parse("#10B981"), () => emu.StartLinkAsync(StormLinkMode.LanHost, "", s.MultiplayerPort, 0, s.MultiplayerRoomName));
         AddQuickAsync(AtariLoc.Format("MpQuickJoinLanFmt", s.MultiplayerLastHostIp), Color.Parse("#38BDF8"), () => emu.StartLinkAsync(StormLinkMode.LanClient, s.MultiplayerLastHostIp, s.MultiplayerPort, 0, s.MultiplayerRoomName));
-        AddQuickAsync(AtariLoc.T("MpQuickWireless"), Color.Parse("#8B5CF6"), () => emu.StartLinkAsync(StormLinkMode.WirelessHost, "", s.MultiplayerPort, 0, s.MultiplayerRoomName));
-        AddQuickAsync(AtariLoc.T("MpQuickIr"), Color.Parse("#F59E0B"), () => emu.StartLinkAsync(StormLinkMode.IrHost, "", s.MultiplayerPort, 0, s.MultiplayerRoomName));
-        AddQuickAsync(AtariLoc.T("MpQuickDolphin"), Color.Parse("#06B6D4"), () => emu.StartLinkAsync(StormLinkMode.DolphinJoyBus, s.DolphinIp, s.DolphinDataPort, s.DolphinClockPort, "Dolphin"));
-        AddQuickAsync(AtariLoc.T("MpQuickPrinter"), Color.Parse("#EC4899"), () => emu.StartLinkAsync(StormLinkMode.GbPrinter, "", 0, 0, "GBPrinter"));
         AddQuickAsync(AtariLoc.T("MpQuickLoopback"), Color.Parse("#22C55E"), () => emu.StartLinkAsync(StormLinkMode.LocalLoopback, "", 0, 0, "Loopback"));
         if (st.Mode != StormLinkMode.None)
         {
@@ -965,19 +956,26 @@ public class EmulationPauseOverlay : Border
     {
         var s = StormAtariUiState.Instance.Settings;
         var emu = StormAtariUiState.Instance.Emulator;
+        bool hc = emu.IsHardcoreMode;
 
-        _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetBoktaiSolarLabel"), 0, 10, s.SolarLuxLevel, "Lux", v =>
+        var ocSlider = CreateSlider(
+            hc ? AtariLoc.T("SetCpuOverclockHardcore") : AtariLoc.T("SetCpuOverclockLabel"),
+            50, 400, hc ? 100 : s.CpuOverclockPct, "%", v =>
+            {
+                if (hc) return;
+                s.CpuOverclockPct = Math.Clamp((int)v, 50, 400);
+                StormAtariUiState.Instance.SaveSettings();
+            });
+        ocSlider.IsEnabled = !hc;
+        ocSlider.Opacity = hc ? 0.5 : 1.0;
+        _bodyPanel.Children.Add(ocSlider);
+
+        _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetRunAheadLabel"), 0, 4, s.RunAheadFrames, "", v =>
         {
-            s.SolarLuxLevel = (int)v;
-            emu.SetSolarLux(s.SolarLuxLevel);
+            s.RunAheadFrames = Math.Clamp((int)v, 0, 4);
             StormAtariUiState.Instance.SaveSettings();
         }));
 
-        _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetTiltXLabel"), -1.0, 1.0, 0.0, "G", v => emu.SetTilt((float)v, 0f)));
-
-        _bodyPanel.Children.Add(CreateSlider(AtariLoc.T("SetGyroZLabel"), -1.0, 1.0, 0.0, "rad", v => emu.SetGyro((float)v)));
-
-        bool hc = StormAtariUiState.Instance.Emulator.IsHardcoreMode;
         var row = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
         var patchPill = CreateActionPill(AtariLoc.T("PauseApplyPatchBtn"), Color.Parse("#8B5CF6"), async () =>
         {
@@ -1049,7 +1047,7 @@ public class EmulationPauseOverlay : Border
             });
             return;
         }
-        bool isGba = emu.ActivePlatform == StormPlatform.Gba;
+        bool isGba = emu.ActivePlatform == StormPlatform.Atari7800;
         StormMemoryRegion[] regions = isGba
             ? [StormMemoryRegion.Iwram, StormMemoryRegion.Ewram, StormMemoryRegion.CartRam]
             : [StormMemoryRegion.Wram, StormMemoryRegion.Hram, StormMemoryRegion.CartRam];

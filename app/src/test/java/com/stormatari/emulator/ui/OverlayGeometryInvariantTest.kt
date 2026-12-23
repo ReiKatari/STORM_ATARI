@@ -23,7 +23,7 @@ class OverlayGeometryInvariantTest {
     @Test
     fun allPlatformsStayInBoundsAndAvoidOverlap() {
         val profile = SystemOverlayProfile()
-        for (system in listOf(ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.GBC, ConsoleSystem.GBA, ConsoleSystem.POKEMON_MINI)) {
+        for (system in listOf(ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_5200, ConsoleSystem.ATARI_7800, ConsoleSystem.ATARI_XEGS)) {
             val spec = AtariOverlayCatalog.forPlatformKey(consoleSystemToAtariKey(system))
             assertTrue("Spec name non-blank for $system", spec.displayName.isNotBlank())
             for ((w, h, d) in viewports) {

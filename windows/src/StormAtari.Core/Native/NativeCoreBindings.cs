@@ -28,39 +28,56 @@ public enum StormKeyMask : uint
 public enum StormPlatform : int
 {
     None = 0,
-    Gb = 1,
-    Gbc = 2,
-    Gba = 3,
-    Sgb = 4,
-    PokemonMini = 5,
-    AnaloguePocket = 6,
+    Atari2600 = 1,
+    Atari5200 = 2,
+    Atari7800 = 3,
+    ColecoGemini = 4,
+    AtariXegs = 5,
+    Atari2600Jr = 6,
 }
 
 public static class StormPlatformExtensions
 {
     public static string GetDisplayName(this StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb => "Atari 2600",
-        StormPlatform.Sgb => "Coleco Gemini",
-        StormPlatform.AnaloguePocket => "Coleco Gemini",
-        StormPlatform.Gbc => "Atari 5200",
-        StormPlatform.Gba => "Atari 7800",
-        StormPlatform.PokemonMini => "Atari XEGS",
+        StormPlatform.Atari2600 => "Atari 2600",
+        StormPlatform.ColecoGemini => "Coleco Gemini",
+        StormPlatform.Atari2600Jr => "Atari 2600 Jr.",
+        StormPlatform.Atari5200 => "Atari 5200",
+        StormPlatform.Atari7800 => "Atari 7800",
+        StormPlatform.AtariXegs => "Atari XEGS",
         _ => "Atari 2600",
     };
 
     public static string GetLinkedGroup(this StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb or StormPlatform.AnaloguePocket => "gb_family",
-        StormPlatform.Sgb => "sgb",
-        StormPlatform.Gbc => "gbc",
-        StormPlatform.Gba => "gba",
-        StormPlatform.PokemonMini => "pokemon_mini",
-        _ => "gb_family",
+        StormPlatform.Atari2600 or StormPlatform.Atari2600Jr => "atari_2600",
+        StormPlatform.ColecoGemini => "coleco_gemini",
+        StormPlatform.Atari5200 => "atari_5200",
+        StormPlatform.Atari7800 => "atari_7800",
+        StormPlatform.AtariXegs => "atari_xegs",
+        _ => "atari_2600",
     };
 
     public static bool MatchesLinkedGroup(this StormPlatform filter, StormPlatform candidate) =>
         filter == candidate || filter.GetLinkedGroup() == candidate.GetLinkedGroup();
+
+    public static StormPlatform FromString(string? raw)
+    {
+        var k = raw?.Trim().ToUpperInvariant() ?? string.Empty;
+        if (int.TryParse(k, out int num) && Enum.IsDefined(typeof(StormPlatform), num))
+            return (StormPlatform)num;
+        return k switch
+        {
+            "ATARI_2600" or "ATARI2600" or "GB" => StormPlatform.Atari2600,
+            "COLECO_GEMINI" or "COLECOGEMINI" or "SGB" => StormPlatform.ColecoGemini,
+            "ATARI_2600_JR" or "ATARI2600JR" or "ANALOGUE_POCKET" or "ANALOGUEPOCKET" => StormPlatform.Atari2600Jr,
+            "ATARI_5200" or "ATARI5200" or "GBC" => StormPlatform.Atari5200,
+            "ATARI_7800" or "ATARI7800" or "GBA" => StormPlatform.Atari7800,
+            "ATARI_XEGS" or "ATARIXEGS" or "POKEMON_MINI" or "POKEMONMINI" => StormPlatform.AtariXegs,
+            _ => StormPlatform.None,
+        };
+    }
 }
 
 public enum StormCoreBackend : int

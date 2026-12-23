@@ -62,7 +62,7 @@ public class Atari3DBootOverlay : Border
         });
         _platformText = new TextBlock
         {
-            Text = "GAME BOY ADVANCE",
+            Text = "ATARI 2600 / 5200 / 7800 / XEGS",
             FontSize = 14,
             FontWeight = FontWeight.Bold,
             HorizontalAlignment = HorizontalAlignment.Center
@@ -112,12 +112,12 @@ public class Atari3DBootOverlay : Border
         _platformText.Foreground = new SolidColorBrush(c);
         _platformText.Text = platform switch
         {
-            StormPlatform.Gb => "NINTENDO GAME BOY",
-            StormPlatform.Gbc => "NINTENDO GAME BOY COLOR",
-            StormPlatform.Sgb => "SUPER GAME BOY",
-            StormPlatform.AnaloguePocket => "ANALOGUE POCKET",
-            StormPlatform.PokemonMini => "NINTENDO POKEMON MINI",
-            _ => "NINTENDO GAME BOY ADVANCE",
+            StormPlatform.Atari2600 => "ATARI 2600",
+            StormPlatform.Atari5200 => "ATARI 5200",
+            StormPlatform.ColecoGemini => "COLECO GEMINI",
+            StormPlatform.Atari2600Jr => "ATARI 2600 JR.",
+            StormPlatform.AtariXegs => "ATARI XEGS",
+            _ => "ATARI 7800",
         };
         _subText.Text = AtariLoc.Format("BootCoreSkipHintFmt", coreName);
         _bar.Foreground = new SolidColorBrush(c);

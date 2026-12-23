@@ -45,7 +45,7 @@ class SgwVersionMatcherAndModTagTest {
     private fun makeEntry(
         id: Int,
         title: String,
-        platform: SgwPlatform = SgwPlatform.GBA,
+        platform: SgwPlatform = SgwPlatform.ATARI_7800,
         version: String = "1.0",
         gameVersion: String? = version,
         sourceKind: SgwSourceKind = SgwSourceKind.MAIN_CATALOG,
@@ -232,7 +232,7 @@ class SgwVersionMatcherAndModTagTest {
             rivalByMetaRom.uriString to SgwInstalledMeta(
                 uriString = rivalByMetaRom.uriString,
                 gameId = 888,
-                platform = SgwPlatform.GBA,
+                platform = SgwPlatform.ATARI_7800,
                 version = "1.0",
                 translationVersion = "1.0",
                 isRussian = true,
@@ -331,7 +331,7 @@ class SgwVersionMatcherAndModTagTest {
         val entry1909 = makeEntry(
             id = 1909,
             title = "Teenage Mutant Ninja Turtles III - Radical Rescue",
-            platform = SgwPlatform.GB,
+            platform = SgwPlatform.ATARI_2600,
             version = "1.0",
             hasTranslation = false,
             regions = listOf("US"),

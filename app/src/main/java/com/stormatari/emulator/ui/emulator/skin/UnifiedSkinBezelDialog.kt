@@ -86,16 +86,16 @@ fun UnifiedSkinBezelDialog(
     var activeSection by remember { mutableIntStateOf(initialSection.coerceIn(0, 1)) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> AtariPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> AtariPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinState.value
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinState.value
+        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinState.value
+        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinState.value
+        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> AtariPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> AtariPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = AtariPrefs.coreConfigState.value.consoleSkinEnabled
     val autoSkinBezel = AtariPrefs.autoSkinBezelOrientationState.value

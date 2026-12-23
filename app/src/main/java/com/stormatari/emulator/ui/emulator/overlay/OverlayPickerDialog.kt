@@ -121,10 +121,10 @@ fun OverlayPickerDialog(
     }
 
     val profile = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> AtariPrefs.gbOverlayState.value
-        ConsoleSystem.GBC -> AtariPrefs.gbcOverlayState.value
-        ConsoleSystem.GBA -> AtariPrefs.gbaOverlayState.value
-        ConsoleSystem.POKEMON_MINI -> AtariPrefs.pmOverlayState.value
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbOverlayState.value
+        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcOverlayState.value
+        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaOverlayState.value
+        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmOverlayState.value
     }
 
     StormDsDialogScaffold(

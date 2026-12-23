@@ -35,10 +35,11 @@ import com.stormatari.emulator.ui.theme.WatermelonMono
  * Default collapsed on narrow viewports so gameplay controls never overlap.
  */
 fun consoleSystemToAtariKey(system: ConsoleSystem): String = when (system) {
-    ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "coleco_gemini"
-    ConsoleSystem.GBC -> "atari_5200"
-    ConsoleSystem.GBA -> "atari_7800"
-    ConsoleSystem.POKEMON_MINI -> "atari_xegs"
+    ConsoleSystem.COLECO_GEMINI -> "coleco_gemini"
+    ConsoleSystem.ATARI_2600_JR -> "atari_2600"
+    ConsoleSystem.ATARI_5200 -> "atari_5200"
+    ConsoleSystem.ATARI_7800 -> "atari_7800"
+    ConsoleSystem.ATARI_XEGS -> "atari_xegs"
     else -> "atari_2600"
 }
 

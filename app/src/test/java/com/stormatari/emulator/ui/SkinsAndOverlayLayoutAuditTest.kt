@@ -51,11 +51,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.GB, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.GB, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.GBC, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.GBA, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.POKEMON_MINI, 96, 64),
+        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.ATARI_2600, 160, 144),
+        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.ATARI_2600, 256, 224),
+        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.ATARI_5200, 160, 144),
+        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.ATARI_7800, 240, 160),
+        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.ATARI_XEGS, 96, 64),
     )
 
     private fun collectActiveControlBoxes(
@@ -63,7 +63,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.POKEMON_MINI
+        val isPm = system == ConsoleSystem.ATARI_XEGS
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -117,10 +117,10 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = AtariSkinId.forSystem(ConsoleSystem.GB).filter { it != AtariSkinId.NONE }
-        val gbcSkins = AtariSkinId.forSystem(ConsoleSystem.GBC).filter { it != AtariSkinId.NONE }
-        val gbaSkins = AtariSkinId.forSystem(ConsoleSystem.GBA).filter { it != AtariSkinId.NONE }
-        val pmSkins = AtariSkinId.forSystem(ConsoleSystem.POKEMON_MINI).filter { it != AtariSkinId.NONE }
+        val gbSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_2600).filter { it != AtariSkinId.NONE }
+        val gbcSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_5200).filter { it != AtariSkinId.NONE }
+        val gbaSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_7800).filter { it != AtariSkinId.NONE }
+        val pmSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_XEGS).filter { it != AtariSkinId.NONE }
 
         assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
         assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)
