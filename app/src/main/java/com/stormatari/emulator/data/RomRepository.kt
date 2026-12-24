@@ -27,7 +27,7 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 object RomRepository {
-    private val ROM_EXTENSIONS = setOf("a26", "a52", "a78", "xex", "atr", "xfd", "atx", "car", "cas", "bin", "rom")
+    private val ROM_EXTENSIONS = setOf("a26", "a52", "a78", "xex", "atr", "xfd", "atx", "car", "cas", "bin", "rom", "lnx", "lyx")
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
         "CONSOLES/Atari 2600",
@@ -94,6 +94,9 @@ object RomRepository {
             getAutoDiscoveredDirs(context).isNotEmpty()
 
     suspend fun scanFolders(context: Context, forceRescan: Boolean = false): List<RomEntry> = withContext(Dispatchers.IO) {
+        val sp = context.getSharedPreferences("storm_atari_scan_meta", Context.MODE_PRIVATE)
+        val needsPlatIdRefresh = sp.getInt("platform_enum_fix_v", 0) < 3
+        val effectiveForceRescan = forceRescan || needsPlatIdRefresh
         val existingByUri = AtariPrefs.getCachedRoms().associateBy { it.uriString }
         val result = mutableListOf<RomEntry>()
         val folders = AtariPrefs.getRomFolders()
@@ -106,7 +109,7 @@ object RomRepository {
                 if (dir.isDirectory && dir.canRead()) {
                     val canonical = runCatching { dir.canonicalPath }.getOrDefault(dir.absolutePath)
                     if (scannedLocalDirKeys.add(canonical)) {
-                        scanLocalDir(context, dir, existingByUri, result, depth = 0, forceRescan = forceRescan)
+                        scanLocalDir(context, dir, existingByUri, result, depth = 0, forceRescan = effectiveForceRescan)
                     }
                 }
                 continue
@@ -119,7 +122,7 @@ object RomRepository {
                 existingByUri = existingByUri,
                 out = result,
                 depth = 0,
-                forceRescan = forceRescan,
+                forceRescan = effectiveForceRescan,
             )
         }
 
@@ -129,7 +132,7 @@ object RomRepository {
             if (fallbackDir.isDirectory && fallbackDir.canRead()) {
                 val canonical = runCatching { fallbackDir.canonicalPath }.getOrDefault(fallbackDir.absolutePath)
                 if (scannedLocalDirKeys.add(canonical)) {
-                    scanLocalDir(context, fallbackDir, existingByUri, result, depth = 0, forceRescan = forceRescan)
+                    scanLocalDir(context, fallbackDir, existingByUri, result, depth = 0, forceRescan = effectiveForceRescan)
                 }
             }
         }
@@ -137,7 +140,7 @@ object RomRepository {
         for (autoDir in getAutoDiscoveredDirs(context)) {
             val canonical = runCatching { autoDir.canonicalPath }.getOrDefault(autoDir.absolutePath)
             if (scannedLocalDirKeys.add(canonical)) {
-                scanLocalDir(context, autoDir, existingByUri, result, depth = 0, forceRescan = forceRescan)
+                scanLocalDir(context, autoDir, existingByUri, result, depth = 0, forceRescan = effectiveForceRescan)
             }
         }
 
@@ -151,6 +154,7 @@ object RomRepository {
             deduped.add(entry)
         }
         AtariPrefs.saveCachedRoms(deduped)
+        if (needsPlatIdRefresh) sp.edit().putInt("platform_enum_fix_v", 3).apply()
         deduped
     }
 
@@ -183,6 +187,7 @@ object RomRepository {
     ) {
         if (depth > 8) return
         val children = dir.listFiles() ?: return
+        val excludedTracks = OpticalManifestHelper.collectExcludedLocalFileNames(children)
         for (child in children) {
             if (child.isDirectory) {
                 scanLocalDir(context, child, existingByUri, out, depth + 1, forceRescan)
@@ -191,6 +196,7 @@ object RomRepository {
             val name = child.name
             val ext = name.substringAfterLast('.', "").lowercase()
             if (ext !in ROM_EXTENSIONS && ext !in ARCHIVE_EXTENSIONS) continue
+            if (name.lowercase() in excludedTracks) continue
             val uri = Uri.fromFile(child)
             val uriStr = uri.toString()
             val isArchive = ext in ARCHIVE_EXTENSIONS
@@ -230,6 +236,7 @@ object RomRepository {
     ) {
         if (depth > 8) return
         val children = dir.listFiles()
+        val excludedTracks = OpticalManifestHelper.collectExcludedDocFileNames(context, children)
         for (child in children) {
             val childName = child.name ?: continue
             if (child.isDirectory) {
@@ -238,6 +245,7 @@ object RomRepository {
             }
             val ext = childName.substringAfterLast('.', "").lowercase()
             if (ext !in ROM_EXTENSIONS && ext !in ARCHIVE_EXTENSIONS) continue
+            if (childName.lowercase() in excludedTracks) continue
 
             val uriStr = child.uri.toString()
             val isArchive = ext in ARCHIVE_EXTENSIONS
@@ -277,7 +285,14 @@ object RomRepository {
         val ext = name.substringAfterLast('.', "").lowercase()
         val romBytesPair = runCatching { extractRomBytes(context, uri, name, ext) }.getOrNull() ?: return null
         val (bytes, innerName) = romBytesPair
-        val info = NativeCore.inspectRomBuffer(bytes, innerName) ?: return null
+        val pathLow = (uri.toString() + "/" + name).lowercase()
+        val hintName = when {
+            "7800" in pathLow && "7800" !in innerName.lowercase() -> "7800_$innerName"
+            "5200" in pathLow && "5200" !in innerName.lowercase() -> "5200_$innerName"
+            "xegs" in pathLow && "xegs" !in innerName.lowercase() -> "xegs_$innerName"
+            else -> innerName
+        }
+        val info = NativeCore.inspectRomBuffer(bytes, hintName) ?: return null
         if (info.platform == NativeCore.PLATFORM_NONE) return null
 
         return RomEntry(
@@ -325,7 +340,13 @@ object RomRepository {
         }
         val pair = runCatching { extractRomBytes(context, uri, rom.fileName, ext) }.getOrNull() ?: return@withContext null
         val (bytes, innerName) = pair
-        val safeName = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val baseSafeName = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val safeName = when (rom.platform) {
+            NativeCore.PLATFORM_GBA -> if ("7800" in baseSafeName.lowercase()) baseSafeName else "7800_$baseSafeName"
+            NativeCore.PLATFORM_GBC -> if ("5200" in baseSafeName.lowercase()) baseSafeName else "5200_$baseSafeName"
+            NativeCore.PLATFORM_POKEMON_MINI -> if ("xegs" in baseSafeName.lowercase()) baseSafeName else "xegs_$baseSafeName"
+            else -> baseSafeName
+        }
         val outFile = File(cacheDir, safeName)
         FileOutputStream(outFile).use { it.write(bytes) }
         outFile

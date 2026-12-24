@@ -153,7 +153,7 @@ public sealed partial class AtariRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom" or ".zip" or ".7z";
+        return ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom" or ".lnx" or ".lyx" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -184,8 +184,9 @@ public sealed partial class AtariRomLibrary
 
                 try
                 {
-                    var files = Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
-                        .Where(IsSupportedRomExtension);
+                    var files = OpticalManifestHelper.FilterDiscoveredFiles(
+                        Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
+                            .Where(IsSupportedRomExtension));
 
                     foreach (string file in files)
                     {
@@ -242,7 +243,7 @@ public sealed partial class AtariRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom")
+                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom" or ".lnx" or ".lyx")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -271,7 +272,7 @@ public sealed partial class AtariRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom")
+                if (ext is ".a26" or ".a52" or ".a78" or ".xex" or ".atr" or ".xfd" or ".atx" or ".car" or ".cas" or ".bin" or ".rom" or ".lnx" or ".lyx")
                 {
                     match = entry;
                     break;
