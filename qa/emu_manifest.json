@@ -2,8 +2,8 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.5",
-  "version_code": 10005,
+  "version": "1.0.7",
+  "version_code": 10007,
   "rules_version_audited": 332,
   "device": {
     "serial": "R5CY52F0SKW",
@@ -39,8 +39,8 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "releases/STORM_ATARI_1.0.5.apk",
-  "artifact_sha256": "1b763521f68e3e80f90db98e69285eea48529a4ff6ca2d701fa033dcd572c33b",
+  "artifact_path": "F:\\STORM ATARI\\app\\build\\outputs\\apk\\release\\STORM_ATARI_1.0.7.apk",
+  "artifact_sha256": "17bb321dbeaee3aa37b6650207f38e61349f7f9cc70dea0cad97b18bb0268a84",
   "release_artifacts": {
     "android_apk": {
       "path": "releases/STORM_ATARI_1.0.5.apk",

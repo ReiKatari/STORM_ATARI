@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_ATARI_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_ATARI_VERSION_STRING "1.0.6"
+#define STORM_ATARI_VERSION_STRING "1.0.7"
 
 /* Atari unified input bitmask */
 enum {
@@ -58,14 +58,15 @@ enum {
     STORM_KEY_KEYPAD_HASH = 1u << 27,
 };
 
-/* Atari classic family platform identifiers */
+/* Atari classic family platform identifiers (matches Android ConsoleSystem & Windows StormPlatform) */
 enum {
     STORM_PLATFORM_NONE          = 0,
     STORM_PLATFORM_ATARI_2600    = 1,
-    STORM_PLATFORM_COLECO_GEMINI = 2,
-    STORM_PLATFORM_ATARI_5200    = 3,
-    STORM_PLATFORM_ATARI_7800    = 4,
+    STORM_PLATFORM_ATARI_5200    = 2,
+    STORM_PLATFORM_ATARI_7800    = 3,
+    STORM_PLATFORM_COLECO_GEMINI = 4,
     STORM_PLATFORM_ATARI_XEGS    = 5,
+    STORM_PLATFORM_ATARI_2600_JR = 6,
 };
 
 /* Core routing identifiers */
