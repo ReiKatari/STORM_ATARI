@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.stormatari.emulator.model.ConsoleSystem
-import com.stormatari.emulator.ui.theme.WatermelonMono
+import com.stormatari.emulator.ui.theme.SpaceGrotesk
 
 /**
  * Collapsible Atari platform-specific switches & keypad dock (E312 / Phase-2 controls).
@@ -80,8 +80,8 @@ fun AtariExtraControlsDock(
             Text(
                 text = toggleLabel,
                 color = Color.White,
-                fontFamily = WatermelonMono,
-                fontSize = 10.sp,
+                fontFamily = SpaceGrotesk,
+                fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -145,8 +145,8 @@ private fun AtariDockKeyChip(
         Text(
             text = key.label,
             color = Color.White,
-            fontFamily = WatermelonMono,
-            fontSize = 9.5.sp,
+            fontFamily = SpaceGrotesk,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

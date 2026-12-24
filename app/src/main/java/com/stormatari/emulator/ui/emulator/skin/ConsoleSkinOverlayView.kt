@@ -269,7 +269,9 @@ fun computeGameViewportRect(
     val rotated = customScreen != null && (customScreen.rotationDeg == 90 || customScreen.rotationDeg == 270)
     val srcW = (if (rotated) nativeH else nativeW).coerceAtLeast(64).toFloat()
     val srcH = (if (rotated) nativeW else nativeH).coerceAtLeast(64).toFloat()
-    val srcAspect = srcW / srcH
+    // Atari CRT consoles (Stella 2600 152/160x210, ProSystem 7800 320x224, Atari800 336x240) all target 4:3 CRT DAR
+    val baseDar = 4f / 3f
+    val srcAspect = if (rotated) (1f / baseDar) else baseDar
     val cw = (containerW.toFloat() - safeLeftPx - safeRightPx).coerceAtLeast(64f)
     val ch = (containerH.toFloat() - safeTopPx - safeBottomPx).coerceAtLeast(64f)
     val originX = safeLeftPx
@@ -335,15 +337,15 @@ fun computeGameViewportRect(
             targetW = srcW * intScale
             targetH = srcH * intScale
         }
-        val left = if (isLandscape) (containerW.toFloat() - targetW) / 2f else originX + (cw - targetW) / 2f
-        val top = if (isLandscape) (containerH.toFloat() - targetH) / 2f else originY + (ch * 0.105f).coerceAtMost((ch - targetH) / 2f)
+        val left = originX + (cw - targetW) / 2f
+        val top = originY + if (isLandscape) (ch - targetH) / 2f else (ch * 0.105f).coerceAtMost((ch - targetH) / 2f)
         return Rect(left, top, left + targetW, top + targetH)
     }
 
-    // 3b. Default (0) with 3D Shell OFF: non-overlapping landscape side rails, upper-half portrait
+    // 3b. Default (0) with 3D Shell OFF: centered 4:3 CRT clear of landscape side rails & safe cutouts, upper-half portrait
     if (skinId == AtariSkinId.NONE) {
-        val availW = if (isLandscape) containerW.toFloat().coerceAtLeast(64f) else cw * 0.94f
-        val availH = if (isLandscape) containerH.toFloat().coerceAtLeast(64f) else ch * 0.43f
+        val availW = if (isLandscape) (cw * 0.64f).coerceAtLeast(64f) else cw * 0.94f
+        val availH = if (isLandscape) (ch * 0.86f).coerceAtLeast(64f) else ch * 0.43f
         var targetW: Float
         var targetH: Float
         if (availW / availH > srcAspect) {
@@ -358,8 +360,8 @@ fun computeGameViewportRect(
             targetW = srcW * intScale
             targetH = srcH * intScale
         }
-        val left = if (isLandscape) (containerW.toFloat() - targetW) / 2f else originX + (cw - targetW) / 2f
-        val top = if (isLandscape) (containerH.toFloat() - targetH) / 2f else originY + (ch * 0.095f).coerceAtLeast(24f)
+        val left = originX + (cw - targetW) / 2f
+        val top = originY + if (isLandscape) (ch - targetH) / 2f else (ch * 0.095f).coerceAtLeast(24f)
         return Rect(left, top, left + targetW, top + targetH)
     }
 
