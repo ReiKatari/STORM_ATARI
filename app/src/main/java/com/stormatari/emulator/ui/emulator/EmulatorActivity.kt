@@ -63,16 +63,20 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.stormatari.emulator.R
 import com.stormatari.emulator.data.BoxArtRepository
 import com.stormatari.emulator.data.AtariPrefs
+import com.stormatari.emulator.data.PerGameOverrides
+import com.stormatari.emulator.data.PerGameSettingsStore
 import com.stormatari.emulator.data.RaAchievementBadge
 import com.stormatari.emulator.data.RaGameSession
 import com.stormatari.emulator.data.RetroAchievementsClient
 import com.stormatari.emulator.data.RomRepository
 import com.stormatari.emulator.data.ShaderRepository
+import com.stormatari.emulator.model.AtariCoreConfig
 import com.stormatari.emulator.model.CheatItem
 import com.stormatari.emulator.model.ConsoleSystem
 import com.stormatari.emulator.model.GamepadAxisBinding
 import com.stormatari.emulator.model.PhysicalAction
 import com.stormatari.emulator.model.RomEntry
+import com.stormatari.emulator.model.SystemOverlayProfile
 import com.stormatari.emulator.ui.common.stormBottomSystemBarPadding
 import com.stormatari.emulator.ui.common.stormHorizontalSafePadding
 import com.stormatari.emulator.ui.common.stormTopSystemBarPadding
@@ -320,13 +324,13 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         }.getOrDefault("")
 
         // Apply active per-system RetroArch .slangp shader immediately before renderer creation
-        val initOverlay = AtariPrefs.getOverlayProfile(activeSystem)
+        val initOverlay = effectiveOverlayProfile(activeSystem)
         NativeCore.nativeSetRetroArchShader(
             ShaderRepository.resolvePlayableSlangpPath(this, initOverlay.retroArchShaderPath),
         )
 
         refreshDisplayHz()
-        val initCfg = AtariPrefs.coreConfigState.value
+        val initCfg = effectiveCoreConfig()
         val vkSupported = packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_VULKAN_HARDWARE_VERSION) ||
             packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL) ||
             java.io.File("/system/lib64/libvulkan.so").exists() ||
@@ -376,13 +380,20 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                     ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinDimmingState.intValue
                     ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinDimmingState.intValue
                 }
-                val overlayProfile = when (activeSystem) {
+                val _perGameRev = AtariPrefs.prefsRevisionState.intValue
+                val perGameOv = remember(romEntry?.uriString, _perGameRev) { activePerGameOverrides() }
+                val baseOverlayProfile = when (activeSystem) {
                     ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbOverlayState.value
                     ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcOverlayState.value
                     ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaOverlayState.value
                     ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmOverlayState.value
                 }
-                val coreCfg = AtariPrefs.coreConfigState.value
+                val overlayProfile = remember(baseOverlayProfile, perGameOv) {
+                    PerGameSettingsStore.applyToOverlayProfile(baseOverlayProfile, perGameOv)
+                }
+                val coreCfg = remember(AtariPrefs.coreConfigState.value, perGameOv) {
+                    PerGameSettingsStore.applyToCoreConfig(AtariPrefs.coreConfigState.value, perGameOv)
+                }
                 val autoSkinBezel = AtariPrefs.autoSkinBezelOrientationState.value
                 val skinId = remember(skinKey, activeSystem, coreCfg.consoleSkinEnabled) {
                     if (coreCfg.consoleSkinEnabled) AtariSkinId.fromKey(skinKey, activeSystem) else AtariSkinId.NONE
@@ -932,7 +943,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                 NativeCore.nativeGlesInit(shaderSource)
                 val playable = ShaderRepository.resolvePlayableSlangpPath(
                     this@EmulatorActivity,
-                    AtariPrefs.getOverlayProfile(activeSystem).retroArchShaderPath,
+                    effectiveOverlayProfile(activeSystem).retroArchShaderPath,
                 )
                 NativeCore.nativeSetRetroArchShader(playable)
                 syncPostProcessConfig()
@@ -949,8 +960,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             override fun onDrawFrame(gl: GL10?) {
                 val h = nativeHandle
                 if (h == 0L) return
-                val cfg = AtariPrefs.coreConfigState.value
-                val overlayProf = AtariPrefs.getOverlayProfile(activeSystem)
+                val cfg = effectiveCoreConfig()
+                val overlayProf = effectiveOverlayProfile(activeSystem)
                 val displayMode = overlayProf.shaderOverlay
                 val ghosting = if (isThermalThrottled.get()) 0f else cfg.lcdGhosting / 100f
                 val ccStrength = if (cfg.colorCorrectionMode == NativeCore.CC_DISABLED) 0f else 1f
@@ -983,7 +994,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                     activeBackendLabelState.value = "Vulkan"
                     val playable = ShaderRepository.resolvePlayableSlangpPath(
                         this@EmulatorActivity,
-                        AtariPrefs.getOverlayProfile(activeSystem).retroArchShaderPath,
+                        effectiveOverlayProfile(activeSystem).retroArchShaderPath,
                     )
                     NativeCore.nativeSetRetroArchShader(playable)
                     syncPostProcessConfig()
@@ -1034,8 +1045,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         val cw = width.coerceAtLeast(1)
         val ch = height.coerceAtLeast(1)
         val isLand = cw > ch
-        val cfg = AtariPrefs.coreConfigState.value
-        val ov = AtariPrefs.getOverlayProfile(activeSystem)
+        val cfg = effectiveCoreConfig()
+        val ov = effectiveOverlayProfile(activeSystem)
         val activeScreen = if (isLand) ov.landscapeScreen else ov.portraitScreen
         val skinKey = AtariPrefs.getSkinKey(activeSystem)
         val autoSkinBezel = AtariPrefs.autoSkinBezelOrientationState.value
@@ -1107,8 +1118,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
     private fun renderVulkanFrame() {
         if (!vulkanReady.get() || nativeHandle == 0L) return
-        val cfg = AtariPrefs.coreConfigState.value
-        val overlayProf = AtariPrefs.getOverlayProfile(activeSystem)
+        val cfg = effectiveCoreConfig()
+        val overlayProf = effectiveOverlayProfile(activeSystem)
         val displayMode = overlayProf.shaderOverlay
         val ghosting = if (isThermalThrottled.get()) 0f else cfg.lcdGhosting / 100f
         val ccStrength = if (cfg.colorCorrectionMode == NativeCore.CC_DISABLED) 0f else 1f
@@ -1254,8 +1265,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
                 NativeCore.nativeSetRtc(h, true, System.currentTimeMillis() / 1000L)
                 NativeCore.nativeAudioStart(h)
-                NativeCore.nativeSetAudioLatencyMs(h, AtariPrefs.coreConfigState.value.audioLatencyMs)
-                NativeCore.nativeSetAudioStereoPanorama(h, AtariPrefs.coreConfigState.value.audioStereoPanorama)
+                NativeCore.nativeSetAudioLatencyMs(h, effectiveCoreConfig().audioLatencyMs)
+                NativeCore.nativeSetAudioStereoPanorama(h, effectiveCoreConfig().audioStereoPanorama)
                 if (AtariPrefs.coreConfigState.value.audioMuted) {
                     NativeCore.nativeAudioPause(true)
                 }
@@ -1389,8 +1400,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun syncPostProcessConfig() {
-        val cfg = AtariPrefs.coreConfigState.value
-        val overlayProf = AtariPrefs.getOverlayProfile(activeSystem)
+        val cfg = effectiveCoreConfig()
+        val overlayProf = effectiveOverlayProfile(activeSystem)
         val effectiveFilter = overlayProf.shaderOverlay
         val fsrMode = when (effectiveFilter) {
             NativeCore.FILTER_FSR1 -> 1
@@ -1627,6 +1638,17 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         }, "StormAtariEmuThread").apply { start() }
     }
 
+    private fun activePerGameOverrides(): PerGameOverrides {
+        val rom = romEntry ?: return PerGameOverrides()
+        return PerGameSettingsStore.load(this, RomRepository.getRomStorageKey(rom))
+    }
+
+    private fun effectiveCoreConfig(): AtariCoreConfig =
+        PerGameSettingsStore.applyToCoreConfig(AtariPrefs.coreConfigState.value, activePerGameOverrides())
+
+    private fun effectiveOverlayProfile(system: ConsoleSystem = activeSystem): SystemOverlayProfile =
+        PerGameSettingsStore.applyToOverlayProfile(AtariPrefs.getOverlayProfile(system), activePerGameOverrides())
+
     private fun applyCoreConfig() {
         val rom = romEntry ?: return
         coreLock.withLock {
@@ -1638,8 +1660,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun applyCoreConfigLocked(h: Long, @Suppress("UNUSED_PARAMETER") rom: RomEntry) {
-        val cfg = AtariPrefs.coreConfigState.value
-        val overlayProf = AtariPrefs.getOverlayProfile(activeSystem)
+        val cfg = effectiveCoreConfig()
+        val overlayProf = effectiveOverlayProfile(activeSystem)
         val effFilter = overlayProf.shaderOverlay
         val hc = raHardcoreActive.get()
         val unifiedCore = NativeCore.CORE_UNIFIED
@@ -2199,7 +2221,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         }
         val playableResumeShader = ShaderRepository.resolvePlayableSlangpPath(
             this,
-            AtariPrefs.getOverlayProfile(activeSystem).retroArchShaderPath,
+            effectiveOverlayProfile(activeSystem).retroArchShaderPath,
         )
         NativeCore.nativeSetRetroArchShader(playableResumeShader)
         applyCoreConfig()

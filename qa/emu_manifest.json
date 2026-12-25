@@ -2,8 +2,8 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.7",
-  "version_code": 10007,
+  "version": "1.0.8",
+  "version_code": 10008,
   "rules_version_audited": 332,
   "device": {
     "serial": "R5CY52F0SKW",
@@ -39,23 +39,23 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "F:\\STORM ATARI\\app\\build\\outputs\\apk\\release\\STORM_ATARI_1.0.7.apk",
-  "artifact_sha256": "17bb321dbeaee3aa37b6650207f38e61349f7f9cc70dea0cad97b18bb0268a84",
+  "artifact_path": "F:\\STORM ATARI\\Files\\STORM_ATARI_1.0.8.apk",
+  "artifact_sha256": "e8b1b2f3c5d5ef9bad57442ed02434395be8cb10924af9eee69c1746c80fa98e",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_ATARI_1.0.5.apk",
-      "sha256": "1b763521f68e3e80f90db98e69285eea48529a4ff6ca2d701fa033dcd572c33b",
-      "size_bytes": 28369085
+      "path": "Files/STORM_ATARI_1.0.8.apk",
+      "sha256": "e8b1b2f3c5d5ef9bad57442ed02434395be8cb10924af9eee69c1746c80fa98e",
+      "size_bytes": 29053126
     },
     "windows_setup": {
-      "path": "releases/STORM_ATARI_1.0.5_Setup.exe",
-      "sha256": "4bf17a31ff31f7c522ca1ff15eb05071f4229f65f6735b8f2f9c95d4c0cc35c9",
-      "size_bytes": 131999144
+      "path": "Files/STORM_ATARI_1.0.8_Setup.exe",
+      "sha256": "4b8051a804947b2091b5e150e69dae36d37d0c36d9e5541a1f4480bf1e279d7c",
+      "size_bytes": 67220960
     },
     "windows_zip": {
-      "path": "releases/STORM_ATARI_1.0.5_Windows.zip",
-      "sha256": "82a37bf10ab8adb0e8e68a56ae86695ca490fcdf785ef1ce9a19e752eef3f662",
-      "size_bytes": 79926219
+      "path": "Files/STORM_ATARI_1.0.8_Portable.zip",
+      "sha256": "3b20639b4b0ec6817fbe8e4790808f836d09470890abb844c5d7687c968543a1",
+      "size_bytes": 14092347
     }
   },
   "platforms_verified": [
@@ -73,6 +73,6 @@
     }
   ],
   "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-22T19:07:42Z",
-  "previous_version": "1.0.4"
+  "verified_at_utc": "2026-12-25T09:33:37Z",
+  "previous_version": "1.0.7"
 }
