@@ -543,6 +543,9 @@ static bool RETRO_CALLCONV cb_environment(unsigned cmd, void* data) {
                 var->value = (ctx->rom_info.platform == STORM_PLATFORM_ATARI_5200) ? "5200" : "130XE (128K)";
                 return true;
             }
+            if (std::strcmp(var->key, "stella_phosphor") == 0) { var->value = "auto"; return true; }
+            if (std::strcmp(var->key, "stella_crop_hoverscan") == 0) { var->value = "enabled"; return true; }
+            if (std::strcmp(var->key, "atari800_artifacting") == 0) { var->value = "enabled"; return true; }
             if (std::strcmp(var->key, "atari800_ntscpal") == 0) {
                 var->value = (ctx->cfg.tv_standard == 2) ? "PAL" : "NTSC";
                 return true;

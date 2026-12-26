@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_ATARI_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_ATARI_VERSION_STRING "1.0.8"
+#define STORM_ATARI_VERSION_STRING "1.0.9"
 
 /* Atari unified input bitmask */
 enum {

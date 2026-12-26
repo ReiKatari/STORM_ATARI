@@ -14,6 +14,8 @@
 #include <string>
 #include <vector>
 
+namespace storm { std::string vk_last_driver_info(); }
+
 namespace storm {
 bool android_audio_start(StormAtariContext* ctx);
 void android_audio_stop();
@@ -786,9 +788,9 @@ JNIEXPORT jstring JNICALL
 Java_ru_stormgames_atari_NativeCore_nativeGetVulkanInfo(JNIEnv* env, jclass) {
     std::string dev, dev_ver, inst_ver;
     if (!storm::vk_probe_info(dev, dev_ver, inst_ver)) {
-        return safe_new_string_utf(env, "||");
+        return safe_new_string_utf(env, "|||");
     }
-    std::string out = dev + "|" + dev_ver + "|" + inst_ver;
+    std::string out = dev + "|" + dev_ver + "|" + inst_ver + "|" + storm::vk_last_driver_info();
     return safe_new_string_utf(env, out.c_str());
 }
 
@@ -806,9 +808,9 @@ Java_ru_stormgames_atari_NativeCore_nativeGetVulkanInfoWithDriver(
     };
     std::string dev, dev_ver, inst_ver;
     if (!storm::vk_probe_info(dev, dev_ver, inst_ver, to_str(customDriverPath), to_str(nativeLibDir), to_str(tmpDir))) {
-        return safe_new_string_utf(env, "||");
+        return safe_new_string_utf(env, "|||");
     }
-    std::string out = dev + "|" + dev_ver + "|" + inst_ver;
+    std::string out = dev + "|" + dev_ver + "|" + inst_ver + "|" + storm::vk_last_driver_info();
     return safe_new_string_utf(env, out.c_str());
 }
 

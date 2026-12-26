@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.8",
-  "version_code": 10008,
-  "rules_version_audited": 332,
+  "version": "1.0.9",
+  "version_code": 10009,
+  "rules_version_audited": 333,
   "device": {
     "serial": "R5CY52F0SKW",
     "model": "SM_S938B",
@@ -39,23 +39,23 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "F:\\STORM ATARI\\Files\\STORM_ATARI_1.0.8.apk",
-  "artifact_sha256": "e8b1b2f3c5d5ef9bad57442ed02434395be8cb10924af9eee69c1746c80fa98e",
+  "artifact_path": "Files/STORM_ATARI_1.0.9.apk",
+  "artifact_sha256": "eed9920de021d73dfaae4b563822c1510c7465c0cab899cd4ba35f38b97c6028",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_ATARI_1.0.8.apk",
-      "sha256": "e8b1b2f3c5d5ef9bad57442ed02434395be8cb10924af9eee69c1746c80fa98e",
-      "size_bytes": 29053126
+      "path": "Files/STORM_ATARI_1.0.9.apk",
+      "sha256": "eed9920de021d73dfaae4b563822c1510c7465c0cab899cd4ba35f38b97c6028",
+      "size_bytes": 29121635
     },
     "windows_setup": {
-      "path": "Files/STORM_ATARI_1.0.8_Setup.exe",
-      "sha256": "4b8051a804947b2091b5e150e69dae36d37d0c36d9e5541a1f4480bf1e279d7c",
-      "size_bytes": 67220960
+      "path": "Files/STORM_ATARI_1.0.9_Setup.exe",
+      "sha256": "d7519368f224ead6c84bef1002acd9df2301f27fc666f77ecc5ed32631db913a",
+      "size_bytes": 133551704
     },
     "windows_zip": {
-      "path": "Files/STORM_ATARI_1.0.8_Portable.zip",
-      "sha256": "3b20639b4b0ec6817fbe8e4790808f836d09470890abb844c5d7687c968543a1",
-      "size_bytes": 14092347
+      "path": "Files/STORM_ATARI_1.0.9_Portable.zip",
+      "sha256": "f9ea7f23fa69472078469a7a18ace54537d477e9b515ffd73a1e835a8e61054d",
+      "size_bytes": 14856129
     }
   },
   "platforms_verified": [
@@ -72,7 +72,8 @@
       "device": "SM-S938B"
     }
   ],
-  "notes": "Initial Phase-2 1.0.0 release (Block 24 E001-E316, 316 rules, EQ8 Ultra; Stella, Atari800, ProSystem).",
-  "verified_at_utc": "2026-12-25T09:33:37Z",
-  "previous_version": "1.0.7"
+  "notes": "EQ8 Ultra 333-rule release 1.0.9 (STORM ATARI): Rust Aurora Fluid desktop (close exits by default, E333), canonical STORM LIMITS installer, malisx2/Vulkan Driver Center persistence fixes, 3D/Neural shader fixes, and C++ core upgrades.",
+  "verified_at_utc": "2026-12-26T01:45:31Z",
+  "previous_version": "1.0.8",
+  "status": "release"
 }

@@ -611,16 +611,16 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10008"))
-        assertTrue(gradle.contains("versionName = \"1.0.8\""))
+        assertTrue(gradle.contains("versionCode = 10009"))
+        assertTrue(gradle.contains("versionName = \"1.0.9\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_atari_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_ATARI_VERSION_STRING \"1.0.8\""))
+        assertTrue(coreHeader.contains("#define STORM_ATARI_VERSION_STRING \"1.0.9\""))
 
         val cargoToml = File(repoRoot, "windows/Cargo.toml").readText(Charsets.UTF_8)
-        assertTrue(cargoToml.contains("version = \"1.0.8\""))
+        assertTrue(cargoToml.contains("version = \"1.0.9\""))
         val programCs = File(repoRoot, "windows/installer/Program.cs").readText(Charsets.UTF_8)
-        assertTrue(programCs.contains("AppVersion = \"1.0.8\""))
+        assertTrue(programCs.contains("AppVersion = \"1.0.9\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(installerPs1.contains("Cargo.toml"))
@@ -811,11 +811,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_atari_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.8\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.9\""))
         assertTrue(gradleText.contains("targets(\"storm_atari_core\", \"storm_atari_stella\", \"storm_atari_atari800\", \"storm_atari_prosystem\")"))
 
         val headerText = File(repoRoot, "core/include/storm_atari_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_ATARI_VERSION_STRING \"1.0.8\""))
+        assertTrue(headerText.contains("STORM_ATARI_VERSION_STRING \"1.0.9\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))
