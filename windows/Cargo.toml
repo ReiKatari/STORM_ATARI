@@ -1,6 +1,6 @@
 [package]
 name = "storm_atari"
-version = "1.0.9"
+version = "1.0.10"
 edition = "2021"
 description = "STORM ATARI - Unified STORM Desktop Emulator"
 

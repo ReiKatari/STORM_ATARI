@@ -2,8 +2,8 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.9",
-  "version_code": 10009,
+  "version": "1.0.10",
+  "version_code": 10010,
   "rules_version_audited": 333,
   "device": {
     "serial": "R5CY52F0SKW",
@@ -39,23 +39,23 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "Files/STORM_ATARI_1.0.9.apk",
-  "artifact_sha256": "eed9920de021d73dfaae4b563822c1510c7465c0cab899cd4ba35f38b97c6028",
+  "artifact_path": "Files/STORM_ATARI_1.0.10.apk",
+  "artifact_sha256": "1c76ca9a09757c77b906c5e40c8c55ff10c103448f2db7c1d012a22d3f869520",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_ATARI_1.0.9.apk",
-      "sha256": "eed9920de021d73dfaae4b563822c1510c7465c0cab899cd4ba35f38b97c6028",
-      "size_bytes": 29121635
+      "path": "Files/STORM_ATARI_1.0.10.apk",
+      "sha256": "1c76ca9a09757c77b906c5e40c8c55ff10c103448f2db7c1d012a22d3f869520",
+      "size_bytes": 29175657
     },
     "windows_setup": {
-      "path": "Files/STORM_ATARI_1.0.9_Setup.exe",
-      "sha256": "d7519368f224ead6c84bef1002acd9df2301f27fc666f77ecc5ed32631db913a",
-      "size_bytes": 133551704
+      "path": "Files/STORM_ATARI_1.0.10_Setup.exe",
+      "sha256": "40e63a18d2317add57c29f53e4210296a2c125cadf938fe65f3379cd101df14b",
+      "size_bytes": 135349856
     },
     "windows_zip": {
-      "path": "Files/STORM_ATARI_1.0.9_Portable.zip",
-      "sha256": "f9ea7f23fa69472078469a7a18ace54537d477e9b515ffd73a1e835a8e61054d",
-      "size_bytes": 14856129
+      "path": "Files/STORM_ATARI_1.0.10_Portable.zip",
+      "sha256": "c2752adeaf42615239b0f9e047b3c4b72fcc5e417352302d5738536cfb6ede04",
+      "size_bytes": 16715410
     }
   },
   "platforms_verified": [
@@ -72,8 +72,8 @@
       "device": "SM-S938B"
     }
   ],
-  "notes": "EQ8 Ultra 333-rule release 1.0.9 (STORM ATARI): Rust Aurora Fluid desktop (close exits by default, E333), canonical STORM LIMITS installer, malisx2/Vulkan Driver Center persistence fixes, 3D/Neural shader fixes, and C++ core upgrades.",
-  "verified_at_utc": "2026-12-26T01:45:31Z",
-  "previous_version": "1.0.8",
+  "notes": "EQ8 Ultra 333-rule Wave 2 release 1.0.10 (STORM ATARI): In-game SGW Walkthrough overlay (Windows & Android) with levels, bosses, secrets, 1-click cheats, mods & maps; guaranteed complete exit on [X] (E333, 1500ms watchdog, native WM_CLOSE verified); STORM CONNECT installer standard; STORM LIMITS UI (Laws 1-69, Law 66 About tab, 34 WOFF2 fonts).",
+  "verified_at_utc": "2026-12-27T20:27:55Z",
+  "previous_version": "1.0.9",
   "status": "release"
 }
