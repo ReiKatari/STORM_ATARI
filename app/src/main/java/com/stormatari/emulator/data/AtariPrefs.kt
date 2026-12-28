@@ -46,19 +46,19 @@ object AtariPrefs {
 
     val autoSkinBezelOrientationState = mutableStateOf(false)
     val coreConfigState = mutableStateOf(AtariCoreConfig())
-    val gbSkinState = mutableStateOf("dmg_classic")
-    val gbcSkinState = mutableStateOf("gbc_atomic_purple")
-    val gbaSkinState = mutableStateOf("gba_indigo")
-    val pmSkinState = mutableStateOf("pm_wooper_blue")
-    val gbSkinDimmingState = mutableIntStateOf(100)
-    val gbcSkinDimmingState = mutableIntStateOf(100)
-    val gbaSkinDimmingState = mutableIntStateOf(100)
-    val pmSkinDimmingState = mutableIntStateOf(100)
+    val a2600SkinState = mutableStateOf("a2600_woody")
+    val a5200SkinState = mutableStateOf("a5200_classic")
+    val a7800SkinState = mutableStateOf("a7800_pro")
+    val xegsSkinState = mutableStateOf("xegs_pastel")
+    val a2600SkinDimmingState = mutableIntStateOf(100)
+    val a5200SkinDimmingState = mutableIntStateOf(100)
+    val a7800SkinDimmingState = mutableIntStateOf(100)
+    val xegsSkinDimmingState = mutableIntStateOf(100)
 
-    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_2600))
-    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_5200))
-    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_7800))
-    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_XEGS))
+    val a2600OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_2600))
+    val a5200OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_5200))
+    val a7800OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_7800))
+    val xegsOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_XEGS))
     val romFoldersState = mutableStateOf<List<String>>(emptyList())
     val raHardcoreState = mutableStateOf(false)
     val installedVulkanDriversState = mutableStateOf<List<InstalledVulkanDriver>>(emptyList())
@@ -113,8 +113,8 @@ object AtariPrefs {
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
-            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+            landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
     }
 
@@ -155,11 +155,11 @@ object AtariPrefs {
                 return if (f.isFile) f.absolutePath else cur
             }
             loaded = loaded.copy(
-                biosGbPath = seed(loaded.biosGbPath, "gb_bios.bin"),
-                biosGbcPath = seed(loaded.biosGbcPath, "gbc_bios.bin"),
-                biosGbaPath = seed(loaded.biosGbaPath, "gba_bios.bin"),
-                biosSgbPath = seed(loaded.biosSgbPath, "sgb_bios.bin"),
-                biosMinPath = seed(loaded.biosMinPath, "bios.min"),
+                biosPrimaryPath = seed(loaded.biosPrimaryPath, "5200.rom"),
+                biosSecondaryPath = seed(loaded.biosSecondaryPath, "7800 BIOS (U).rom"),
+                biosHandheldPath = seed(loaded.biosHandheldPath, "ATARIXL.ROM"),
+                biosAddonPath = seed(loaded.biosAddonPath, "ATARIBAS.ROM"),
+                biosExtraPath = seed(loaded.biosExtraPath, "OS_XEGS.ROM"),
             )
             prefs.edit()
                 .putString("core_config_json", json.encodeToString(loaded))
@@ -191,20 +191,20 @@ object AtariPrefs {
         // Apply saved app language immediately
         applyAppLanguage(loaded.appLanguage)
 
-        gbSkinState.value = prefs.getString("gb_console_skin", "dmg_classic") ?: "dmg_classic"
-        gbcSkinState.value = prefs.getString("gbc_console_skin", "gbc_atomic_purple") ?: "gbc_atomic_purple"
-        gbaSkinState.value = prefs.getString("gba_console_skin", "gba_indigo") ?: "gba_indigo"
-        pmSkinState.value = prefs.getString("pm_console_skin", "pm_wooper_blue") ?: "pm_wooper_blue"
+        a2600SkinState.value = prefs.getString("atari_2600_skin", "a2600_woody") ?: "a2600_woody"
+        a5200SkinState.value = prefs.getString("atari_5200_skin", "a5200_classic") ?: "a5200_classic"
+        a7800SkinState.value = prefs.getString("atari_7800_skin", "a7800_pro") ?: "a7800_pro"
+        xegsSkinState.value = prefs.getString("atari_xegs_skin", "xegs_pastel") ?: "xegs_pastel"
 
-        gbSkinDimmingState.intValue = prefs.getInt("gb_skin_dimming", 100).coerceIn(30, 100)
-        gbcSkinDimmingState.intValue = prefs.getInt("gbc_skin_dimming", 100).coerceIn(30, 100)
-        gbaSkinDimmingState.intValue = prefs.getInt("gba_skin_dimming", 100).coerceIn(30, 100)
-        pmSkinDimmingState.intValue = prefs.getInt("pm_skin_dimming", 100).coerceIn(30, 100)
+        a2600SkinDimmingState.intValue = prefs.getInt("atari_2600_dimming", 100).coerceIn(30, 100)
+        a5200SkinDimmingState.intValue = prefs.getInt("atari_5200_dimming", 100).coerceIn(30, 100)
+        a7800SkinDimmingState.intValue = prefs.getInt("atari_7800_dimming", 100).coerceIn(30, 100)
+        xegsSkinDimmingState.intValue = prefs.getInt("atari_xegs_dimming", 100).coerceIn(30, 100)
 
-        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_2600)
-        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_5200)
-        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_7800)
-        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_XEGS)
+        a2600OverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_2600)
+        a5200OverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_5200)
+        a7800OverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_7800)
+        xegsOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_XEGS)
         romFoldersState.value = loadRomFolders()
         raHardcoreState.value = prefs.getBoolean("ra_hardcore", false)
         installedVulkanDriversState.value = loadInstalledVulkanDrivers()
@@ -212,7 +212,7 @@ object AtariPrefs {
         _sgwInstalledMetaFlow.value = getSgwInstalledMeta()
         hiddenPauseTilesState.value = loadHiddenPauseTilesInternal()
         pauseTileOrderState.value = loadPauseTileOrderInternal()
-        activeVirtualPortState.intValue = 1
+        activeVirtualPortState.intValue = prefs.getInt("active_virtual_port", 1).coerceIn(1, 2)
         devicePortAssignmentsState.value = loadDevicePortAssignmentsInternal()
     }
 
@@ -387,58 +387,58 @@ object AtariPrefs {
     }
 
     fun getSkinKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> gbSkinState.value
-        ConsoleSystem.ATARI_5200 -> gbcSkinState.value
-        ConsoleSystem.ATARI_7800 -> gbaSkinState.value
-        ConsoleSystem.ATARI_XEGS -> pmSkinState.value
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> a2600SkinState.value
+        ConsoleSystem.ATARI_5200 -> a5200SkinState.value
+        ConsoleSystem.ATARI_7800 -> a7800SkinState.value
+        ConsoleSystem.ATARI_XEGS -> xegsSkinState.value
     }
 
     fun setSkinKey(system: ConsoleSystem, key: String) {
         when (system) {
             ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> {
-                gbSkinState.value = key
-                prefs.edit().putString("gb_console_skin", key).apply()
+                a2600SkinState.value = key
+                prefs.edit().putString("atari_2600_skin", key).apply()
             }
             ConsoleSystem.ATARI_5200 -> {
-                gbcSkinState.value = key
-                prefs.edit().putString("gbc_console_skin", key).apply()
+                a5200SkinState.value = key
+                prefs.edit().putString("atari_5200_skin", key).apply()
             }
             ConsoleSystem.ATARI_7800 -> {
-                gbaSkinState.value = key
-                prefs.edit().putString("gba_console_skin", key).apply()
+                a7800SkinState.value = key
+                prefs.edit().putString("atari_7800_skin", key).apply()
             }
             ConsoleSystem.ATARI_XEGS -> {
-                pmSkinState.value = key
-                prefs.edit().putString("pm_console_skin", key).apply()
+                xegsSkinState.value = key
+                prefs.edit().putString("atari_xegs_skin", key).apply()
             }
         }
     }
 
     fun getSkinDimming(system: ConsoleSystem): Int = when (system) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> gbSkinDimmingState.intValue
-        ConsoleSystem.ATARI_5200 -> gbcSkinDimmingState.intValue
-        ConsoleSystem.ATARI_7800 -> gbaSkinDimmingState.intValue
-        ConsoleSystem.ATARI_XEGS -> pmSkinDimmingState.intValue
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> a2600SkinDimmingState.intValue
+        ConsoleSystem.ATARI_5200 -> a5200SkinDimmingState.intValue
+        ConsoleSystem.ATARI_7800 -> a7800SkinDimmingState.intValue
+        ConsoleSystem.ATARI_XEGS -> xegsSkinDimmingState.intValue
     }
 
     fun setSkinDimming(system: ConsoleSystem, percent: Int) {
         val clamped = percent.coerceIn(30, 100)
         when (system) {
             ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> {
-                gbSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gb_skin_dimming", clamped).apply()
+                a2600SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("atari_2600_dimming", clamped).apply()
             }
             ConsoleSystem.ATARI_5200 -> {
-                gbcSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gbc_skin_dimming", clamped).apply()
+                a5200SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("atari_5200_dimming", clamped).apply()
             }
             ConsoleSystem.ATARI_7800 -> {
-                gbaSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gba_skin_dimming", clamped).apply()
+                a7800SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("atari_7800_dimming", clamped).apply()
             }
             ConsoleSystem.ATARI_XEGS -> {
-                pmSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("pm_skin_dimming", clamped).apply()
+                xegsSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("atari_xegs_dimming", clamped).apply()
             }
         }
     }
@@ -519,8 +519,8 @@ object AtariPrefs {
                         decoded.copy(
                             layoutVersion = 12,
                             showShoulders = false,
-                            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-                            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+                            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+                            landscapeControls = OrientationControlsLayout.defaultLandscape(),
                         )
                     } else {
                         decoded.copy(
@@ -556,18 +556,18 @@ object AtariPrefs {
     }
 
     fun getOverlayProfile(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> gbOverlayState.value
-        ConsoleSystem.ATARI_5200 -> gbcOverlayState.value
-        ConsoleSystem.ATARI_7800 -> gbaOverlayState.value
-        ConsoleSystem.ATARI_XEGS -> pmOverlayState.value
+        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> a2600OverlayState.value
+        ConsoleSystem.ATARI_5200 -> a5200OverlayState.value
+        ConsoleSystem.ATARI_7800 -> a7800OverlayState.value
+        ConsoleSystem.ATARI_XEGS -> xegsOverlayState.value
     }
 
     fun saveOverlayProfile(system: ConsoleSystem, profile: SystemOverlayProfile) {
         when (system) {
-            ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> gbOverlayState.value = profile
-            ConsoleSystem.ATARI_5200 -> gbcOverlayState.value = profile
-            ConsoleSystem.ATARI_7800 -> gbaOverlayState.value = profile
-            ConsoleSystem.ATARI_XEGS -> pmOverlayState.value = profile
+            ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> a2600OverlayState.value = profile
+            ConsoleSystem.ATARI_5200 -> a5200OverlayState.value = profile
+            ConsoleSystem.ATARI_7800 -> a7800OverlayState.value = profile
+            ConsoleSystem.ATARI_XEGS -> xegsOverlayState.value = profile
         }
         prefs.edit().putString(overlayPrefKey(system), json.encodeToString(profile)).apply()
         prefsRevisionState.intValue++
@@ -825,9 +825,10 @@ object AtariPrefs {
         prefsRevisionState.intValue++
     }
 
-    fun setActiveVirtualPort(@Suppress("UNUSED_PARAMETER") port: Int) {
-        activeVirtualPortState.intValue = 1
-        prefs.edit().putInt("active_virtual_port", 1).apply()
+    fun setActiveVirtualPort(port: Int) {
+        val clamped = port.coerceIn(1, 2)
+        activeVirtualPortState.intValue = clamped
+        prefs.edit().putInt("active_virtual_port", clamped).apply()
         prefsRevisionState.intValue++
     }
 
@@ -1062,15 +1063,15 @@ object AtariPrefs {
 
     fun exportAllPrefsJson(): String = buildString {
         appendLine("{")
-        appendLine("  \"gbSkin\": \"${gbSkinState.value}\",")
-        appendLine("  \"gbcSkin\": \"${gbcSkinState.value}\",")
-        appendLine("  \"gbaSkin\": \"${gbaSkinState.value}\",")
-        appendLine("  \"pmSkin\": \"${pmSkinState.value}\",")
+        appendLine("  \"a2600Skin\": \"${a2600SkinState.value}\",")
+        appendLine("  \"a5200Skin\": \"${a5200SkinState.value}\",")
+        appendLine("  \"a7800Skin\": \"${a7800SkinState.value}\",")
+        appendLine("  \"xegsSkin\": \"${xegsSkinState.value}\",")
         appendLine("  \"coreConfig\": ${json.encodeToString(coreConfigState.value)},")
-        appendLine("  \"gbOverlay\": ${json.encodeToString(gbOverlayState.value)},")
-        appendLine("  \"gbcOverlay\": ${json.encodeToString(gbcOverlayState.value)},")
-        appendLine("  \"gbaOverlay\": ${json.encodeToString(gbaOverlayState.value)},")
-        appendLine("  \"pmOverlay\": ${json.encodeToString(pmOverlayState.value)}")
+        appendLine("  \"a2600Overlay\": ${json.encodeToString(a2600OverlayState.value)},")
+        appendLine("  \"a5200Overlay\": ${json.encodeToString(a5200OverlayState.value)},")
+        appendLine("  \"a7800Overlay\": ${json.encodeToString(a7800OverlayState.value)},")
+        appendLine("  \"xegsOverlay\": ${json.encodeToString(xegsOverlayState.value)}")
         append("}")
     }
 }

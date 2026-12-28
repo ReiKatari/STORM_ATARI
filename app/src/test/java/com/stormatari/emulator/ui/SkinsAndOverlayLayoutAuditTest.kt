@@ -55,11 +55,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.ATARI_2600, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.ATARI_2600, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.ATARI_5200, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.ATARI_7800, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.ATARI_XEGS, 96, 64),
+        PlatformSpec("ATARI_2600", ConsoleSystem.ATARI_2600.id, ConsoleSystem.ATARI_2600, 320, 240),
+        PlatformSpec("COLECO_GEMINI", ConsoleSystem.COLECO_GEMINI.id, ConsoleSystem.COLECO_GEMINI, 320, 240),
+        PlatformSpec("ATARI_5200", ConsoleSystem.ATARI_5200.id, ConsoleSystem.ATARI_5200, 320, 240),
+        PlatformSpec("ATARI_7800", ConsoleSystem.ATARI_7800.id, ConsoleSystem.ATARI_7800, 320, 240),
+        PlatformSpec("ATARI_XEGS", ConsoleSystem.ATARI_XEGS.id, ConsoleSystem.ATARI_XEGS, 320, 240),
     )
 
     private fun collectActiveControlBoxes(
@@ -67,7 +67,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.ATARI_XEGS
+        val isPm = false
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -121,18 +121,18 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_2600).filter { it != AtariSkinId.NONE }
-        val gbcSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_5200).filter { it != AtariSkinId.NONE }
-        val gbaSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_7800).filter { it != AtariSkinId.NONE }
-        val pmSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_XEGS).filter { it != AtariSkinId.NONE }
+        val a2600Skins = AtariSkinId.forSystem(ConsoleSystem.ATARI_2600).filter { it != AtariSkinId.NONE }
+        val a5200Skins = AtariSkinId.forSystem(ConsoleSystem.ATARI_5200).filter { it != AtariSkinId.NONE }
+        val a7800Skins = AtariSkinId.forSystem(ConsoleSystem.ATARI_7800).filter { it != AtariSkinId.NONE }
+        val xegsSkins = AtariSkinId.forSystem(ConsoleSystem.ATARI_XEGS).filter { it != AtariSkinId.NONE }
 
-        assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
-        assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)
-        assertTrue("GBA skins must be >= 16 (found ${gbaSkins.size})", gbaSkins.size >= 16)
-        assertTrue("Pokemon Mini skins must be >= 10 (found ${pmSkins.size})", pmSkins.size >= 10)
+        assertTrue("Atari 2600 skins must be >= 12 (found ${a2600Skins.size})", a2600Skins.size >= 12)
+        assertTrue("Atari 5200 skins must be >= 12 (found ${a5200Skins.size})", a5200Skins.size >= 12)
+        assertTrue("Atari 7800 skins must be >= 16 (found ${a7800Skins.size})", a7800Skins.size >= 16)
+        assertTrue("Atari XEGS skins must be >= 10 (found ${xegsSkins.size})", xegsSkins.size >= 10)
 
         // Verify unique keys
-        val allNonNone = gbSkins + gbcSkins + gbaSkins + pmSkins
+        val allNonNone = a2600Skins + a5200Skins + a7800Skins + xegsSkins
         assertEquals(allNonNone.size, allNonNone.map { it.key }.distinct().size)
 
         // Verify Windows Rust skins3d_manifest.json has >= 15 entries and all assets exist
@@ -286,11 +286,11 @@ class SkinsAndOverlayLayoutAuditTest {
 
         // 3. Region badge resolution across GB / SGB / GBC / GBA / Pokemon Mini
         val testRoms = listOf(
-            RomEntry("u1", "Tetris (USA).gb", "TETRIS", NativeCore.PLATFORM_GB, "", RomRepository.resolveNormalizedRomRegion("WW", "Tetris (USA).gb"), 1L, "m1", 32768L, 0) to "USA",
-            RomEntry("u2", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb", "DONKEY KONG", NativeCore.PLATFORM_SGB, "", RomRepository.resolveNormalizedRomRegion("WW", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb"), 2L, "m2", 524288L, NativeCore.HW_SGB) to "USA",
-            RomEntry("u3", "The Legend of Zelda - Oracle of Ages (Europe).gbc", "ZELDA", NativeCore.PLATFORM_GBC, "AZ8P", RomRepository.resolveNormalizedRomRegion("WW", "The Legend of Zelda - Oracle of Ages (Europe).gbc"), 3L, "m3", 1048576L, NativeCore.HW_CGB) to "EUR",
-            RomEntry("u4", "Metroid Fusion (USA) [RUS].gba", "METROID4", NativeCore.PLATFORM_GBA, "AMTE", RomRepository.resolveNormalizedRomRegion("USA", "Metroid Fusion (USA) [RUS].gba"), 4L, "m4", 8388608L, 0) to "USA",
-            RomEntry("u5", "Pokemon Party mini (Japan).min", "PARTY MINI", NativeCore.PLATFORM_POKEMON_MINI, "MPMJ", RomRepository.resolveNormalizedRomRegion("JPN", "Pokemon Party mini (Japan).min"), 5L, "m5", 524288L, NativeCore.HW_SHOCK) to "JPN",
+            RomEntry("u1", "Pitfall! (USA).a26", "PITFALL", NativeCore.PLATFORM_ATARI_2600, "", RomRepository.resolveNormalizedRomRegion("WW", "Pitfall! (USA).a26"), 1L, "m1", 4096L, 0) to "USA",
+            RomEntry("u2", "Donkey Kong (USA, Europe).a26", "DONKEY KONG", NativeCore.PLATFORM_COLECO_GEMINI, "", RomRepository.resolveNormalizedRomRegion("WW", "Donkey Kong (USA, Europe).a26"), 2L, "m2", 16384L, 0) to "USA",
+            RomEntry("u3", "Centipede (Europe).a52", "CENTIPEDE", NativeCore.PLATFORM_ATARI_5200, "", RomRepository.resolveNormalizedRomRegion("WW", "Centipede (Europe).a52"), 3L, "m3", 16384L, 0) to "EUR",
+            RomEntry("u4", "Desert Falcon (USA).a78", "DESERT FALCON", NativeCore.PLATFORM_ATARI_7800, "", RomRepository.resolveNormalizedRomRegion("USA", "Desert Falcon (USA).a78"), 4L, "m4", 49152L, 0) to "USA",
+            RomEntry("u5", "Flight Simulator II (Japan).xex", "FLIGHT II", NativeCore.PLATFORM_ATARI_XEGS, "", RomRepository.resolveNormalizedRomRegion("JPN", "Flight Simulator II (Japan).xex"), 5L, "m5", 65536L, 0) to "JPN",
         )
         for ((rom, expectedCode) in testRoms) {
             val (_, code) = resolveRomRegionBadge(rom)

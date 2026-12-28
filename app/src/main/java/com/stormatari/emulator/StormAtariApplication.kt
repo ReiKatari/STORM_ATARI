@@ -10,6 +10,7 @@ import android.os.LocaleList
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import com.stormatari.emulator.data.AtariPrefs
+import com.stormatari.emulator.data.StormEcosystemProfileSync
 import com.stormatari.emulator.data.StormUserStorage
 import com.stormatari.emulator.ui.theme.AppOrientationManager
 import com.stormatari.emulator.ui.theme.AppThemeManager
@@ -45,6 +46,7 @@ class StormAtariApplication : Application() {
         AtariPrefs.init(this)
         AppOrientationManager.registerLifecycleCallbacks(this)
         AppThemeManager.init(this)
+        StormEcosystemProfileSync.syncFromDisk(this)
         createNotificationChannels()
         StormUserStorage.ensureAndMigrateAsync(this)
     }

@@ -51,11 +51,11 @@ enum class SgwPlatform(
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> COLECO_GEMINI
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ATARI_2600_JR
-            NativeCore.PLATFORM_GBC -> ATARI_5200
-            NativeCore.PLATFORM_GBA -> ATARI_7800
-            NativeCore.PLATFORM_POKEMON_MINI -> ATARI_XEGS
+            NativeCore.PLATFORM_COLECO_GEMINI -> COLECO_GEMINI
+            NativeCore.PLATFORM_ATARI_2600_JR -> ATARI_2600_JR
+            NativeCore.PLATFORM_ATARI_5200 -> ATARI_5200
+            NativeCore.PLATFORM_ATARI_7800 -> ATARI_7800
+            NativeCore.PLATFORM_ATARI_XEGS -> ATARI_XEGS
             else -> ATARI_2600
         }
     }

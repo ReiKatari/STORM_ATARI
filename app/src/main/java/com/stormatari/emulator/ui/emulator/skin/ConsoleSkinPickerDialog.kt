@@ -1,10 +1,11 @@
 package com.stormatari.emulator.ui.emulator.skin
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,7 +25,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -64,6 +64,7 @@ import com.stormatari.emulator.ui.theme.SpaceGrotesk
 import com.stormatari.emulator.ui.theme.WatermelonMono
 import com.stormatari.emulator.ui.theme.watermelon
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ConsoleSkinPickerDialog(
     initialSystem: ConsoleSystem,
@@ -73,18 +74,8 @@ fun ConsoleSkinPickerDialog(
     val context = LocalContext.current
     var activeTab by remember { mutableStateOf(initialSystem) }
 
-    val selectedKey = when (activeTab) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinState.value
-        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinState.value
-        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinState.value
-        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinState.value
-    }
-    val dimming = when (activeTab) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmSkinDimmingState.intValue
-    }
+    val selectedKey = AtariPrefs.getSkinKey(activeTab)
+    val dimming = AtariPrefs.getSkinDimming(activeTab)
     val skinEnabled = AtariPrefs.coreConfigState.value.consoleSkinEnabled
     val skins = remember(activeTab) { AtariSkinId.forSystem(activeTab) }
 
@@ -173,13 +164,13 @@ fun ConsoleSkinPickerDialog(
             )
         }
         // 3D Photorealistic Studio Editions (WebP assets/skins3d/<platform>/<style>.webp)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+        FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
             Skin3DRepository.STYLES.forEach { style ->
                 val is3dSel = skinEnabled && selectedKey.equals(style, ignoreCase = true)
                 Column(

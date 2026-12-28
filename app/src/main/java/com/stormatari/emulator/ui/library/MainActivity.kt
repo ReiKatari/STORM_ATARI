@@ -280,7 +280,7 @@ class MainActivity : AppCompatActivity() {
                                 RomFilter.RUS_TRANSLATIONS -> SgwVersionMatcher.hasTranslationMarker(rom.fileName) ||
                                     installedMetaByUriState.value[rom.uriString]?.isRussian == true
                                 RomFilter.RETRO_ACHIEVEMENTS -> rom.md5.lowercase() in confirmedRaHashesState.value
-                                RomFilter.COLECO_GEMINI -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_SGB
+                                RomFilter.COLECO_GEMINI -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_COLECO_GEMINI
                                 else -> activeFilter.matchesPlatform(rom.platform)
                             }
                             val matchesMod = RomModTagExtractor.matchesModFilter(rom, modFilterState.value)
@@ -820,12 +820,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sgwPlatformToNative(plat: SgwPlatform): Int = when (plat) {
-        SgwPlatform.ATARI_2600 -> NativeCore.PLATFORM_GB
-        SgwPlatform.COLECO_GEMINI -> NativeCore.PLATFORM_SGB
-        SgwPlatform.ATARI_2600_JR -> NativeCore.PLATFORM_ANALOGUE_POCKET
-        SgwPlatform.ATARI_5200 -> NativeCore.PLATFORM_GBC
-        SgwPlatform.ATARI_7800 -> NativeCore.PLATFORM_GBA
-        SgwPlatform.ATARI_XEGS -> NativeCore.PLATFORM_POKEMON_MINI
+        SgwPlatform.ATARI_2600 -> NativeCore.PLATFORM_ATARI_2600
+        SgwPlatform.COLECO_GEMINI -> NativeCore.PLATFORM_COLECO_GEMINI
+        SgwPlatform.ATARI_2600_JR -> NativeCore.PLATFORM_ATARI_2600_JR
+        SgwPlatform.ATARI_5200 -> NativeCore.PLATFORM_ATARI_5200
+        SgwPlatform.ATARI_7800 -> NativeCore.PLATFORM_ATARI_7800
+        SgwPlatform.ATARI_XEGS -> NativeCore.PLATFORM_ATARI_XEGS
     }
 
     private fun mergeLocalAndCloudRoms(

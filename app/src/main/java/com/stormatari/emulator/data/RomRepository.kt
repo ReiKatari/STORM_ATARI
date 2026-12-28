@@ -40,11 +40,11 @@ object RomRepository {
     )
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
-        NativeCore.PLATFORM_GB,
-        NativeCore.PLATFORM_GBC,
-        NativeCore.PLATFORM_GBA,
-        NativeCore.PLATFORM_SGB,
-        NativeCore.PLATFORM_POKEMON_MINI,
+        NativeCore.PLATFORM_ATARI_2600,
+        NativeCore.PLATFORM_ATARI_5200,
+        NativeCore.PLATFORM_ATARI_7800,
+        NativeCore.PLATFORM_COLECO_GEMINI,
+        NativeCore.PLATFORM_ATARI_XEGS,
     )
 
     fun getDefaultFallbackRomsDir(context: Context): File =
@@ -342,9 +342,9 @@ object RomRepository {
         val (bytes, innerName) = pair
         val baseSafeName = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
         val safeName = when (rom.platform) {
-            NativeCore.PLATFORM_GBA -> if ("7800" in baseSafeName.lowercase()) baseSafeName else "7800_$baseSafeName"
-            NativeCore.PLATFORM_GBC -> if ("5200" in baseSafeName.lowercase()) baseSafeName else "5200_$baseSafeName"
-            NativeCore.PLATFORM_POKEMON_MINI -> if ("xegs" in baseSafeName.lowercase()) baseSafeName else "xegs_$baseSafeName"
+            NativeCore.PLATFORM_ATARI_7800 -> if ("7800" in baseSafeName.lowercase()) baseSafeName else "7800_$baseSafeName"
+            NativeCore.PLATFORM_ATARI_5200 -> if ("5200" in baseSafeName.lowercase()) baseSafeName else "5200_$baseSafeName"
+            NativeCore.PLATFORM_ATARI_XEGS -> if ("xegs" in baseSafeName.lowercase()) baseSafeName else "xegs_$baseSafeName"
             else -> baseSafeName
         }
         val outFile = File(cacheDir, safeName)

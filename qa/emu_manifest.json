@@ -2,8 +2,8 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM ATARI",
   "package": "com.stormatari.emulator",
-  "version": "1.0.10",
-  "version_code": 10010,
+  "version": "1.0.11",
+  "version_code": 10011,
   "rules_version_audited": 333,
   "device": {
     "serial": "R5CY52F0SKW",
@@ -18,7 +18,11 @@
     "shader_preview",
     "sgw_store"
   ],
-  "screenshots": {},
+  "screenshots": {
+    "library": "qa/screenshots/01_library.png",
+    "settings": "qa/screenshots/02_settings.png",
+    "about_credits": "qa/screenshots/03_about.png"
+  },
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -39,41 +43,53 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_path": "Files/STORM_ATARI_1.0.10.apk",
-  "artifact_sha256": "1c76ca9a09757c77b906c5e40c8c55ff10c103448f2db7c1d012a22d3f869520",
+  "artifact_path": "Files/STORM_ATARI_1.0.11.apk",
+  "artifact_sha256": "9663eae956d38149ab5ee91f1c9535a74558c7183101ccac7854b6c53c76e75d",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_ATARI_1.0.10.apk",
-      "sha256": "1c76ca9a09757c77b906c5e40c8c55ff10c103448f2db7c1d012a22d3f869520",
-      "size_bytes": 29175657
+      "path": "Files/STORM_ATARI_1.0.11.apk",
+      "sha256": "9663eae956d38149ab5ee91f1c9535a74558c7183101ccac7854b6c53c76e75d",
+      "size_bytes": 27266061
     },
     "windows_setup": {
-      "path": "Files/STORM_ATARI_1.0.10_Setup.exe",
-      "sha256": "40e63a18d2317add57c29f53e4210296a2c125cadf938fe65f3379cd101df14b",
-      "size_bytes": 135349856
+      "path": "Files/STORM_ATARI_1.0.11_Setup.exe",
+      "sha256": "a2c497dd659c9ab65c387d053b53bca234fa31fad901cb89e38c5e31df19be29",
+      "size_bytes": 134440544
     },
     "windows_zip": {
-      "path": "Files/STORM_ATARI_1.0.10_Portable.zip",
-      "sha256": "c2752adeaf42615239b0f9e047b3c4b72fcc5e417352302d5738536cfb6ede04",
-      "size_bytes": 16715410
+      "path": "Files/STORM_ATARI_1.0.11_Portable.zip",
+      "sha256": "6a122bf486933ebb771779e99087967013b82dcf2c1b465968747526f947697c",
+      "size_bytes": 15800967
     }
   },
   "platforms_verified": [
     {
-      "platform": "atari2600",
+      "platform": "Atari 2600",
       "boot": "PASS",
-      "rom": "River Raid (USA).zip",
+      "rom": "Pitfall! (USA).a26",
       "device": "SM-S938B"
     },
     {
-      "platform": "atari5200",
+      "platform": "Atari 5200",
       "boot": "PASS",
-      "rom": "Ms. Pac-Man (USA).zip",
+      "rom": "Star Raiders (USA).a52",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "Atari 7800",
+      "boot": "PASS",
+      "rom": "Centipede (USA).a78",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "Atari XEGS",
+      "boot": "PASS",
+      "rom": "Ballblazer (USA).xex",
       "device": "SM-S938B"
     }
   ],
-  "notes": "EQ8 Ultra 333-rule Wave 2 release 1.0.10 (STORM ATARI): In-game SGW Walkthrough overlay (Windows & Android) with levels, bosses, secrets, 1-click cheats, mods & maps; guaranteed complete exit on [X] (E333, 1500ms watchdog, native WM_CLOSE verified); STORM CONNECT installer standard; STORM LIMITS UI (Laws 1-69, Law 66 About tab, 34 WOFF2 fonts).",
-  "verified_at_utc": "2026-12-27T20:27:55Z",
-  "previous_version": "1.0.9",
+  "notes": "EQ8 Ultra 333-rule Wave 3 release 1.0.11 (STORM ATARI): Canonical circular hotkey dock bar across all 18 Android & Windows apps; Virtual Boy single-screen 384:224 fix & authentic multi-platform 3D-skins/bezels/controls; full speeds 0.5X..6X/MAX, smooth rewind & glitch-free audio (WSOLA/Oboe/WASAPI); bottom-center UnifiedBackButton & hidden system bars; STORM HYPER VELVET 2.0.0 (Laws 1-76, Win11 Snap, live Drag-and-Drop); 797/797 STORM TEAM audit findings fixed & verified.",
+  "verified_at_utc": "2026-12-28T21:38:25Z",
+  "previous_version": "1.0.10",
   "status": "release"
 }

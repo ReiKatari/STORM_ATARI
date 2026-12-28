@@ -430,6 +430,7 @@ struct StormAtariContext {
     uint32_t keys[4] = {};
     uint8_t kb_state[512] = {};
     float fast_forward_mult = 1.0f;
+    float rewind_accum = 0.0f;
     int upscale_scale = 1;
     int upscale_mode = STORM_UPSCALE_NONE;
     int cpu_overclock_pct = 100;
@@ -995,7 +996,7 @@ STORM_ATARI_API int storm_atari_run_frame(StormAtariContext* ctx) {
 STORM_ATARI_API void storm_atari_set_fast_forward(StormAtariContext* ctx, float mult) {
     if (!ctx) return;
     std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
-    ctx->fast_forward_mult = std::clamp(mult, 0.25f, 8.0f);
+    ctx->fast_forward_mult = (mult <= 0.0f) ? 16.0f : std::clamp(mult, 0.25f, 16.0f);
     ctx->audio_dsp.set_fast_forward_mult(ctx->fast_forward_mult);
 }
 
@@ -1130,11 +1131,21 @@ STORM_ATARI_API int storm_atari_rewind_step_speed(StormAtariContext* ctx, float 
     if (!ctx || !ctx->rom_loaded) return -1;
     std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
     if (ctx->hardcore_mode) return STORM_ERR_HARDCORE_BLOCKED;
-    int steps = (speed_mult <= 0.6f) ? 1 : std::max(1, static_cast<int>(std::lround(speed_mult)));
-    std::vector<uint8_t> st;
-    for (int i = 0; i < steps; ++i) {
-        if (!ctx->rewind.pop_state(st, ctx->compiler_mode != STORM_COMPILER_OFF)) return -2;
+    if (!std::isfinite(speed_mult) || speed_mult <= 0.0f) speed_mult = 1.0f;
+    const float clamped = std::clamp(speed_mult, 0.25f, 8.0f);
+    ctx->rewind_accum += clamped;
+    const int steps = static_cast<int>(ctx->rewind_accum);
+    if (steps <= 0) {
+        return ctx->rewind.available_frames() > 0 ? 0 : -2;
     }
+    ctx->rewind_accum -= static_cast<float>(steps);
+    std::vector<uint8_t> st;
+    bool got = false;
+    for (int i = 0; i < steps; ++i) {
+        if (!ctx->rewind.pop_state(st, ctx->compiler_mode != STORM_COMPILER_OFF)) break;
+        got = true;
+    }
+    if (!got || st.empty()) return -2;
     g_active_ctx = ctx;
     bool ok = ctx->api.unserialize(st.data(), st.size());
     g_active_ctx = nullptr;

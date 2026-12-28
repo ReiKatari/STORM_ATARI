@@ -120,12 +120,7 @@ fun OverlayPickerDialog(
         }
     }
 
-    val profile = when (activeTab) {
-        ConsoleSystem.ATARI_2600, ConsoleSystem.COLECO_GEMINI, ConsoleSystem.ATARI_2600_JR -> AtariPrefs.gbOverlayState.value
-        ConsoleSystem.ATARI_5200 -> AtariPrefs.gbcOverlayState.value
-        ConsoleSystem.ATARI_7800 -> AtariPrefs.gbaOverlayState.value
-        ConsoleSystem.ATARI_XEGS -> AtariPrefs.pmOverlayState.value
-    }
+    val profile = AtariPrefs.getOverlayProfile(activeTab)
 
     StormDsDialogScaffold(
         onDismiss = onDismiss,

@@ -972,7 +972,7 @@ fun StormShaderGalleryInlineContent(
                 if (searchQuery.isNotEmpty()) {
                     Icon(
                         imageVector = Icons.Filled.Close,
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.clear),
                         tint = colors.text3,
                         modifier = Modifier
                             .size(16.dp)

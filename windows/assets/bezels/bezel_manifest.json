@@ -948,7 +948,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_2600"
     },
     {
       "id": "cyber_arcade",
@@ -984,7 +985,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_2600"
     },
     {
       "id": "hardware_art",
@@ -1020,7 +1022,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_2600"
     },
     {
       "id": "museum_dark",
@@ -1056,7 +1059,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_2600"
     },
     {
       "id": "retro_magazine",
@@ -1092,7 +1096,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_2600"
     },
     {
       "id": "classic_cartridge",
@@ -1128,7 +1133,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "coleco_gemini"
     },
     {
       "id": "cyber_arcade",
@@ -1164,7 +1170,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "coleco_gemini"
     },
     {
       "id": "hardware_art",
@@ -1200,7 +1207,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "coleco_gemini"
     },
     {
       "id": "museum_dark",
@@ -1236,7 +1244,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "coleco_gemini"
     },
     {
       "id": "retro_magazine",
@@ -1272,7 +1281,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "coleco_gemini"
     },
     {
       "id": "classic_cartridge",
@@ -1308,7 +1318,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_5200"
     },
     {
       "id": "cyber_arcade",
@@ -1344,7 +1355,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_5200"
     },
     {
       "id": "hardware_art",
@@ -1380,7 +1392,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_5200"
     },
     {
       "id": "museum_dark",
@@ -1416,7 +1429,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_5200"
     },
     {
       "id": "retro_magazine",
@@ -1452,7 +1466,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_5200"
     },
     {
       "id": "classic_cartridge",
@@ -1488,7 +1503,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_7800"
     },
     {
       "id": "cyber_arcade",
@@ -1524,7 +1540,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_7800"
     },
     {
       "id": "hardware_art",
@@ -1560,7 +1577,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_7800"
     },
     {
       "id": "museum_dark",
@@ -1596,7 +1614,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_7800"
     },
     {
       "id": "retro_magazine",
@@ -1632,7 +1651,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_7800"
     },
     {
       "id": "classic_cartridge",
@@ -1668,7 +1688,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_xegs"
     },
     {
       "id": "cyber_arcade",
@@ -1704,7 +1725,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_xegs"
     },
     {
       "id": "hardware_art",
@@ -1740,7 +1762,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_xegs"
     },
     {
       "id": "museum_dark",
@@ -1776,7 +1799,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_xegs"
     },
     {
       "id": "retro_magazine",
@@ -1812,7 +1836,8 @@
       "portraitCutoutLeft": 0.05,
       "portraitCutoutTop": 0.1398,
       "portraitCutoutRight": 0.9514,
-      "portraitCutoutBottom": 0.5203
+      "portraitCutoutBottom": 0.5203,
+      "platform": "atari_xegs"
     }
   ]
 }

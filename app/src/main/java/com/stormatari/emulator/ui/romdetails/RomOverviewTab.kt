@@ -688,12 +688,12 @@ private fun RomTechPassportCard(
     }
     val platformFullSpec = remember(rom.platform, rom.platformLabel) {
         when (rom.platform) {
-            NativeCore.PLATFORM_GB -> "Atari 2600"
-            NativeCore.PLATFORM_GBC -> "Atari 5200"
-            NativeCore.PLATFORM_GBA -> "Atari 7800"
-            NativeCore.PLATFORM_SGB -> "Coleco Gemini"
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> "Coleco Gemini"
-            NativeCore.PLATFORM_POKEMON_MINI -> "Atari XEGS"
+            NativeCore.PLATFORM_ATARI_2600 -> "Atari 2600"
+            NativeCore.PLATFORM_ATARI_5200 -> "Atari 5200"
+            NativeCore.PLATFORM_ATARI_7800 -> "Atari 7800"
+            NativeCore.PLATFORM_COLECO_GEMINI -> "Coleco Gemini"
+            NativeCore.PLATFORM_ATARI_2600_JR -> "Atari 2600 Jr."
+            NativeCore.PLATFORM_ATARI_XEGS -> "Atari XEGS"
             else -> rom.platformLabel
         }
     }
